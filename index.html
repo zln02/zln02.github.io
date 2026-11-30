@@ -204,9 +204,6 @@ html:not(.st) .m{border:1px solid var(--line-2);box-shadow:0 30px 70px -30px rgb
 .ie-done.on{opacity:1}
 
 .m .demo{padding-bottom:38px}
-.shots{width:min(100%,520px);margin:0}
-.shots img{border-radius:22px;width:100%;height:auto;max-height:calc(100svh - 230px);object-fit:contain;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
-.shots figcaption{font-size:12.5px;color:var(--dim);text-align:center;margin-top:6px}
 /* cards in frameless scenes */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .inc{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
@@ -270,9 +267,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
 @media (max-width:1000px){
   .layer{grid-template-columns:minmax(0,1fr);gap:22px;align-content:start}
   .st .layer{grid-template-rows:auto minmax(0,1fr);padding:74px 18px 70px;gap:34px}
-  .shots img{max-height:calc(100% - 26px)}
   .ie-done{display:none}
-  .st .shots{height:100%;display:flex;flex-direction:column;justify-content:center}
   .st .layer.full{grid-template-rows:auto;align-content:center}
   .t h2{font-size:clamp(25px,6.4vw,34px);margin-bottom:8px}
   .t p{font-size:15px}
@@ -326,8 +321,8 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   <div class="in">
     <a class="brand" href="#" data-go="s0">Portfolio</a>
     <nav aria-label="바로가기">
-      <a href="#s1" data-go="s1">여정</a>
       <a href="#s5" data-go="s5">만든 것</a>
+      <a href="#s1" data-go="s1">과정</a>
       <a href="#s12" data-go="s12">기술</a>
       <a class="keep" href="#s13" data-go="s13">연락</a>
     </nav>
@@ -353,68 +348,14 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
         <div class="counter"><b><span class="num" data-to="4">4</span>개</b><span>직접 배포한 AI 서비스</span></div>
       </div>
       <div class="cta hero-fade">
-        <a class="btn main" href="#s1" data-go="s1">스크롤해서 보기 ↓</a>
+        <a class="btn main" href="#s5" data-go="s5">만든 것 보기 ↓</a>
         <a class="btn" href="https://github.com/zln02" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- 1 데이터 -->
-  <section class="layer" id="s1" data-ch="1">
-    <div class="t">
-      <div class="kick"><span class="no">01</span> 1년의 여정</div>
-      <ol class="steps4" aria-label="성장 단계"><li class="on">데이터</li><li>모델</li><li>서비스</li><li>운영</li></ol>
-      <h2>생활 데이터로<br>감염병 유행을 미리 알 수 있을까</h2>
-      <div class="name">감염병 조기경보 실험 <span class="pill">Urban Immune · 공모전 대상</span></div>
-      <p>약국 판매·하수 검사·검색량 등 17개 시·도 데이터를 모으는 수집 파이프라인과 경보 점수를 만들고, 실제 환자 통계로 검증했습니다.</p>
-      <p class="learn"><b>해 본 것</b> — 시간 순서를 지킨 평가, 실제 통계·외부 자료와의 대조. 모델 점수만 보지 않고 검증하는 법을 익혔습니다.</p>
-      <button class="more" type="button" data-d="urban">자세히</button>
-    </div>
-    <div class="fa"><div class="m wide contain white"><img src="ui_clinical.jpg" alt="실제 환자 통계와 예측을 비교한 그래프" loading="lazy"></div></div>
-  </section>
-
-  <!-- 2 모델 -->
-  <section class="layer" id="s2" data-ch="1">
-    <div class="t">
-      <div class="kick"><span class="no">01</span> 1년의 여정</div>
-      <ol class="steps4"><li class="done">데이터</li><li class="on">모델</li><li>서비스</li><li>운영</li></ol>
-      <h2>모델의 판단을<br>실제 행동에 연결</h2>
-      <div class="name">IoT 가전 제어 · 자동매매 <span class="pill">ThinQ Sentinel · Quant Agent</span></div>
-      <p>감염 위험에 맞춰 가전을 켜는 IoT 시제품(DX School 장려상)과, 코인·주식을 자동으로 주문하는 시스템(4개월 운영)을 만들었습니다.</p>
-      <p class="learn"><b>배운 것</b> — 모델이 맞아도 외부 서비스가 멈추면 전체가 멈춘다는 것. 그래서 운영을 공부하기 시작했습니다.</p>
-      <button class="more" type="button" data-d="model">자세히</button>
-    </div>
-    <div class="fa"><div class="m wide contain white"><img src="tq_admin.jpg" alt="ThinQ Sentinel 관리 화면" loading="lazy"></div></div>
-  </section>
-
-  <!-- 3 서비스 -->
-  <section class="layer" id="s3" data-ch="1">
-    <div class="t">
-      <div class="kick"><span class="no">01</span> 1년의 여정</div>
-      <ol class="steps4"><li class="done">데이터</li><li class="done">모델</li><li class="on">서비스</li><li>운영</li></ol>
-      <h2>사람이 쓰는<br>AI 서비스로 배포</h2>
-      <div class="name">의심 문자 확인 AI <span class="pill">곁눈 · 해커톤 아이디어상</span></div>
-      <p>어르신이 받은 의심 문자를 함께 확인하는 서비스. 서버(API)를 만들고 클라우드에 배포했습니다.</p>
-      <p class="learn"><b>배운 것</b> — AI가 "안전합니다"라고 단정하기보다 근거를 보여 주는 쪽이 사용자에게 안전하다는 것.</p>
-    </div>
-    <div class="fa"><div class="m phone"><img src="gy_question.jpg" alt="곁눈 앱이 확인 질문을 보여 주는 화면" loading="lazy"></div></div>
-  </section>
-
-  <!-- 4 운영 -->
-  <section class="layer" id="s4" data-ch="1">
-    <div class="t">
-      <div class="kick"><span class="no">01</span> 1년의 여정</div>
-      <ol class="steps4"><li class="done">데이터</li><li class="done">모델</li><li class="done">서비스</li><li class="on">운영</li></ol>
-      <h2>지금은,<br>매일 쓰이는 서비스를 운영</h2>
-      <div class="name">2026.09 – 현재 · 서비스 3개</div>
-      <p>학교 AI 업무 도우미, 수업 자료 AI 제작 도구, 관광 홍보 쇼츠 AI. 선생님 12명과 현장 참가자 9명이 직접 썼습니다.</p>
-      <p class="learn"><b>지금 하는 일</b> — 쓰는 사람의 불편을 듣고 고치고, 문제가 생기면 다시 안 생기게 장치를 붙입니다.</p>
-    </div>
-    <div class="fa"><div class="m wide"><img src="noan_demo_poster.jpg" alt="학교 AI 업무 도우미 첫 화면" loading="lazy"></div></div>
-  </section>
-
   <!-- 5 ① 교사 스튜디오 -->
-  <section class="layer" id="s5" data-ch="2">
+  <section class="layer" id="s5" data-ch="1">
     <div class="t">
       <div class="kick"><span class="no">①</span> AI 서비스 개발</div>
       <h2>말 한 줄을 받아,<br>실제로 돌아가는 결과로</h2>
@@ -446,7 +387,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   </section>
 
   <!-- 6 ① 곁눈 -->
-  <section class="layer" id="s6" data-ch="2">
+  <section class="layer" id="s6" data-ch="1">
     <div class="t">
       <div class="kick"><span class="no">①</span> AI 서비스 개발</div>
       <h2>AI가 단정하지 않고,<br>근거를 보여 주게</h2>
@@ -459,7 +400,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   </section>
 
   <!-- 7 ② 학교 AI 업무 도우미 (영상) -->
-  <section class="layer" id="s7" data-ch="3">
+  <section class="layer" id="s7" data-ch="2">
     <div class="t">
       <div class="kick"><span class="no">②</span> 배포와 운영</div>
       <h2>만들고 끝내지 않고,<br>매일 쓰이게</h2>
@@ -472,7 +413,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   </section>
 
   <!-- 8 ② 사용 흐름 -->
-  <section class="layer" id="s8" data-ch="3">
+  <section class="layer" id="s8" data-ch="2">
     <div class="t">
       <div class="kick"><span class="no">②</span> 배포와 운영</div>
       <h2>업무를 고르면,<br>AI에게 보낼 문장까지</h2>
@@ -496,7 +437,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   </section>
 
   <!-- 9 ② 운영하면서 생긴 일 -->
-  <section class="layer" id="s9" data-ch="3">
+  <section class="layer" id="s9" data-ch="2">
     <div class="t">
       <div class="kick"><span class="no">②</span> 배포와 운영</div>
       <h2>운영하면서<br>직접 붙인 장치들</h2>
@@ -511,7 +452,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   </section>
 
   <!-- 10 ③ AI-이음 흐름 -->
-  <section class="layer" id="s10" data-ch="4">
+  <section class="layer" id="s10" data-ch="3">
     <div class="t">
       <div class="kick"><span class="no">③</span> 현장 문제와 협업</div>
       <h2>현장의 문제를 듣고,<br>팀과 함께 끝까지</h2>
@@ -543,7 +484,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   </section>
 
   <!-- 11 ③ 결과 -->
-  <section class="layer" id="s11" data-ch="4">
+  <section class="layer" id="s11" data-ch="3">
     <div class="t">
       <div class="kick"><span class="no">③</span> 현장 문제와 협업</div>
       <h2>9명 중 8명이<br>혼자 끝까지 완성</h2>
@@ -551,13 +492,41 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
       <p>현장 시험 참가자 9명 중 8명이 도움 없이 영상을 완성했고, 관광지 10곳 시험 제작도 모두 완성했습니다.</p>
       <div class="mini"><div><b>8 / 9명</b><span>혼자 끝까지 완성</span></div><div><b>10 / 10편</b><span>관광지 시험 제작</span></div><div><b>400곳</b><span>미리 검증한 관광지</span></div></div>
     </div>
-    <div class="fa"><figure class="shots"><img src="ie_phones.jpg" alt="AI-이음으로 만든 관광지 홍보 쇼츠 3편 화면" loading="lazy"><figcaption>시험 제작한 쇼츠 중 2편 · 화면 왼쪽 위에 'AI 활용' 표시</figcaption></figure></div>
+    <div class="fa"><div class="m phone"><img src="ie_short.jpg" alt="AI-이음으로 만든 관광지 홍보 쇼츠 화면, 왼쪽 위에 AI 활용 표시" loading="lazy"><span class="label">시험 제작한 쇼츠 중 한 편</span></div></div>
+  </section>
+
+  <!-- 1 데이터 -->
+  <section class="layer" id="s1" data-ch="4">
+    <div class="t">
+      <div class="kick"><span class="no">04</span> 여기까지 온 과정</div>
+      <ol class="steps4" aria-label="성장 단계"><li class="on">데이터</li><li>모델</li><li class="done">서비스 ↑</li><li class="done">운영 ↑</li></ol>
+      <h2>시작은 데이터였습니다</h2>
+      <div class="name">감염병 조기경보 실험 <span class="pill">Urban Immune · 공모전 대상</span></div>
+      <p>앞에서 본 서비스들을 만들기 전, 생활 데이터로 감염병 유행을 미리 알 수 있을지 실험했습니다. 약국 판매·하수 검사·검색량 등 17개 시·도 데이터를 모으는 수집 파이프라인과 경보 점수를 만들고, 실제 환자 통계로 검증했습니다.</p>
+      <p class="learn"><b>해 본 것</b> — 시간 순서를 지킨 평가, 실제 통계·외부 자료와의 대조. 모델 점수만 보지 않고 검증하는 법을 익혔습니다.</p>
+      <button class="more" type="button" data-d="urban">자세히</button>
+    </div>
+    <div class="fa"><div class="m wide contain white"><img src="ui_clinical.jpg" alt="실제 환자 통계와 예측을 비교한 그래프" loading="lazy"></div></div>
+  </section>
+
+  <!-- 2 모델 -->
+  <section class="layer" id="s2" data-ch="4">
+    <div class="t">
+      <div class="kick"><span class="no">04</span> 여기까지 온 과정</div>
+      <ol class="steps4" aria-label="성장 단계"><li class="done">데이터</li><li class="on">모델</li><li class="done">서비스 ↑</li><li class="done">운영 ↑</li></ol>
+      <h2>모델의 판단을<br>실제 행동에 연결</h2>
+      <div class="name">IoT 가전 제어 · 자동매매 <span class="pill">ThinQ Sentinel · Quant Agent</span></div>
+      <p>감염 위험에 맞춰 가전을 켜는 IoT 시제품(DX School 장려상)과, 코인·주식을 자동으로 주문하는 시스템(4개월 운영)을 만들었습니다.</p>
+      <p class="learn"><b>배운 것</b> — 모델이 맞아도 외부 서비스가 멈추면 전체가 멈춘다는 것. 그래서 배포와 운영을 공부했고, 앞에서 본 서비스들로 이어졌습니다.</p>
+      <button class="more" type="button" data-d="model">자세히</button>
+    </div>
+    <div class="fa"><div class="m wide contain white"><img src="tq_admin.jpg" alt="ThinQ Sentinel 관리 화면" loading="lazy"></div></div>
   </section>
 
   <!-- 12 기술 -->
   <section class="layer" id="s12" data-ch="5">
     <div class="t">
-      <div class="kick"><span class="no">04</span> 기술과 일하는 방식</div>
+      <div class="kick"><span class="no">05</span> 기술과 일하는 방식</div>
       <h2>무엇으로,<br>어떻게 만드나</h2>
       <ul class="prin">
         <li><b>만든 것은 운영까지 간다</b><span>배포하고, 사고가 나면 기록하고, 다시 안 나게 장치를 붙입니다.</span></li>
@@ -591,10 +560,10 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
 
 <nav class="chap" id="chap" aria-label="장면 이동">
   <button type="button" data-go="s0">시작</button>
-  <button type="button" data-go="s1">여정</button>
   <button type="button" data-go="s5">① 개발</button>
   <button type="button" data-go="s7">② 운영</button>
   <button type="button" data-go="s10">③ 현장</button>
+  <button type="button" data-go="s1">과정</button>
   <button type="button" data-go="s12" class="xs">기술</button>
   <button type="button" data-go="s13">연락</button>
 </nav>
@@ -791,7 +760,7 @@ function ready(){const i=idx((location.hash||'').slice(1));if(i>0)setTimeout(()=
 if(STAGE){(async()=>{const tick=()=>new Promise(r=>setTimeout(r,0));
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
-  const HOLD=1,TR=1,labels=[0];let settled=0;
+  const HOLD=1,TR=1,labels=[0];let settled=0,jump=-1,jumpT;
   const GEO=new Map();
   let mKey='';const measure=()=>{const key=innerWidth+'x'+innerHeight+(document.fonts?document.fonts.status:'');if(key===mKey)return;mKey=key;root.classList.add('measure');scenes.forEach(s=>{const m=$('.m',s);if(!m)return;const fa=m.parentElement,phone=m.classList.contains('phone'),pad=phone?9:12,top=phone?9:26;
     GEO.set(s,{x:fa.offsetLeft+m.offsetLeft-pad,y:fa.offsetTop+m.offsetTop-top,width:m.offsetWidth+pad*2,height:m.offsetHeight+top+pad,borderRadius:phone?40:18,phone})});root.classList.remove('measure')};
@@ -824,13 +793,14 @@ if(STAGE){(async()=>{const tick=()=>new Promise(r=>setTimeout(r,0));
   labels.forEach((L,i)=>tl.addLabel('s'+i,L));
   await tick();
   const st=ScrollTrigger.create({animation:tl,trigger:stage,start:'top top',end:()=>'+='+Math.round(tl.duration()*innerHeight*.55),pin:true,scrub:.6,invalidateOnRefresh:true,
-    snap:{snapTo:v=>{const D=tl.duration(),P=labels.map(L=>L/D);let n=0;P.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(P[n]-v))n=i});
+    snap:{snapTo:v=>{const D=tl.duration(),P=labels.map(L=>L/D);if(jump>=0)return P[jump];let n=0;P.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(P[n]-v))n=i});
         if(n!==settled)return P[n];const d=v-P[settled],seg=2/D;
         if(Math.abs(d)>seg*.14){const k=Math.max(0,Math.min(N-1,settled+Math.sign(d)));return P[k]}return P[settled]},
       inertia:false,duration:{min:.25,max:.7},delay:.08,ease:'power1.inOut',
       onComplete:self=>{const D=tl.duration(),v=self.progress;let n=0;labels.forEach((L,i)=>{if(Math.abs(L/D-v)<Math.abs(labels[n]/D-v))n=i});settled=n}},
     onUpdate:s=>{const time=s.progress*tl.duration();let k=0;labels.forEach((L,i)=>{if(time>=L-TR*.5)k=i});setActive(k);prog.style.transform=`scaleX(${s.progress})`}});
-  goTo=(i,instant)=>{settled=i;const sn=st.getTween&&st.getTween(true);sn&&sn.kill();const y=st.start+(labels[i]/tl.duration())*(st.end-st.start)+2;window.scrollTo({top:y,behavior:instant?'auto':'smooth'})};
+  goTo=(i,instant)=>{settled=i;jump=i;clearTimeout(jumpT);jumpT=setTimeout(()=>{jump=-1},2200);const sn=st.getTween&&st.getTween(true);sn&&sn.kill();const y=st.start+(labels[i]/tl.duration())*(st.end-st.start)+2;window.scrollTo({top:y,behavior:instant?'auto':'smooth'})};
+  ['wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{jump=-1},{passive:true}));
   /* keyboard: arrows / PageUp·Down / Space / Home / End move one scene */
   addEventListener('keydown',e=>{if(drawer.classList.contains('on')||e.altKey||e.ctrlKey||e.metaKey)return;
     const t=e.target;if(t&&t.closest&&t.closest('button,a,input,textarea,select,video,[contenteditable]'))return;
