@@ -101,6 +101,7 @@ html.lock{overflow:hidden}
 .counter{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel)}
 .counter b{display:block;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
 .counter>span{font-size:13.5px;color:var(--mute)}
+.counters.caps .counter b{font-size:clamp(17px,1.5vw,21px);line-height:1.3;letter-spacing:-.02em;margin-bottom:4px}
 .cta{display:flex;gap:10px;flex-wrap:wrap}
 
 /* media boxes (one per scene) */
@@ -293,6 +294,8 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   .counters{grid-template-columns:minmax(0,1fr);gap:8px;margin:22px 0}
   .counter{display:flex;align-items:baseline;gap:12px;padding:11px 14px}
   .counter b{font-size:26px;flex:none}
+  .counters.caps .counter{display:block}
+  .counters.caps .counter b{font-size:17px}
   .hero h1{margin:14px 0 16px}
   .ie-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
   .ie-step{font-size:11px;padding:6px 2px}
@@ -342,10 +345,10 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
         <span class="h-line"><span class="g">끝까지 해 봤습니다.</span></span>
       </h1>
       <p class="sub hero-fade">1년 동안 데이터로 시작해 모델을 만들고, 서비스로 배포해서, 지금은 실제 사용자가 쓰는 서비스를 운영하고 있습니다.</p>
-      <div class="counters hero-fade">
-        <div class="counter"><b><span class="num" data-to="12">12</span>명</b><span>선생님이 쓰는 학교 AI 사이트, 혼자 운영</span></div>
-        <div class="counter"><b>9명 중 <span class="num" data-to="8">8</span>명</b><span>현장 시험에서 혼자 홍보 영상 완성</span></div>
-        <div class="counter"><b><span class="num" data-to="4">4</span>개</b><span>직접 배포한 AI 서비스</span></div>
+      <div class="counters caps hero-fade">
+        <div class="counter"><b>AI 서비스 개발</b><span>근거를 찾아 답하는 API, AI가 쓰는 제작 도구</span></div>
+        <div class="counter"><b>배포와 운영</b><span>클라우드 배포, 실제 사용자가 쓰는 서비스를 혼자 운영</span></div>
+        <div class="counter"><b>현장 검증과 협업</b><span>팀으로 만들고, 현장 담당자와 직접 시험</span></div>
       </div>
       <div class="cta hero-fade">
         <a class="btn main" href="#s5" data-go="s5">만든 것 보기 ↓</a>
@@ -406,7 +409,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
       <h2>만들고 끝내지 않고,<br>매일 쓰이게</h2>
       <div class="name">학교 AI 업무 도우미 <span class="pill hot">운영 중 · 혼자 개발·운영</span></div>
       <p>학교에 AI 도구는 있는데 선생님들이 무엇부터 할지 몰라 쓰지 않았습니다. 업무별 안내서와 AI에게 보낼 문장을 담은 사이트를 만들어 <b>교원 연수 2회</b>를 진행했습니다.</p>
-      <div class="mini"><div><b>12명</b><span>쓰는 선생님</span></div><div><b>25장</b><span>업무 안내서</span></div><div><b>46개</b><span>AI 도구 사전</span></div></div>
+      <div class="mini"><div><b>혼자</b><span>기획·개발·운영</span></div><div><b>25장</b><span>업무 안내서</span></div><div><b>46개</b><span>AI 도구 사전</span></div></div>
       <button class="more" type="button" data-d="noan">자세히</button>
     </div>
     <div class="fa"><div class="m wide"><video class="sv" muted playsinline loop preload="none" poster="noan_demo_poster.jpg" src="noan_demo.mp4"></video><span class="label">실제 사이트 화면 녹화 · 기관 이름은 가림</span></div></div>
@@ -487,10 +490,10 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   <section class="layer" id="s11" data-ch="3">
     <div class="t">
       <div class="kick"><span class="no">③</span> 현장 문제와 협업</div>
-      <h2>9명 중 8명이<br>혼자 끝까지 완성</h2>
-      <div class="name">관광 홍보 쇼츠 AI · 현장 시험 결과</div>
-      <p>현장 시험 참가자 9명 중 8명이 도움 없이 영상을 완성했고, 관광지 10곳 시험 제작도 모두 완성했습니다.</p>
-      <div class="mini"><div><b>8 / 9명</b><span>혼자 끝까지 완성</span></div><div><b>10 / 10편</b><span>관광지 시험 제작</span></div><div><b>400곳</b><span>미리 검증한 관광지</span></div></div>
+      <h2>현장에서<br>직접 시험했습니다</h2>
+      <div class="name">관광 홍보 쇼츠 AI · 현장 시험</div>
+      <p>지역 홍보 담당자들이 직접 써 보는 현장 시험을 열었고, 참가자 대부분이 도움 없이 영상을 끝까지 만들었습니다. 관광지 10곳 시험 제작도 마쳤습니다.</p>
+      <div class="mini"><div><b>현장 시험</b><span>담당자가 직접 사용</span></div><div><b>10편</b><span>관광지 시험 제작</span></div><div><b>400곳</b><span>미리 검증한 관광지</span></div></div>
     </div>
     <div class="fa"><div class="m phone"><img src="ie_short.jpg" alt="AI-이음으로 만든 관광지 홍보 쇼츠 화면, 왼쪽 위에 AI 활용 표시" loading="lazy"><span class="label">시험 제작한 쇼츠 중 한 편</span></div></div>
   </section>
@@ -627,7 +630,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   <dl class="psr">
     <div><dt>문제</dt><dd>학교에 AI 도구는 있는데, 선생님들이 <b>무엇부터 해야 할지 몰라</b> 거의 쓰지 않았습니다.</dd></div>
     <div><dt>만든 것</dt><dd>"무엇을 하시려고요?"로 시작해 업무를 고르면 <b>따라 할 순서와 AI에게 보낼 부탁 문장</b>을 보여 주는 사이트.</dd></div>
-    <div><dt>결과</dt><dd>업무 안내서 25장, AI 도구 사전 46개를 만들어 운영 중이고, 이 사이트로 <b>교원 연수 2회</b>를 진행했습니다.</dd></div>
+    <div><dt>결과</dt><dd>업무 안내서 25장, AI 도구 사전 46개를 만들어 선생님 12명과 함께 쓰고 있고, 이 사이트로 <b>교원 연수 2회</b>를 진행했습니다.</dd></div>
   </dl>
   <h4>개발자용 상세</h4>
   <ul class="log">
@@ -648,7 +651,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   <dl class="psr">
     <div><dt>문제</dt><dd>지역 홍보 담당자에게는 영상 제작 인력이 없고, AI로 만들면 <b>틀린 정보나 저작권 문제</b>가 섞일 위험이 있습니다.</dd></div>
     <div><dt>만든 것</dt><dd>공공 관광정보로 대본·그림·영상을 만들고, <b>사실·출처·저작권·AI 표시</b>를 자동으로 검사한 뒤 담당자가 확인하고 받게 했습니다.</dd></div>
-    <div><dt>결과</dt><dd>현장 시험에서 <b>참가자 9명 중 8명이 혼자 영상을 완성</b>했고, 관광지 10곳 시험 제작도 모두 완성했습니다.</dd></div>
+    <div><dt>결과</dt><dd>소규모 현장 시험에서 참가자 9명 중 8명이 혼자 영상을 완성했고, 관광지 10곳 시험 제작도 모두 완성했습니다.</dd></div>
   </dl>
   <h4>개발자용 상세 · 협업</h4>
   <ul class="log">
