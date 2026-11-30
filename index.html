@@ -54,7 +54,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .layer.full{grid-template-columns:minmax(0,1fr)}
 .t{position:relative;z-index:3}
 .fa{position:relative;z-index:2;display:grid;place-items:center;min-height:0}
-.st .stage{height:100svh;overflow:hidden}
+.st .stage{height:100vh;height:100svh;overflow:hidden}
+html:not(.js) [data-d]{display:none!important}
+html.lock{overflow:hidden}
 .st .layer{position:absolute;inset:0;padding:92px var(--side) 92px}
 .st .layer .fa{height:100%}
 
@@ -300,6 +302,13 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   .chap .xs{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  html.st .stage{position:static!important;height:auto!important;max-height:none!important;width:auto!important;transform:none!important;top:auto!important;left:auto!important;overflow:visible!important}
+  html.st .layer{position:relative!important;inset:auto!important;page-break-after:always}
+  .layer,.layer .t,.layer .fa{opacity:1!important;visibility:visible!important;transform:none!important}
+  .bezel,.chap,.top,.cur,.scrim,.drawer,.bg{display:none!important}
+  .pin-spacer{padding:0!important;height:auto!important}
+}
 </style>
 </head>
 <body>
@@ -307,12 +316,12 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
 
 <header class="top">
   <div class="in">
-    <a class="brand" href="#" data-go="0">Portfolio</a>
+    <a class="brand" href="#" data-go="s0">Portfolio</a>
     <nav aria-label="바로가기">
-      <a href="#s1" data-go="1">여정</a>
-      <a href="#s5" data-go="5">만든 것</a>
-      <a href="#s12" data-go="12">기술</a>
-      <a class="keep" href="#s13" data-go="13">연락</a>
+      <a href="#s1" data-go="s1">여정</a>
+      <a href="#s5" data-go="s5">만든 것</a>
+      <a href="#s12" data-go="s12">기술</a>
+      <a class="keep" href="#s13" data-go="s13">연락</a>
     </nav>
   </div>
   <div class="prog" id="prog"></div>
@@ -336,7 +345,7 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
         <div class="counter"><b><span class="num" data-to="4">4</span>개</b><span>직접 배포한 AI 서비스</span></div>
       </div>
       <div class="cta hero-fade">
-        <a class="btn main" href="#s1" data-go="1">스크롤해서 보기 ↓</a>
+        <a class="btn main" href="#s1" data-go="s1">스크롤해서 보기 ↓</a>
         <a class="btn" href="https://github.com/zln02" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
@@ -573,13 +582,13 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
 </main>
 
 <nav class="chap" id="chap" aria-label="장면 이동">
-  <button type="button" data-go="0">시작</button>
-  <button type="button" data-go="1">여정</button>
-  <button type="button" data-go="5">① 개발</button>
-  <button type="button" data-go="7">② 운영</button>
-  <button type="button" data-go="10">③ 현장</button>
-  <button type="button" data-go="12" class="xs">기술</button>
-  <button type="button" data-go="13">연락</button>
+  <button type="button" data-go="s0">시작</button>
+  <button type="button" data-go="s1">여정</button>
+  <button type="button" data-go="s5">① 개발</button>
+  <button type="button" data-go="s7">② 운영</button>
+  <button type="button" data-go="s10">③ 현장</button>
+  <button type="button" data-go="s12" class="xs">기술</button>
+  <button type="button" data-go="s13">연락</button>
 </nav>
 
 <footer>2026.11 · 추적 스크립트 없음 · 프로젝트 화면은 모두 실제 화면입니다</footer>
@@ -745,8 +754,12 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const G=!!(window.gsap&&window.ScrollTrigger)&&!RM;
+const MIN_H=540, roomy=()=>innerHeight>=MIN_H;
+const STAGE=G&&roomy();
 const root=document.documentElement;
-if(G) root.classList.add('st');
+root.classList.add('js');
+if(STAGE) root.classList.add('st');
+let _rz;addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>{if(G&&roomy()!==STAGE)location.reload()},400)});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const stage=$('#stage'), scenes=$$('.layer'), N=scenes.length, bezel=$('#bezel'), notch=$('.notch',bezel), dots=$('.dots',bezel);
 const prog=$('#prog'), chapBtns=$$('#chap button');
@@ -754,23 +767,24 @@ let active=-1;
 
 /* ---------- drawer ---------- */
 const drawer=$('#drawer'),scrim=$('#scrim'),drBody=$('#drBody');let lastFocus=null;
-function openD(id){const t=$('#d-'+id);if(!t)return;drBody.innerHTML='';drBody.appendChild(t.content.cloneNode(true));drawer.scrollTop=0;lastFocus=document.activeElement;drawer.classList.add('on');scrim.classList.add('on');drawer.setAttribute('aria-hidden','false');$('#drX').focus()}
-function closeD(){drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');lastFocus&&lastFocus.focus()}
+function openD(id){const t=$('#d-'+id);if(!t)return;drBody.innerHTML='';drBody.appendChild(t.content.cloneNode(true));drawer.scrollTop=0;lastFocus=document.activeElement;drawer.classList.add('on');scrim.classList.add('on');root.classList.add('lock');drawer.setAttribute('aria-hidden','false');$('#drX').focus()}
+function closeD(){root.classList.remove('lock');drawer.classList.remove('on');scrim.classList.remove('on');drawer.setAttribute('aria-hidden','true');lastFocus&&lastFocus.focus()}
 $$('[data-d]').forEach(b=>b.addEventListener('click',()=>openD(b.dataset.d)));
 $('#drX').addEventListener('click',closeD);scrim.addEventListener('click',closeD);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('on'))closeD()});
 
+$$('video').forEach(v=>v.addEventListener('error',()=>{v.removeAttribute('src');v.load()},{once:true}));
 /* ---------- active scene handling ---------- */
 function setActive(i){
   if(i===active)return; active=i;
   scenes.forEach((s,k)=>{s.classList.toggle('on',k===i);$$('video.sv',s).forEach(v=>{if(k===i&&!RM){v.preload='auto';v.play().catch(()=>{})}else v.pause()})});
   const ch=+scenes[i].dataset.ch;
-  chapBtns.forEach(b=>{const c=+scenes[+b.dataset.go].dataset.ch;b.classList.toggle('on',c===ch);b.classList.toggle('done',c<ch)});
+  chapBtns.forEach(b=>{const t=document.getElementById(b.dataset.go);if(!t)return;const c=+t.dataset.ch;b.classList.toggle('on',c===ch);b.classList.toggle('done',c<ch)});
 }
 
 /* ---------- stage timeline ---------- */
 let goTo=i=>{const el=scenes[i];el&&el.scrollIntoView({behavior:RM?'auto':'smooth'})};
-if(G){
+if(STAGE){
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize:true});
   const HOLD=1,TR=1,labels=[0];
@@ -818,7 +832,9 @@ if(G){
   scenes.forEach(s=>io.observe(s));
   addEventListener('scroll',()=>{const h=root;prog.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
 }
-$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();goTo(+b.dataset.go)}));
+const idx=id=>scenes.findIndex(s=>s.id===id);
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{const i=idx(b.dataset.go);if(i<0)return;e.preventDefault();goTo(i);try{history.replaceState(null,'','#'+b.dataset.go)}catch(_){}}));
+addEventListener('load',()=>{const i=idx((location.hash||'').slice(1));if(i>0)setTimeout(()=>goTo(i),STAGE?350:0)});
 
 /* ---------- cursor engine ---------- */
 function Cursor(box){
@@ -834,7 +850,7 @@ function Cursor(box){
 }
 function runner(scene,loop){
   let stop=false;
-  const isOn=()=>scene.classList.contains('on');
+  const isOn=()=>scene.classList.contains('on')&&!document.hidden;
   const gate=async()=>{while(!isOn()&&!stop)await wait(200);if(!stop)await wait(450);return !stop&&isOn()};
   (async()=>{try{while(!stop){if(!await gate())continue;await loop(()=>stop||!isOn())}}catch(e){}})();
   return{halt(){stop=true}};
