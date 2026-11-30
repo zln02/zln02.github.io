@@ -84,7 +84,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.main{background:var(--grad);color:#170a12;border:0}
 
 /* hero */
-.hero h1{font-size:clamp(40px,6.6vw,88px);line-height:1.06;letter-spacing:-.045em;font-weight:850;margin:18px 0 24px}
+.hero h1{font-size:clamp(40px,6.6vw,88px);line-height:1.06;letter-spacing:-.045em;font-weight:850;margin:0 0 24px}
 .h-line{display:block;overflow:hidden;padding-bottom:.06em}
 .h-line>span{display:inline-block}
 .hero .sub{font-size:clamp(16.5px,1.5vw,19px);color:var(--mute);max-width:640px}
@@ -324,7 +324,6 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   <!-- 0 -->
   <section class="layer full hero" id="s0" data-ch="0">
     <div class="t">
-      <span class="pill hot">AI · 백엔드 개발자 (신입) · 광주</span>
       <h1>
         <span class="h-line"><span>AI 서비스를</span></span>
         <span class="h-line"><span>기획부터 운영까지</span></span>
@@ -692,13 +691,13 @@ footer{padding:30px var(--side) 40px;text-align:center;font-size:12.5px;color:va
   </dl>
   <h4>개발자용 상세</h4>
   <ul class="log">
-    <li class="y">경보 F1 0.907 — 시간 순서대로 나눠 미래 데이터가 섞이지 않게 검증 (walk-forward)</li>
+    <li class="y">경보 F1 0.907 — ML 모델이 아니라 3계층 가중치 규칙 점수(2개 이상 신호가 함께 오를 때만 경보)로 낸 결과</li>
     <li class="w">의심: 정답 라벨이 입력 데이터(약국 판매)로 만든 대리 라벨이었음</li>
     <li class="n">질병관리청 실제 통계와 61주 비교 → 일치도 거의 없음 (Cohen κ 0.058) → "임상 예측 성능" 주장 철회</li>
     <li class="y">모델과 무관한 WHO 자료로 다시 확인 → 약국 신호만 앞서 움직임</li>
     <li class="w">신호를 넣은 모델이 "지난주 값을 그대로 쓰는 단순 예측"보다 낫지 않았음</li>
   </ul>
-  <div class="tags"><span>Python</span><span>XGBoost</span><span>SHAP</span><span>FastAPI</span></div>
+  <div class="tags"><span>Python</span><span>scikit-learn</span><span>SHAP</span><span>FastAPI</span></div>
   <div class="links"><a href="https://github.com/zln02/urban-immune-system" target="_blank" rel="noopener">코드 ↗</a></div>
 </template>
 
