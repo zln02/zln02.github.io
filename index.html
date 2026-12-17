@@ -1,572 +1,985 @@
 <!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>웹사이트 제작과 AI 업무 자동화 | zln02</title>
-<meta name="description" content="학교 업무 사이트와 교사 스튜디오, 영상 제작 도구 AI-이음, 의심 문자 확인 서비스 곁눈을 소개합니다. 웹 개발부터 Python 기반 업무 자동화까지 담당한 범위와 결과를 확인하세요.">
-<meta property="og:title" content="웹사이트 제작과 AI 업무 자동화 | zln02">
-<meta property="og:description" content="학교 업무 사이트와 교사 스튜디오, 영상 제작 도구 AI-이음, 의심 문자 확인 서비스 곁눈을 소개합니다. 웹 개발부터 Python 기반 업무 자동화까지 담당한 범위와 결과를 확인하세요.">
-<meta property="og:image" content="https://zln02.github.io/og.jpg">
-<meta name="theme-color" content="#fafbf9">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23184bf4' d='M2 6h32l-7 7H2zM2 30l7-7h25v7zM13 15h12l-9 6H4z'/%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js');if(new URLSearchParams(location.search).get('motion')==='off')document.documentElement.classList.add('still');</script>
-
-<style>
-:root{--paper:#fafbf9;--fg:#101318;--ink:#333b46;--muted:#58616d;--line:#dce0e3;--blue:#1646eb;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--bar:76px}
-*{box-sizing:border-box}
-html{scroll-padding-top:calc(var(--bar) + 16px);-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--fg);font:16px/1.62 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.023em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4,figure,p,dl,dd,ul{margin:0}button,a,summary{-webkit-tap-highlight-color:transparent;cursor:pointer}button{font:inherit;letter-spacing:inherit;border:0;background:none;color:inherit;padding:0}a{color:inherit;text-decoration:none}
-button,a,.brow,.bar,.bar nav,.out,.actions,.wh,.switch,.mail,footer .wrap,.choose{display:inline-flex;align-items:center}
-button,a{justify-content:center;gap:7px}
-a:hover,button:hover,summary:hover strong{color:var(--blue)}a:focus-visible,button:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #2966ff;outline-offset:4px;border-radius:4px}
-::selection{background:#d6e6ff;color:#082e95}
-.wrap{width:min(86%,1216px);margin-inline:auto}
-.skip{position:fixed;top:-100px;background:white;color:var(--blue);padding:10px;left:18px;z-index:15}.skip:focus{top:12px}
-header{position:sticky;z-index:10;top:0;background:rgba(250,251,249,.95);backdrop-filter:blur(16px);border-bottom:1px solid #14182113}
-.bar{display:flex;height:var(--bar);justify-content:space-between;font-size:15px;font-weight:590}
-.wordmark{font-size:28px;letter-spacing:-.065em;font-weight:810;gap:7px;line-height:1}.wordmark svg{margin-top:2px}
-.bar nav{gap:34px;margin-left:auto;margin-right:40px}
-.bar a{min-height:44px}.out{gap:30px}.out:before{content:"";width:1px;height:16px;background:#cdd1da}.bar a[aria-current],.bar nav a:hover{color:var(--blue)}
-.contact{background:var(--fg);color:white;line-height:1;border-radius:50px;padding:0 19px}.contact:hover{background:var(--blue);color:white}
-.intro{display:grid;grid-template-columns:49% 51%;align-items:center;padding:clamp(36px,4.7vw,75px) 0 clamp(39px,5vw,82px);position:relative}
-.brow{font:600 13px/20px var(--mono);letter-spacing:.07em;gap:11px;color:var(--blue)}
-.brow span{display:block;width:9px;height:9px;background:currentColor;border-radius:50%}.brow i{display:block;width:34px;height:1px;background:currentColor;opacity:.6}
-h1{font-size:clamp(54px,6.35vw,89px);line-height:1.11;letter-spacing:-.049em;word-spacing:.052em;margin:19px 0 22px;font-weight:755;text-wrap:balance}
-.stop{color:var(--blue);margin-left:.02em}
-.copy p{color:#464e5a;font-size:clamp(17px,1.35vw,20px);letter-spacing:-.026em;line-height:1.72;max-width:25.5em;text-wrap:pretty}
-.copy p strong{font-weight:700;color:var(--fg)}
-.actions{gap:30px;margin-top:32px;font-weight:640;font-size:16px}
-.primary{gap:19px;min-height:54px;border-radius:9px;padding:0 22px;color:#fff;background:var(--blue);box-shadow:0 3px 4px #1745f315}
-.primary:hover{color:#fff;background:#0c32c7}.textlink{min-height:46px}
-
-@keyframes show{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:no-preference){
- html:not(.still){scroll-behavior:smooth}
- html:not(.still) :is(button,a,summary strong,.plus,.thumb img){transition:color .22s,background-color .22s,transform .3s}
-
- html:not(.still) details[open] .expanded{animation:show .28s ease-out}
- html:not(.still) .primary:hover{transform:translateY(-2px)}
- html:not(.still) summary:hover .thumb img{transform:scale(1.075)}
-}
-.wh{display:flex;justify-content:space-between;padding:0 0 22px;align-items:center;border-bottom:1.6px solid var(--fg)}
-h2{font-size:clamp(32px,3.1vw,44px);letter-spacing:-.059em;font-weight:740;line-height:1.25}
-sup{font:500 15px var(--mono);letter-spacing:-.045em;color:var(--blue);vertical-align:top;position:relative;top:5px;margin-left:10px}
-.switch{border:1px solid var(--line);padding:3px;gap:2px;border-radius:9px;background:#f1f3f4}
-.switch button,.choose button{color:var(--muted);font-size:14px;font-weight:590;padding:5px 13px;min-height:36px;border-radius:6px}
-.switch button[aria-pressed=true],.choose button[aria-pressed=true]{box-shadow:0 1px 4px #0e20471c;background:white;color:var(--fg)}
-.switch button[aria-pressed=false]:hover,.choose button:hover{color:var(--blue)}
-summary{display:grid;grid-template-columns:3% 12% 23% 18% 1fr 4%;gap:2.2%;align-items:center;list-style:none;padding:25px 0}
-summary::-webkit-details-marker{display:none}
-.sn{font:500 14px var(--mono);color:var(--muted)}
-.thumb{display:block;position:relative;width:100%;aspect-ratio:1.7;overflow:hidden;isolation:isolate;border-radius:7px;background:#eff1f4;box-shadow:0 0 0 1px #14192b12}
-.thumb img{width:100%;height:100%;display:block;object-fit:cover}.gy .thumb img{object-position:78% 45%;object-fit:cover}
-.ieum .thumb img{object-position:center 48%;transform:scale(1.12)}
-.itemname{display:grid;gap:3px}.itemname strong{font-size:clamp(21px,1.7vw,25px);line-height:1.22;letter-spacing:-.04em;font-weight:710}
-.itemname>span,.duty small,.proof{font-size:15px;color:var(--muted);line-height:1.52}.duty{font-weight:600}.duty small{display:block;font-weight:450;margin-top:3px}.proof{text-wrap:pretty}
-.plus{border:1px solid #c8cdd4;width:41px;height:41px;display:grid;place-items:center;justify-self:end;border-radius:50%}
-details[open] .plus{transform:rotate(45deg)}
-summary:hover .plus,details[open] .plus{background:var(--blue);border-color:var(--blue);color:white}
-.qtext{background:#172236;color:#9ec3ff;display:grid;place-items:center;height:100%;font:700 30px var(--mono)}
-.item{border-bottom:1px solid var(--line)}
-#items.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
-.grid .item:not(:has(details[open])) summary{grid-template-columns:1fr auto;gap:12px 20px;padding:30px 0;align-items:start}
-.grid .item:not(:has(details[open])) .thumb,.grid .item:not(:has(details[open])) .proof{grid-column:1/-1}
-.grid .item:not(:has(details[open])) .thumb{aspect-ratio:16/8.8;margin-bottom:10px}.grid .ieum .thumb img{object-fit:contain;background:#191d27;transform:none}.grid .item:not(:has(details[open])) .sn{display:none}
-.grid .item:not(:has(details[open])) .plus{grid-row:2;grid-column:2}.grid .item:not(:has(details[open])) .duty{grid-column:1/-1;font-size:15px}
-.grid .item:not(:has(details[open])) small{display:inline;margin-left:12px}
-.grid .item:has(details[open]){grid-column:1/-1}
-.expanded{display:grid;grid-template-columns:48% 1fr;gap:5.5%;padding:17px 0 58px;color:var(--ink);line-height:1.72}
-figure{position:sticky;top:calc(var(--bar) + 22px)}
-figure video,figure>img{border-radius:10px;width:100%;display:block;box-shadow:0 0 0 1px #18265816,0 6px 25px #1826580c;background:#eef0f4;object-fit:contain}
-figure video{aspect-ratio:16/9}.film{display:flex;gap:6%;justify-content:center;align-items:center;background:white;border:1px solid var(--line);border-radius:10px;padding:24px}
-.film img{display:block;max-width:43%;height:auto;max-height:390px;object-fit:contain}
-figcaption,.gloss{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.65}
-.choose{margin-top:14px;background:#edf0f4;gap:2px;padding:4px;border-radius:9px;flex-wrap:wrap}
-.terminal{background:#172236;border-radius:12px;color:white;padding:32px;font:600 20px/1.75 var(--mono)}
-.terminal span{display:block;color:#9ec3ff;font-size:15px}.terminal p{font:600 18px/1.8 "Pretendard Variable",sans-serif}.terminal p:first-of-type{margin-top:35px}
-.article{min-width:0}.article h4{font-size:21px;letter-spacing:-.04em;line-height:1.35;color:var(--fg);margin:26px 0 12px}.article .pill{display:block;color:var(--blue);font-size:14px;font-weight:600;margin-bottom:13px}
-.role,.psr>div{display:grid;grid-template-columns:45px 1fr;margin-bottom:13px}.role b,dt{font-weight:680;color:var(--fg)}
-.links,.tags{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:14px}
-.links a{font-weight:620;font-size:15px;min-height:40px;color:#1245ce}
-.links a:hover{text-decoration:underline;text-underline-offset:4px}.links span{align-self:center;font-size:14px}
-.log{padding-left:1.15em}.log li{margin:8px 0}.log li::marker{color:#7f8aac}
-.tags{gap:6px;margin-top:18px}.tags span{font:500 13px/1.6 var(--mono);color:#404d63;background:#eef1f5;border-radius:5px;padding:4px 9px}
-.skills,.about{margin-top:110px}.skills h2,.about h2{padding-bottom:24px;border-bottom:1.5px solid var(--fg)}
-.tile{display:grid;grid-template-columns:17% 1fr 37%;gap:3%;padding:26px 0;border-bottom:1px solid var(--line)}
-.tile h3,.about h3{font-size:20px;letter-spacing:-.04em}.tile p,.awards{color:var(--ink)}.tile .tags{margin-top:0;align-content:start}.aboutcols{display:grid;grid-template-columns:1fr 1.35fr;gap:32px;padding:30px 0 96px}.awards{list-style:none;padding:0}.awards li{margin-top:14px;display:grid;grid-template-columns:83px 1fr}
-.awards span,.awards b{font-weight:540;color:var(--muted)}.awards span{font:14px/1.8 var(--mono)}
-.end,footer{background:#121722;color:white}.end .wrap{display:flex;justify-content:space-between;padding-block:68px;align-items:center;gap:32px;flex-wrap:wrap}.end p{color:#c5cad3;margin-top:18px}
-.mail{position:relative;gap:14px}#email{font-size:clamp(21px,2.4vw,36px);letter-spacing:-.03em;font-weight:550;gap:14px}.end a:hover,footer a:hover,.end button:hover{color:#99bbff}
-#cp{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff4d}#status{position:absolute;right:0;top:105%;font-size:14px;color:#cedaf6}
-footer .wrap{border-top:1px solid #ffffff38;display:flex;padding:18px 0;gap:24px;color:#c5cad3;font-size:14px}footer span{margin-right:auto}footer a{min-height:44px}
-html:not(.js) :is(.choose,.switch,#cp,#motion){display:none}
-
-@media(max-width:1060px){
-.wrap{width:90%} .intro{grid-template-columns:51% 49%}.art{width:109%;margin-left:-5%}
-summary{grid-template-columns:3% 14% 24% 1fr 44px;gap:2%}.duty{grid-column:3;grid-row:2;font-size:14px;line-height:1.25}.duty small{display:inline;margin-left:8px;font-size:13px}.sn,.thumb,.proof,.plus{grid-row:1/3}.proof{grid-column:4}.plus{grid-column:5}.itemname{grid-column:3;grid-row:1}.grid .item:not(:has(details[open])) :is(.thumb,.itemname,.duty,.proof){grid-row:auto;grid-column:1/-1}.grid .item:not(:has(details[open])) .itemname{grid-column:1}
-.expanded{grid-template-columns:44% 1fr;gap:4%}.tile{grid-template-columns:20% 1fr}.tile .tags{grid-column:2}.aboutcols{grid-template-columns:1fr 1.25fr}
-}
-@media(max-width:820px){
-:root{--bar:66px}.bar nav{gap:22px;margin-right:22px}.out{gap:20px}.out:before{display:none}.intro{grid-template-columns:54% 46%}.copy p{font-size:16px}h1{font-size:clamp(45px,6.7vw,55px)}.actions{gap:16px;margin-top:23px;font-size:15px}.primary{min-height:48px;padding:0 15px;gap:10px}.art{width:112%;margin-left:-7%}
-.expanded{grid-template-columns:100%;gap:24px}.visual{max-width:640px}.aboutcols{grid-template-columns:1fr}.skills,.about{margin-top:80px}
-}
-@media(max-width:690px){
-:root{--bar:62px}.wrap{width:89%}.bar{font-size:14px}.wordmark{font-size:23px;gap:4px}.wordmark svg{width:26px}.bar nav{gap:16px;margin-right:18px}.out a:first-child,.contact svg{display:none}.bar .contact{min-height:36px;padding:0 13px}
-.intro{grid-template-columns:1fr;padding:44px 0 29px}.copy{max-width:465px}.brow{font-size:12px}h1{margin:14px 0 18px;font-size:clamp(43px,12.2vw,68px)}.copy p{max-width:27em;font-size:16px;line-height:1.64}.actions{margin-top:22px;gap:24px}.primary{padding:0 18px}.art{width:min(109%,432px);justify-self:center;margin:23px 0 0}.callouts text{font-size:17.5px;letter-spacing:-.75px}
-.wh{padding-bottom:13px}h2{font-size:29px}sup{font-size:12px;top:3px;margin-left:6px}.switch button{font-size:13px;min-height:34px;padding:4px 9px;gap:4px}
-summary{grid-template-columns:minmax(0,1fr) 35px;gap:8px 10px;padding:20px 0}.sn{display:none}.thumb{display:none}.itemname{gap:2px}.itemname,.proof,.duty,.plus{grid-column:1;grid-row:auto}.itemname strong{font-size:22px}.itemname>span{font-size:14px}.duty{margin-top:2px}.plus{grid-column:2;grid-row:1;width:34px;height:34px;align-self:start}.plus svg{width:20px}.proof{grid-column:1/-1;font-size:14px;color:#454f5b}
-#items.grid{grid-template-columns:1fr}.grid .item:not(:has(details[open])) .thumb{display:block}.grid .item:not(:has(details[open])) summary{gap:9px;padding:20px 0}
-.tile{display:block;padding:20px 0}.tile h3,.about h3{font-size:18px}.tile p{margin:8px 0 13px}.tile .tags{gap:5px}.aboutcols{padding-bottom:65px}.aboutcols li{grid-template-columns:74px 1fr;font-size:15px}.aboutcols span{font-size:13px}
-.article{font-size:15px}.expanded{padding:6px 0 28px;gap:18px}.choose{gap:1px}.choose button{padding:5px 8px;font-size:13px}.end .wrap{padding:46px 0 55px;gap:22px}.end p{font-size:15px}.mail{gap:8px}#email{font-size:clamp(17px,5.3vw,23px);gap:7px}footer .wrap{gap:14px;font-size:13px;flex-wrap:wrap}.skills,.about{margin-top:64px}.about h2,.skills h2{padding-bottom:16px}.switch svg{width:15px}
-}
-@media(max-width:380px){.bar nav{gap:9px;margin-right:10px}.wordmark{font-size:21px}.bar .contact{padding:0 10px}.bar{font-size:13px}.actions{gap:17px;font-size:14px}.primary{padding:0 14px}.switch button{padding:4px 7px}.art{margin-top:16px}.choose button{font-size:12px;padding:6px}.intro{padding-top:30px}.itemname strong{font-size:20px}}
-@media print{
-:root{--bar:0px;--paper:white}.wrap{width:100%}header,footer,.switch,.actions,.choose,.plus,#cp,.art{display:none}.intro{display:block;padding:0 0 30px}h1{font-size:34px}h1 br{display:none}.copy p{font-size:14px;max-width:100%}.expanded,#items.grid{display:block}.expanded{padding:0}.item,summary{break-inside:avoid}figure{position:static}figure img,figure video{max-height:180px;object-fit:contain}summary{grid-template-columns:4% 14% 24% 19% 1fr}.article,.end,.tile p{font-size:10pt}.end,.end p{color:black;background:none}.about,.skills{margin-top:16px}.aboutcols,.end .wrap{padding:14px 0}
-}
-@media (min-width:1061px) and (max-height:790px){.intro{padding:29px 0 44px}.art{width:100%}.brow{margin-top:8px}h1{font-size:min(6vw,80px)}.copy p{font-size:18px}.actions{margin-top:25px}}
-@media (max-width:690px){.switch button{min-height:38px}.callouts text{font-weight:560}}
-@media (max-width:360px){.out .contact{font-size:12px;padding:0 9px}.bar nav{gap:10px;margin-right:10px}.wordmark{font-size:20px}}
-#work:focus,.wrap:focus,.end:focus{outline:0}
-summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
-@media(hover:hover) and (min-width:1061px){
- #items:not(.grid) details:not([open]) .thumb:hover{overflow:visible;z-index:2;box-shadow:none}
- #items:not(.grid) details:not([open]) .thumb:hover img{position:absolute;bottom:-8px;left:0;width:clamp(310px,29vw,415px);height:auto;max-height:235px;object-fit:contain;background:#f1f4fa;border:5px solid white;border-radius:12px;transform:none;box-shadow:0 10px 38px #1f2e5633;pointer-events:none}
-}
-/* Project navigation and walkthrough */
-.wh{border-bottom:none;padding-bottom:11px}
-.filters,.steps{display:none}.js .filters,.js .steps{display:flex;align-items:center}
-.filters{gap:clamp(16px,2.6vw,38px);border-bottom:1px solid var(--line);flex-wrap:wrap;row-gap:0}
-.filters button{color:var(--muted);min-height:49px;font-size:16px;font-weight:590;border-bottom:2px solid transparent;margin-bottom:-1px}
-.filters button:hover,.filters button[aria-pressed=true]{color:var(--blue)}
-.filters button[aria-pressed=true]{border-color:currentColor}
-.item[hidden],.walkbody [hidden]{display:none}
-.lab .thumb{background:#153ee4}.lab .thumb svg{display:block}
-.walk{background:#0e2352;border-radius:16px;color:white;padding:clamp(21px,2.5vw,38px);background-image:linear-gradient(123deg,#143887 0%,#0e2557 60%,#11244c 100%)}
-.walktop{display:flex;align-items:center;justify-content:space-between;color:#c3d8ff;font:600 13px/1.5 var(--mono);letter-spacing:.05em}
-.walk h3{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.04em;margin:20px 0}
-.steps{justify-content:space-between;gap:5px;color:#9eb8ee;margin:0 0 23px}
-.steps button{flex:auto;background:#102a60;color:#edf6ff;border:1px solid #617fae;min-height:46px;border-radius:7px;font-size:16px;font-weight:630;padding:4px 6px}
-.steps button[aria-pressed=true]{color:#0a329b;background:white;border-color:white}
-.walk :focus-visible{outline:3px solid #99efff;outline-offset:3px}
-.walkbody{border-top:1px solid #ffffff40;min-height:186px}
-.walkbody>div{padding-top:17px}
-.walkbody code{color:#9ff1e9;font:500 15px/1.6 var(--mono)}
-.walkbody p{font-size:17px;line-height:1.65;color:#f1f4ff;margin:9px 0}
-.walkbody a{display:inline-flex;align-items:center;min-height:42px;font-weight:660;text-decoration:underline;text-underline-offset:5px;margin-right:18px}
-.visual .links{margin:10px 0}
-@media(max-width:690px){.filters{justify-content:space-between;gap:0}.filters button{font-size:14px;min-height:45px}.steps button{font-size:14px}.walkbody p{font-size:16px}.wh{padding-bottom:5px}.walk{padding:20px}}
-@media(max-width:355px){.filters button{font-size:13px}.steps{gap:3px}.walk{padding:16px}}
-@media print{.js .filters,.js .steps{display:none}.item[hidden],.walkbody [hidden]{display:block}.walk,.walk *{background:none!important;color:#111!important}.walk{padding:0}}
-/* Executable portfolio example. No live queries or user records. */
-.intro{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:5%;padding:clamp(42px,5vw,74px) 0}
-h1{font-size:clamp(48px,4.93vw,71px);line-height:1.15;letter-spacing:-.056em}
-.copy p{font-size:clamp(16px,1.32vw,19px);line-height:1.74;max-width:24em}
-.copy .role-note{font-weight:600;font-size:15px;color:var(--blue);margin-top:19px}
-.replay{min-width:0;color:#f7faff;background:#102041;border-radius:18px;padding:clamp(22px,2.4vw,34px);box-shadow:0 14px 32px -20px #0c1d4652;scroll-margin-top:calc(var(--bar) + 15px)}
-.run-head,.run-head span,.run-key,.run-key span,.run-control,.run-tabs{display:flex;align-items:center}
-.run-head,.run-key{justify-content:space-between}.run-head span{gap:9px;color:#a5c3ff;font-weight:640;font-size:15px}
-.run-head a{font-weight:620;font-size:14px;color:#bdd4ff;padding:8px 0;margin:-8px 0}
-.replay h2{margin:15px 0 7px;font-size:clamp(22px,2.03vw,30px);line-height:1.32;letter-spacing:-.039em;color:#fff}
-.run-guide,#run-alt{color:#c7d4ec;font-size:15px;line-height:1.58}
-.run-tabs{gap:5px;margin:19px 0;padding:4px;background:#081632;border-radius:10px}
-.run-tabs button{flex:1;color:#c0cee9;font-size:14px;font-weight:620;border-radius:7px;min-height:39px}
-.run-tabs button[aria-pressed=true]{background:#f1f6ff;color:#102653}
-.run-tabs button[aria-pressed=false]:hover,.run-control button:hover:not(:disabled){background:#254577}
-.runevents{display:flex;gap:4px;align-items:center;height:28px}
-.runevents i,.run-key span:before{background:#7caaff;border-radius:4px}.runevents i{flex:1;display:block;height:100%;min-width:0}
-.runevents i[data-kind=fallback],.run-key span:first-child:before{background:#ffbf6b}
-.runevents i[data-age=past]{opacity:.23}.runevents i[data-age=future]{background:transparent;box-shadow:inset 0 0 0 1px #547194}
-.run-control{gap:12px;margin:8px 0 14px}.run-control label{display:flex;gap:5px;align-items:center;font-size:14px;color:#d5e2fa}
-.run-control output{font:600 14px var(--mono);color:white}.run-control button{font-size:20px;border-radius:8px;width:39px;height:39px;background:#263d65;color:#fff}
-.run-control button:disabled{opacity:.4;cursor:default}.run-control input{flex:1;width:55px;min-width:44px;margin:0;accent-color:#a9c5ff;cursor:pointer;height:38px}
-.run-unit{font-size:13px;line-height:1.4;margin-bottom:6px;color:#c4d3ee}.run-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.run-stats>div{display:grid;justify-items:start;position:relative;padding:0 0 0 13px;border-left:1px solid #3c5177}
-.run-stats>div:first-child{border-left:0;padding-left:0}.run-stats span{color:#c0d2f4;font-size:14px}
-.run-stats b{font:600 21px/1.5 var(--mono);letter-spacing:-.055em}.run-stats strong{font-size:14px;color:#bfd2f1}
-.run-stats .alert,.run-stats .holding{color:#ffca82}.run-stats .ok,.run-stats .recovered{color:#80e8bc}
-#run-why{min-height:3.1em;font-size:16px;line-height:1.55;margin:17px 0 13px}
-.run-key{border-top:1px solid #395072;padding-top:13px;color:#b4c6e8;gap:14px;flex-wrap:wrap;row-gap:6px;font-size:13px}
-.run-key span:before{content:'';width:10px;height:10px;margin-right:6px;border-radius:3px}.run-key small{font:inherit;margin-left:auto}
-.replay :focus-visible{outline:3px solid #a5eaff;outline-offset:2px}.replay a:hover{color:white;text-decoration:underline}
-#run-alt{margin-top:16px}#run-alt a{text-decoration:underline}
-@media(max-width:1050px) and (min-width:881px){h1{font-size:4.8vw}.intro{gap:3%}.actions{gap:16px}.run-tabs button{font-size:13px}}
-@media(max-width:880px){.intro{grid-template-columns:1fr;gap:30px;padding:40px 0}.copy{max-width:640px}.copy p{max-width:34em}.replay{width:100%}h1{font-size:clamp(32px,8.9vw,58px)}.replay h2{font-size:clamp(20px,4.6vw,28px)}}
-@media(max-width:600px){.intro{padding:30px 0 38px;gap:27px}.brow{font-size:11px}.replay{padding:20px 17px;border-radius:15px}.run-tabs{gap:1px;margin:14px 0}.run-tabs button{font-size:13px;min-height:42px}.run-guide{font-size:14px}.run-control{gap:8px;margin-bottom:12px}.run-stats{gap:4px}.run-stats b{font-size:18px}.run-key small{margin:0}.run-stats>div{padding-left:10px}.run-key{justify-content:flex-start;gap:6px 12px}.runevents{gap:3px;height:23px}.run-head a{min-height:42px}.run-head span{font-size:14px}.run-head a,.run-stats strong,.run-stats span{font-size:13px}.copy .role-note{font-size:14px;margin-top:12px}.actions{margin-top:19px}.copy p{font-size:16px}#run-why{font-size:15px}}
-@media(max-width:365px){.replay{padding:16px 13px}.run-tabs button{font-size:12px}.run-control{gap:5px}.run-head span{gap:4px}.run-stats b{font-size:16px}.actions{gap:12px}.run-stats strong{font-size:12px}}
-@media print{.replay{display:none}.intro{display:block}h1{font-size:32px}}
-@media screen and (max-width:610px){
- .js .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 3px;justify-items:stretch}
- .filters button{padding:0 1px;font-size:14px;white-space:nowrap}
- .filters button[data-filter="design"]{grid-column:span 2}
-}#report,.chapter,#s8,#s11{scroll-margin-top:calc(var(--bar) + 24px)}
-.showcase{min-width:0}
-.board{position:relative;border-radius:20px;background:linear-gradient(132deg,#dbe9ff,#93b7ff 64%,#5176f2);padding:clamp(18px,2.5vw,36px);overflow:hidden}
-.board a{display:block;aspect-ratio:1.6;width:100%;background:white;overflow:hidden;border-radius:9px;box-shadow:0 15px 26px -14px #081d5f83,0 0 0 1px #15234f12}
-.board img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.board:has([data-active=s5]){background:linear-gradient(135deg,#e8f6ef,#acd5ce)}
-.board:has([data-active=s10]){background:linear-gradient(135deg,#191d30,#2b354d)}
-.board a[data-active=s10]{background:transparent;box-shadow:none}
-.board a[data-active=s10] img{object-fit:contain}
-.preview-tabs{display:none}.js .preview-tabs{display:flex;justify-content:center;gap:clamp(12px,2.2vw,32px);padding-top:12px}
-.preview-tabs button{font-size:15px;padding:8px 0;min-height:44px;color:var(--muted);font-weight:620;border-bottom:2px solid transparent}
-.preview-tabs button[aria-pressed=true]{color:var(--blue);border-color:currentColor}
-.preview-tabs button:hover{color:var(--blue)}
-#earlier{padding:18px 0;color:var(--ink)}#earlier a{color:var(--blue);font-weight:650}
-.wh{border-bottom:1px solid var(--line);padding-bottom:20px}
-.chapter{border-top:1px solid var(--line);padding-top:36px;margin:0 0 18px}
-.chapter h3,.experiment h3{font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;line-height:1.32}
-.chapter p,.experiment p{line-height:1.7;color:var(--ink);margin-top:12px}
-.experiment{display:grid;grid-template-columns:1fr 1.32fr;gap:7%;padding:30px 0 56px;border-top:1px solid var(--line)}
-.experiment>div{padding-top:16px}
-.experiment .run-guide{color:#dce4ff}.experiment #run-why,.experiment #run-alt{color:#fff}.experiment #run-alt a{color:#dae5ff}
-.skilllist .tile .links{margin:18px 0 0}
-.skilllist .tile .links a{color:var(--blue)}
-@media(min-width:881px){.intro{padding:clamp(40px,5.7vw,86px) 0 70px}.intro h1{font-size:clamp(41px,4.95vw,71px)}}
-@media(max-width:960px){.experiment{display:block}.experiment .replay{margin:22px 0 0}.showcase{max-width:640px}}
-@media(max-width:600px){.wh{padding-bottom:14px}.board{padding:15px;border-radius:14px}.preview-tabs button{font-size:14px}.js .preview-tabs{gap:18px;padding-top:4px}.copy .role-note{font-size:14px}.intro h1{font-size:clamp(34px,9.5vw,52px)}.chapter{padding-top:22px}.experiment{padding:6px 0 27px}}
-@media print{.showcase,#earlier,.preview-tabs{display:none!important}}
-</style>
-</head><body>
-<a href="#work" class="skip">프로젝트로 건너뛰기</a>
-<header><div class="wrap bar">
- <a class="wordmark" href="#s0" aria-label="zln02 처음으로"><svg viewBox="0 0 36 36" width="35" height="35" fill="#184bf4" aria-hidden="true"><path d="m2 6 32 0-7 7H2zM2 30l7-7h25v7zM13 15h12l-9 6H4z"/></svg>zln02</a>
- <nav aria-label="주요 메뉴"><a href="#work">프로젝트</a><a href="#s12">작업 범위</a><a href="#about">소개</a></nav>
- <div class="out"><a href="https://github.com/zln02" target="_blank" rel="noopener">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="contact" href="#s13"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>연락하기</a></div>
-</div></header>
-<main>
-<p class="wrap" id="earlier" tabindex="-1" hidden></p>
-<section class="layer intro wrap" id="s0" aria-labelledby="title">
- <div class="copy">
-  <div class="brow"><span></span>WEB DEVELOPMENT <i></i> AUTOMATION</div>
-  <h1 id="title">웹사이트와<br>AI 업무 자동화<span class="stop">.</span></h1>
-  <p>교사용 업무 사이트를 만들고 영상 제작 단계를 서버로 연결했습니다. 반복 작업을 자동화하고, 담당자가 결과를 검토할 화면을 설계합니다.</p>
-  <p class="role-note">Python · FastAPI · SQL · JavaScript</p>
-  <div class="actions"><a class="primary" href="#work">대표 작업 보기 ↓</a><a class="textlink" href="#s13">프로젝트 문의 ↓</a></div>
- </div>
- <div class="showcase">
-   <div class="board"><a href="#s7" id="preview-link"><img id="preview-img" src="noan_demo_poster.jpg" width="1280" height="800" fetchpriority="high" alt="학교 AI 업무 도우미의 검색과 업무 안내 화면"></a></div>
-   <div class="preview-tabs" role="group" aria-label="작업 미리보기">
-    <button type="button" data-shot="s7" aria-pressed="true">홈페이지</button>
-    <button type="button" data-shot="report" aria-pressed="false">보고서 자동화</button>
-    <button type="button" data-shot="s10" aria-pressed="false">영상 제작</button>
-   </div>
- </div>
-</section>
-<div class="wrap" id="work">
- <div class="wh"><h2>대표 작업<sup>03</sup></h2>
- <div class="switch" role="group" aria-label="프로젝트 보기 방식"><button type="button" aria-pressed="true" aria-controls="items" data-layout="list"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h.4M4 12h.4M4 19h.4M9 5h11M9 12h11M9 19h11"/></svg>목록</button><button type="button" aria-pressed="false" aria-controls="items" data-layout="grid"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx=".8"/><rect x="14.5" y="3.5" width="6" height="6" rx=".8"/><rect x="3.5" y="14.5" width="6" height="6" rx=".8"/><rect x="14.5" y="14.5" width="6" height="6" rx=".8"/></svg>갤러리</button></div></div>
- <div id="items">
-<section class="layer item noan" id="s7"><details><summary><span class="sn">01</span><span class="thumb"><img src="noan_demo_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>학교 AI 업무 도우미</strong><span>업무 안내 사이트 · 교사 스튜디오</span></span><span class="duty">기획·개발·운영<small>단독</small></span><span class="proof">교사가 업무에 맞는 안내와 예문을 찾고, 수업 자료를 만들고 점검하는 도구를 개발했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
- <div class="expanded"><div class="visual"><figure><div id="s8"><video muted controls preload="none" playsinline poster="noan_demo_poster.jpg" src="noan_demo.mp4" aria-label="업무를 선택해 AI 도구 사용법을 찾는 화면"></video></div><figcaption>학교 이름을 가린 실제 업무 안내 사이트입니다.</figcaption><div class="links"><a href="https://zln02.github.io/noan-ai/" target="_blank" rel="noopener">업무 안내 열기 ↗</a><a href="https://github.com/zln02/noan-ai/blob/main/tools/ux-readability.py" target="_blank" rel="noopener">글자 크기 측정 코드 ↗</a></div></figure></div><div class="article"><span class="pill hot">운영 중 · 2026.09 – 현재</span>
-  <p class="role"><b>역할</b> 기획·개발·배포·운영 전 과정 단독 수행 · AI교육 코디네이터</p>
-  <dl class="psr">
-    <div><dt>문제</dt><dd>교사들이 업무에 맞는 AI 도구를 선택하고 <b>첫 사용 방법을 찾는 데</b> 어려움을 겪었습니다.</dd></div>
-    <div><dt>구현</dt><dd>업무를 선택하면 <b>진행 순서와 AI 입력 예시</b>를 제공하는 안내 사이트를 구현했습니다.</dd></div>
-    <div><dt>결과</dt><dd>교사 12명을 위해 업무별 안내서 25장과 AI 도구 46개의 사용 안내를 만들고 <b>교원 연수를 두 차례</b> 진행했습니다.</dd></div>
-  </dl>
-  <h4>운영 중 확인한 문제</h4>
-  <ul class="log">
-    <li class="y">16개 페이지에서 14픽셀보다 작은 글씨가 표시되는 곳을 435곳에서 39곳으로 줄였습니다.</li>
-    <li class="y">안내에 쓰는 화면 114장을 검토해 25장에서 개인정보를 가렸습니다.</li>
-    <li class="y">업무별 안내에는 개인정보가 담긴 부분을 제외하라는 주의 문구를 넣었습니다.</li>
-    <li class="y">웹 안내서와 인쇄 안내서가 같은 원본 자료를 쓰도록 구성했습니다.</li>
-  </ul>
-  <div class="tags"><span>HTML/CSS/JS</span><span>JSON</span><span>Node.js</span><span>Python</span><span>GitHub Pages</span><span>Claude Code</span></div>
-  </div></div>
- <div id="s5" class="chapter"><h3>교사 스튜디오</h3><p>업무 안내를 찾아본 뒤, 수업에 쓸 자료를 만드는 단계도 도구로 옮겼습니다.</p></div>
- <div class="expanded"><div class="visual"><figure><div class="examples"><video muted controls preload="none" playsinline poster="ts_ex-quiz-solar-system_poster.jpg" src="ts_ex-quiz-solar-system.mp4" aria-label="태양계 퀴즈 시연"></video><div class="choose" role="group" aria-label="수업 자료 시연 선택"><button data-v="ts_ex-quiz-solar-system" aria-pressed="true">태양계 퀴즈</button><button data-v="ts_ex-drag-recycle" aria-pressed="false">분리배출 게임</button><button data-v="ts_ex-slides-photosynthesis" aria-pressed="false">광합성 수업</button></div></div><figcaption>교사 스튜디오로 제작한 수업 자료입니다.</figcaption><noscript><video muted controls preload="none" playsinline poster="ts_ex-drag-recycle_poster.jpg" src="ts_ex-drag-recycle.mp4" aria-label="분리배출 게임"></video><video muted controls preload="none" playsinline poster="ts_ex-slides-photosynthesis_poster.jpg" src="ts_ex-slides-photosynthesis.mp4" aria-label="광합성 수업"></video></noscript></figure></div><div class="article"><span class="pill">무료 공개 · 2026.11</span>
-  <p class="role"><b>역할</b> 단독 기획·개발 · 수업 자료 제작과 점검</p>
-  <dl class="psr">
-    <div><dt>문제</dt><dd>AI로 만든 수업 자료는 <b>오래된 학교 컴퓨터에서 깨지거나</b>, 학생 정보나 쓰면 안 되는 라이선스가 섞이기 쉬웠습니다.</dd></div>
-    <div><dt>구현</dt><dd>요청에 따라 <b>제작 도구 8개</b> 중 적합한 도구로 자료를 만들고, 글자 겹침이나 학생 정보 입력란을 점검하도록 구성했습니다.</dd></div>
-    <div><dt>결과</dt><dd>교사가 수업에 쓸 자료를 직접 만들 수 있도록 제작 도구와 <b>설치 방법을 공개</b>했습니다.</dd></div>
-  </dl>
-  <h4>기술 검토 및 선택 기준</h4>
-  <ul class="log">
-    <li class="y">학교 컴퓨터의 구형 브라우저에서도 작동하도록 일부 코드를 변환했습니다.</li>
-    <li class="n">이용 조건이 명확한 라이브러리와 글꼴을 골랐습니다.</li>
-    <li class="y">외부 도구는 출처와 이용 조건을 확인하고 사용자 동의를 거쳐 설치하도록 했습니다.</li>
-  </ul>
-  <h4>수업 자료를 여러 조건에서 한꺼번에 평가했습니다</h4><p>수업 과제 8개를 AI 모델 두 종류와 도구 사용 여부를 조합한 네 조건에서 비교했습니다. Python으로 한 번에 두 작업까지 실행하고, 다시 시작할 때 완료된 작업은 건너뜁니다. 과제에 따라 결과가 달라 도구를 쓰면 항상 낫다고 결론 내리지 않았습니다.</p><div class="links"><a href="https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/raw/orch.py#L329-L354">작업 저장과 재시도 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/raw/orch.py#L431-L448">병렬 실행 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/README.md">평가 결과와 한계 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/skills/teacher-motion/scripts/render_mp4.py#L62-L87">MP4 제작 코드 ↗</a></div><h4 id="report">보고서에 다른 항목의 숫자가 들어가도 찾을 수 있을까?</h4><p>가상 설문 84건에서 안전 점수 평균은 4.33점입니다. 한 사본에서는 그래프의 4.33점을, 다른 사본에서는 요약의 4.3점을 각각 4.2점으로 바꿨습니다. 12월에 Codex와 함께 추가한 테스트에서 두 오류를 각각 찾아냈습니다.</p><div class="links"><a href="https://github.com/zln02/teacher-studio/blob/main/skills/teacher-data/scripts/check_report.py#L155-L223">집계 결과와 대조하는 코드 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/tools/test_report_integrity.py">잘못된 숫자를 넣은 테스트 ↗</a></div>
-  <div class="tags"><span>Agent Skills</span><span>Claude Code</span><span>Codex CLI</span><span>Python</span><span>HTML/JS</span><span>axe-core</span></div>
-  <p class="gloss"><b>하네스</b>는 AI가 정해진 도구와 점검 규칙 안에서 작업하도록 하는 구조입니다. <b>Agent Skills</b>는 어떤 요청에 어떤 도구를 쓸지 알려 주는 설명서입니다.</p>
-  <div class="links"><a href="https://github.com/zln02/teacher-studio" target="_blank" rel="noopener">코드·설치 방법 ↗</a></div></div></div>
- </details></section>
-<section class="layer item ieum" id="s10"><details><summary><span class="sn">02</span><span class="thumb"><img src="ie_short.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>AI-이음</strong><span>관광 홍보 영상 제작</span></span><span class="duty">서버 개발·결과 분석<small>3인 팀</small></span><span class="proof">영상 제작 단계를 서버에서 연결했습니다. 현장 시험에서 참가자 9명 중 8명이 영상을 완성했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
- <div class="expanded"><div class="visual"><figure><div id="s11" class="film"><img src="ie_phone.jpg" alt="관광지 소개 영상의 휴대폰 재생 화면" loading="lazy"><img src="ie_short.jpg" alt="팀이 시험 제작한 세로 영상의 한 장면" loading="lazy"></div><figcaption>팀에서 시험 제작한 영상의 예시입니다.</figcaption></figure></div><div class="article"><span class="pill">마이AI랩 선정 · 2026.09 시작</span>
-  <p class="role"><b>역할</b> 영상 제작 과정 개발 · 서버 운영 · 결과 분석 · 3인 팀</p>
-  <dl class="psr">
-    <div><dt>문제</dt><dd>지역 홍보 담당자에게는 영상 제작 인력이 없고, AI로 만들면 <b>틀린 정보나 저작권 문제</b>가 섞일 위험이 있습니다.</dd></div>
-    <div><dt>구현</dt><dd>공공 관광 자료로 만든 대본을 검토한 뒤 <b>담당자가 승인하면 영상을 제작</b>하는 과정으로 구성했습니다.</dd></div>
-    <div><dt>결과</dt><dd>11월 현장 시험에서 참가자 9명 중 8명이 영상을 완성했습니다. 팀이 별도로 제작한 시험용 영상은 10편입니다.</dd></div>
-  </dl>
-  <h4>검토 절차</h4>
-  <ul class="log">
-    <li class="y">대본과 장면 구성을 확인한 뒤 영상 생성과 편집을 진행합니다.</li>
-    <li class="y">서비스는 대본에 적힌 사실과 출처를 원문과 대조하고 담당자가 검토하도록 안내합니다.</li>
-    <li class="y">AI 도구별로 작업을 나누고 사람이 검토한 변경만 반영했습니다.</li>
-  </ul>
-  <div class="tags"><span>Python</span><span>PostgreSQL</span><span>Claude API</span><span>TourAPI</span><span>영상 생성 모델</span></div>
-  <p class="gloss"><b>측정한 것</b>　팀이 시험 제작한 영상 편수와 현장 시험에서 영상을 완성한 참가자 수를 구분했습니다.<br><b>다음 단계</b>　참가자가 제작 중 어느 단계에서 어려움을 겪는지 확인할 계획입니다.</p>
-  <div class="links"><a href="https://zln02.github.io/ai-ieum-site/" target="_blank" rel="noopener">기획 당시 공개 안내 ↗</a><span>프로젝트 코드는 비공개입니다.</span></div></div></div>
- </details></section>
-<section class="layer item gy" id="s6"><details><summary><span class="sn">03</span><span class="thumb"><img src="gy_walk_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>곁눈</strong><span>의심 문자 확인 서비스</span></span><span class="duty">서버 설계·배포·평가<small>6인 팀</small></span><span class="proof">AI가 새 질문을 만들지 못하는 상황을 감지하고, 요청이 나뉘면 경고가 늦어지는 이유를 검증했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
- <div class="expanded"><div class="visual"><figure><video muted controls preload="none" playsinline poster="gy_walk_poster.jpg" src="gy_walk.mp4" aria-label="곁눈 앱에서 의심 문자를 입력하고 확인 질문에 답하는 시연"></video><figcaption>당시 앱 화면을 이어 만든 무음 시연입니다. 서버 운영은 종료했습니다.</figcaption><div class="links"><a href="https://zln02.github.io/gyeotnun/" target="_blank" rel="noopener">예시 문자로 체험 ↗</a><a href="https://zln02.github.io/gyeotnun/watch.html" target="_blank" rel="noopener">소개 영상 (소리 있음) ↗</a></div></figure></div><div class="article"><span class="pill">2026.07 – 08 개발 · 9월 K-디지털 트레이닝 해커톤 아이디어상</span>
-  <p class="role"><b>역할</b> 서버 개발 · 데이터 저장 구조 설계 · 배포 · 평가 · 6인 팀</p>
-  <dl class="psr">
-    <div><dt>문제</dt><dd>보이스피싱 문자를 두고 AI가 <b>"안전합니다"라고 틀리게 확신</b>하면 어르신에게는 더 위험합니다.</dd></div>
-    <div><dt>구현</dt><dd>저는 Python과 FastAPI로 각 기능을 연결하고, 개인정보를 가린 글만 PostgreSQL에 저장하도록 설계했습니다. 검색, 이미지 속 글자 인식, 개인정보 가리기, AI 지시문 작성과 화면 개발은 팀원이 맡았습니다.</dd></div>
-    <div><dt>결과</dt><dd>개발에 쓰지 않은 사례 <b>30건 중 21건</b>에서 곁눈의 판단이 미리 정한 기준과 일치했습니다.</dd></div>
-  </dl>
-  <div class="links">
-    <a href="https://github.com/zln02/gyeotnun/blob/main/api/main.py#L54-L67" target="_blank" rel="noopener">서버 코드 ↗</a>
-    <a href="https://github.com/zln02/gyeotnun/blob/main/api/routers/checks.py#L143-L160" target="_blank" rel="noopener">저장 절차 ↗</a>
-    <a href="https://github.com/zln02/gyeotnun/blob/main/api/tools/delete_rows.py#L19-L31" target="_blank" rel="noopener">삭제 조건 ↗</a>
-  </div>
-  <section class="layer ops" id="s9"><h4>AI가 만든 질문이 사라진 이유</h4><p>AI 사용 한도가 소진됐을 때도 서버는 정상 응답했습니다. 해당 구간의 질문 생성 요청 13건은 모두 기본 질문으로 바뀌었습니다. 이후 기본 질문의 비율을 추적해 절반을 넘으면 경고가 남도록 했습니다.</p><div class="links"><a href="https://github.com/zln02/gyeotnun/blob/main/docs/reports/2026-08-09_운영_LLM폴백_상태점검.txt">운영 기록 ↗</a><a href="https://github.com/zln02/gyeotnun/blob/main/api/routers/dialogue.py#L52-L71">경고 처리 코드 ↗</a><a href="https://github.com/zln02/gyeotnun/blob/main/api/tools/delete_rows.py#L19-L36">삭제 전 검사 ↗</a></div><h4>경고가 늦어지는 조건을 재현했습니다</h4><p>기존 서버는 요청을 처리하는 프로그램마다 기록을 따로 셉니다. 요청이 나뉘어 두 곳에서 각각 5건을 채우지 못하면 경고가 늦어질 수 있습니다.</p><p>대회 이후 12월에 Codex의 도움을 받아 Python과 SQLite로 같은 모의 요청을 나눠 센 결과와 합친 결과를 비교했습니다. 실제 이용 기록은 사용하지 않았습니다.</p><div class="links"><a href="#replay">경고 실험 열기 ↓</a><a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay">실행 코드와 테스트 ↗</a><a href="https://github.com/zln02/gyeotnun/blob/main/api/tools/compare_quality_replay.py">기존 경고 함수와 대조 ↗</a></div><h4>동시에 세 건을 요청한 팀 실험</h4><p>서버가 AI의 응답을 기다리는 동안 다른 요청을 처리할 수 있게 바꾼 뒤, 동시에 보낸 문자 요청 세 건 중 마지막 요청이 끝나는 시간이 14.77초에서 5.46초로 줄었습니다. 8월 16일 팀 비교 실험의 결과입니다.</p><div class="links"><a href="https://github.com/zln02/gyeotnun/blob/main/docs/reports/2026-08-16_동시접속_2단계.txt#L62-L75">세 건의 완료 시각 비교 ↗</a></div></section><h4>평가 조건과 데이터 관리</h4>
-  <ul class="log">
-    <li class="y">평가 자료를 30건에서 120건으로 늘렸습니다. 두 평가에서 음성 자료 8건씩을 제외하고 채점했습니다.</li>
-    <li class="w">초기에는 22건 중 21건, 확대 후에는 112건 중 80건에서 판단이 기준과 일치했습니다. 평가 자료가 달라 이 차이만으로 성능 변화를 판단하기 어렵습니다.</li>
-    <li class="y">서버 프로세스마다 최근 질문 생성 요청을 최대 20건까지 확인합니다. 5건 이상 쌓인 뒤 기본 질문 비율이 절반을 넘으면 운영 기록에 경고를 남깁니다.</li>
-    <li class="y">운영 기록 262행이 잘못 삭제된 뒤 검사 절차를 추가했습니다. 백업을 임시 테이블에 복원해 원본과 대조하고, 예상 건수가 맞을 때만 삭제합니다.</li>
-  </ul>
-  <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span><span>nginx</span><span>AWS EC2</span></div>
-  <p class="gloss"><b>시연 범위</b>　예시 문자 체험은 미리 준비한 응답을 보여 줍니다.</p>
-  <div class="links"><a href="https://github.com/zln02/gyeotnun/blob/main/docs/evaluation/기준선_확대평가셋_2026-08-11.md#L31-L38" target="_blank" rel="noopener">평가 결과표 ↗</a><a href="https://github.com/zln02/gyeotnun" target="_blank" rel="noopener">코드 ↗</a></div></div></div>
- <div class="experiment"><div><h3>경고가 뜨는 순간을 확인해 보세요</h3><p>요청 수를 조절하면 두 처리기에 나눠서 집계한 결과와 전체 집계가 달라지는 순간을 볼 수 있습니다. 미리 만든 모의 데이터만 사용합니다.</p></div><aside class="replay" id="replay" aria-labelledby="replaytitle">
-  <div class="run-head"><span><svg width="22" height="19" viewBox="0 0 22 19" fill="none" aria-hidden="true"><path d="M1 10h5L9 2l4 15 3-7h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 곁눈 · 경고 실험</span><a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay" target="_blank" rel="noopener">Python 코드 ↗</a></div>
-  <h2 id="replaytitle">같은 요청인데 왜 경고가 다를까?</h2>
-  <p class="run-guide">AI가 질문을 못 만들면 기본 질문을 씁니다. 최근 5~20건 중 기본 질문이 절반을 넘으면 경고합니다.</p>
-  <div class="run-ui" hidden>
-   <div role="group" class="run-tabs" aria-label="경고 실험 선택">
-    <button data-case="split" type="button" aria-pressed="true">분산 처리</button>
-    <button data-case="boundary" type="button" aria-pressed="false">절반일 때</button>
-    <button data-case="recovery" type="button" aria-pressed="false">재경고</button>
-    <button data-case="window" type="button" aria-pressed="false">최근 20건</button>
-   </div>
-   <div class="runevents" aria-hidden="true"></div>
-   <div class="run-control"><button type="button" id="run-prev" aria-label="요청 한 건 뒤로">−</button><label for="run-step">요청 <output id="run-pos" for="run-step"></output></label><input id="run-step" type="range" min="1" aria-label="요청 순서"><button type="button" id="run-next" aria-label="요청 한 건 앞으로">+</button></div>
-   <div class="run-unit">기본 질문 수 / 요청 수</div><div class="run-results" aria-live="polite" aria-atomic="true">
-    <div class="run-stats"><div><span>전체 합산</span><b></b><strong></strong></div><div><span>처리기 A</span><b></b><strong></strong></div><div><span>처리기 B</span><b></b><strong></strong></div></div>
-    <p id="run-why"></p>
-   </div>
-   <div class="run-key"><span>기본 질문</span><span>AI 질문</span><small>모의 실험 · Python 계산 결과</small></div>
-  </div>
-  <p id="run-alt">두 처리기에 요청이 네 건씩 들어오면 둘 다 판단을 보류합니다. 여덟 건을 합치면 기본 질문이 여섯 건일 때 경고 기준을 넘습니다. <a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay">모의 실험 보기 ↗</a></p>
- </aside></div></details></section>
-</div></div>
-<section class="layer skills wrap" id="s12"><h2>작업 범위</h2><div class="skilllist">
- <div class="tile"><h3>홈페이지 제작</h3><p>회사와 서비스를 소개하는 사이트, 업무별 검색과 안내 페이지를 만듭니다. 휴대폰 화면과 인쇄용 자료까지 확인합니다.</p><div class="links"><a href="#s7">웹사이트 사례 ↗</a></div></div>
- <div class="tile"><h3>데이터와 업무 자동화</h3><p>엑셀·CSV 자료를 집계해 그래프와 보고서로 만들고 원자료와 수치를 비교합니다. 업무에 필요한 AI 기능과 외부 API도 연결합니다.</p><div class="links"><a href="#report">보고서 검사 사례 ↗</a></div></div>
- <div class="tile"><h3>AI 영상 제작 도구</h3><p>대본을 검토하고 승인하는 단계와 영상 제작을 연결합니다. 같은 형식으로 반복 제작할 때 필요한 장면 구성과 MP4 출력을 자동화합니다.</p><div class="links"><a href="#s10">영상 제작 사례 ↗</a></div></div>
-</div></section>
-<section class="wrap about" id="about"><h2>소개</h2><div class="aboutcols"><div>
-  <h3>이력</h3>
-  <ul class="awards" >
-    <li><b>학력</b> 컴퓨터공학 전공 · 2027.02 졸업예정</li>
-    <li><b>교육</b> LG전자 DX School 5기 수료 (992시간)</li>
-    <li><b>현재</b> 중학교 AI교육 코디네이터 (2026.09 –)</li>
-    <li><b>주력</b> Python 기반 AI 서비스 개발</li>
-
-  </ul>
-  </div><div><h3>수상</h3>
-  <ul class="awards">
-    <li><span>2026.09</span>K-디지털 트레이닝 해커톤 아이디어상 · 의심 문자 확인 AI</li>
-    <li><span>2026.06</span>LG전자 DX School DX 프로젝트 장려상 · IoT 가전 제어</li>
-    <li><span>2026.03</span>LG전자 DX School CX 프로젝트 최우수상</li>
-    <li><span>2026.03</span>한국능률협회 AI 아이디어 공모전 대상 · 감염병 조기경보</li>
-  </ul>
-</div></div></section>
-<section class="layer end" id="s13"><div class="wrap">
-<div><h2>연락하기</h2><p>홈페이지 제작, 업무 자동화, AI 서비스 개발을 상담합니다.<br>필요한 기능과 원하는 결과물, 희망 일정을 알려 주세요. 채용 문의도 환영합니다.</p></div>
-<div class="mail"><a href="mailto:wlsdud5035@gmail.com" id="email">wlsdud5035@gmail.com <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" id="cp" aria-label="이메일 주소 복사"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button><span role="status" id="status"></span></div></div></section>
-</main>
-<footer><div class="wrap"><span>© 2026 zln02</span><a href="https://github.com/zln02">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="?motion=off" id="motion">모션 끄기</a><a href="#s0" aria-label="맨 위로"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div></footer>
-<script>
-const all = q => Array.from(document.querySelectorAll(q));
-const get = id => document.getElementById(id);
-const items = get('items');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const noMotion = () => document.documentElement.classList.contains('still') || reduced.matches;
-const stopPlayers = (except=null) => all('video').forEach(v=>{if(v!==except && !v.paused)v.pause()});
-all('video').forEach(v=>v.addEventListener('play',()=>stopPlayers(v)));
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayers()});
-const moveTo = (node, smooth = false) => node.scrollIntoView({block:'start',behavior:smooth && !noMotion()?'smooth':'instant'});
-const owned = el => el && (el.closest('.item') || el);
-const examples={
-  s7:['noan_demo_poster.jpg','학교 AI 업무 도우미의 검색과 업무 안내 화면'],
-  report:['survey.png','가상 설문을 집계해 만든 교사 스튜디오의 보고서'],
-  s10:['ie_short.jpg','AI-이음 팀에서 시범 제작한 세로 영상의 한 장면']
-};
-all('[data-shot]').forEach(b=>b.addEventListener('click',()=>{
- const [src,alt]=examples[b.dataset.shot];
- const link=get('preview-link'),img=get('preview-img');
- link.href='#'+b.dataset.shot;
- link.dataset.active=b.dataset.shot;
- img.src=src;img.alt=alt;
- all('[data-shot]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
-}));
-// Keep direct references in previously submitted documents useful.
-const earlier={lab:['AI Workflow Lab','AI-Workflow-Lab'],s1:['Urban Immune','urban-immune-system'],s2:['ThinQ Sentinel','thinq-workspace-sentinel'],quant:['Quant Agent',null]};
-function showRecord(key){
- const notice=get('earlier'),entry=Object.hasOwn(earlier,key)?earlier[key]:null;
- notice.hidden=!entry;
- if(!entry)return false;
- notice.replaceChildren(document.createTextNode(entry[0]+(entry[1]?'의 이전 작업 기록입니다. ':'는 운영을 마쳤으며 소스는 비공개입니다. ')));
- const link=document.createElement('a');link.href=entry[1]?'https://github.com/zln02/'+entry[1]:'#work';link.textContent=entry[1]?'GitHub 기록 보기 ↗':'현재 대표 작업 보기 ↓';notice.append(link);
- notice.focus({preventScroll:true});moveTo(notice);return true;
-}
-function reveal(hash){
- if(showRecord(hash.slice(1)))return;
- const target=get(hash.slice(1));
- if(!target)return;
- const parent=target.closest('.item');
- if(parent){
-  const details=parent.querySelector('details');
-  details.open=true;
- }
- if(parent===target){
-  parent.querySelector('summary').focus({preventScroll:true});
- }else{
-  if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
-  target.focus({preventScroll:true});
- }
- requestAnimationFrame(()=>moveTo(target));
-}
-window.addEventListener('hashchange',()=>reveal(location.hash));
-all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
- if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!get(a.hash.slice(1)))return;
- e.preventDefault();
- if(location.hash!==a.hash)history.pushState(null,'',a.hash);
- reveal(a.hash);
-}));
-all('details').forEach(d=>{
- d.addEventListener('toggle',()=>{
-  if(!d.open){
-   d.querySelectorAll('video').forEach(v=>v.pause());
-   if(owned(get(location.hash.slice(1)))===d.parentElement)history.replaceState(null,'','#work');
-  }
- });
- const s=d.querySelector('summary');
- s.addEventListener('click',()=>{
-  const opening=!d.open;
-  if(opening)history.replaceState(null,'','#'+d.parentElement.id);
-  if(items.classList.contains('grid')||opening)requestAnimationFrame(()=>moveTo(d.parentElement,true));
- });
-});
-document.addEventListener('keydown',e=>{
- if(e.key!=='Escape'||document.fullscreenElement)return;
- const open=document.activeElement.closest('details[open]');
- if(open){open.open=false;open.querySelector('summary').focus();moveTo(open.parentElement)}
-});
-all('[data-layout]').forEach(b=>b.addEventListener('click',()=>{
- items.classList.toggle('grid',b.dataset.layout==='grid');
- requestAnimationFrame(()=>moveTo(get('work')));
- all('[data-layout]').forEach(o=>o.setAttribute('aria-pressed',String(b===o)));
-}));
-all('[data-v]').forEach(b=>b.addEventListener('click',()=>{
- const v=document.querySelector('.examples video');
- if(b.getAttribute('aria-pressed')!=='true'){
-  v.pause();v.poster=b.dataset.v+'_poster.jpg';v.src=b.dataset.v+'.mp4';
-  v.setAttribute('aria-label',b.textContent+' 시연');
-  all('[data-v]').forEach(o=>o.setAttribute('aria-pressed',String(b===o)));
- }
- v.play().catch(()=>v.focus());
-}));
-get('cp').addEventListener('click',async()=>{
- const e=get('email');
- try{await navigator.clipboard.writeText(e.textContent.trim());get('status').textContent='이메일 주소를 복사했습니다.'}
- catch{const r=document.createRange();r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r);get('status').textContent='선택한 주소를 직접 복사해 주세요.'}
-});
-// Render an offline replay produced by Python. The browser does not implement the policy.
-async function startReplay(){
- const response=await fetch('./quality-replay.json');
- if(!response.ok)throw new Error('replay unavailable');
- const {policy,scenarios}=await response.json();
- const controls=all('[data-case]'),slider=get('run-step'),rows=all('.run-stats>div');
- const names={warming:'표본 부족',ok:'경고 없음',alert:'경고 발생',holding:'경고 유지',recovered:'경고 해제'};
- const cases=new Map(scenarios.map(s=>[s.id,s.steps]));
- if(!controls.every(b=>cases.get(b.dataset.case)?.length))return;
- let key,steps;
- function explain({global:g,worker,fallback},n){
-  if(g.state==='warming')return '이번 요청은 '+worker+'에서 '+(fallback?'기본':'AI')+' 질문으로 응답했습니다. 전체 요청이 '+policy.minimum+'건 쌓일 때까지 판단을 보류합니다.';
-  if(key==='split')return 'A와 B는 각각 '+policy.minimum+'건 미만이라 판단을 보류합니다. 합쳐서 세면 다섯 번째 요청부터 경고가 뜹니다.';
-  if(key==='boundary')return g.fallbacks===g.count*policy.threshold?'기본 질문이 정확히 절반입니다. 기준을 넘어야 경고하므로 아직 경고하지 않습니다.':'기본 질문은 '+g.count+'건 중 '+g.fallbacks+'건입니다. 다음 요청을 더하면 정확히 절반이 됩니다.';
-  if(key==='window' && n>policy.window)return '앞의 '+(n-policy.window)+'건이 집계에서 빠졌습니다. 최근 '+policy.window+'건 중 기본 질문은 '+g.fallbacks+'건으로 '+names[g.state]+' 상태입니다.';
-  if(g.state==='recovered')return '기본 질문 비율이 절반으로 내려가 경고를 해제합니다. 다음 요청으로 기준을 다시 넘으면 새 경고를 남깁니다.';
-  if(g.state==='holding')return '같은 문제가 계속되고 있습니다. 경고 상태는 유지하되 같은 경고를 반복해서 남기지 않습니다.';
-  if(g.state==='alert')return '기본 질문이 절반을 넘었습니다. '+(steps.slice(0,n-1).some(s=>s.global.state==='recovered')?'한 번 해제된 뒤여서 새 경고를 남깁니다.':'처음 기준을 넘긴 시점에 경고를 한 번 남깁니다.');
-  return '기본 질문은 최근 '+g.count+'건 중 '+g.fallbacks+'건입니다. 기준을 넘지 않아 경고하지 않습니다.';
- }
- function render(){
-  const n=slider.valueAsNumber, entry=steps[n-1];
-  get('run-pos').textContent=n+' / '+steps.length;
-  slider.setAttribute('aria-valuetext',steps.length+'건 중 '+n+'번째 요청');
-  get('run-prev').disabled=n===1;
-  get('run-next').disabled=n===steps.length;
-  const ticks=steps.map(({fallback},i)=>{
-   const mark=document.createElement('i');
-   mark.dataset.kind=fallback?'fallback':'generated';
-   mark.dataset.age=i>=n?'future':i<n-policy.window?'past':'current';
-   return mark;
-  });
-  document.querySelector('.runevents').replaceChildren(...ticks);
-  [entry.global,entry.workers.A,entry.workers.B].forEach(({state,count,fallbacks},i)=>{
-   const tag=rows[i].querySelector('strong');
-   rows[i].querySelector('b').textContent=count?fallbacks+' / '+count:'—';
-   tag.textContent=count?names[state]:'요청 없음';
-   tag.className=state;
-  });
-  get('run-why').textContent=explain(entry,n);
- }
- function select(id){
-  key=id; steps=cases.get(id);
-  controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===id)));
-  slider.max=steps.length;
-  slider.value=id==='recovery'?8:id==='window'?21:steps.length;
-  render();
- }
- controls.forEach(b=>b.addEventListener('click',()=>select(b.dataset.case)));
- slider.addEventListener('input',render);
- get('run-prev').addEventListener('click',()=>{slider.stepDown();render()});
- get('run-next').addEventListener('click',()=>{slider.stepUp();render()});
- select('split');
- get('run-alt').hidden=true;
- document.querySelector('.run-ui').hidden=false;
- if(location.hash==='#replay'&&document.activeElement===get('replay'))moveTo(get('replay'));
-}
-startReplay().catch(()=>{get('run-alt').hidden=false});
-function motionState(){
- const m=get('motion');m.hidden=reduced.matches;m.style.display=reduced.matches?'none':'';
- m.textContent=noMotion()?'모션 켜기':'모션 끄기';
- m.href=noMotion()?'?motion=on':'?motion=off';
-}
-get('motion').addEventListener('click',e=>{
- e.preventDefault();
- document.documentElement.classList.toggle('still');
- const url=new URL(location.href);
- url.searchParams.set('motion',noMotion()?'off':'on');
- history.replaceState(null,'',url); motionState();
-});
-motionState();reduced.addEventListener('change',motionState);
-const nav=all('nav a');
-function navState(){
- const current=nav.filter(a=>get(a.hash.slice(1)).getBoundingClientRect().top<innerHeight*.34).at(-1);
- nav.forEach(a=>{if(current===a && !a.hasAttribute("aria-current"))a.setAttribute("aria-current","location");else if(current!==a && a.hasAttribute("aria-current"))a.removeAttribute("aria-current")});
-}
-let queued=false;
-window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{navState();queued=false;})}},{passive:true});navState();
-if(location.hash){
- const hash=location.hash;
- reveal(hash);
- const focus=document.activeElement;
- document.fonts.ready.then(()=>{if(location.hash===hash&&document.activeElement===focus&&get(hash.slice(1)))moveTo(get(hash.slice(1)))});
-}
-let restore=[];
-window.addEventListener('beforeprint',()=>{restore=all('details:not([open])');restore.forEach(d=>d.open=true)});
-window.addEventListener('afterprint',()=>restore.forEach(d=>d.open=false));
-</script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>zln02 · AI 서비스 풀스택 개발자</title>
+    <meta
+      name="description"
+      content="교사 스튜디오에서 설문 보고서의 오류를 잡는 Python 검사와 곁눈에서 서버 경고가 늦어지는 조건을 직접 시험할 수 있습니다."
+    />
+    <meta property="og:title" content="zln02 · AI 서비스 풀스택 개발자" />
+    <meta
+      property="og:description"
+      content="학교 업무 사이트와 교사 스튜디오, 영상 제작 도구 AI-이음, 의심 문자 확인 서비스 곁눈을 소개합니다. 웹 개발부터 Python 기반 업무 자동화까지 담당한 범위와 결과를 확인하세요."
+    />
+    <meta property="og:image" content="https://zln02.github.io/og.jpg?v=26-12" />
+    <meta name="theme-color" content="#fbfbfa" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23184bf4' d='M2 6h32l-7 7H2zM2 30l7-7h25v7zM13 15h12l-9 6H4z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      if (new URLSearchParams(location.search).get("motion") === "off")
+        document.documentElement.classList.add("still");
+    </script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a href="#work" class="skip">대표 작업으로 건너뛰기</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="#s0" aria-label="zln02 첫 화면"
+          ><svg aria-hidden="true" width="33" height="30" viewBox="0 0 34 30">
+            <path d="M0 2h34l-8 7H0zm10 10h16l-9 7H1zm-2 10h26v7H0z" fill="#204dfe" /></svg
+          >zln02</a
+        >
+        <nav aria-label="주요 메뉴">
+          <a href="#work">프로젝트</a><a href="#s12">기술과 코드</a><a href="#about">소개</a>
+        </nav>
+        <a class="github" aria-label="GitHub 프로필" href="https://github.com/zln02"
+          ><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.12.8-.25.8-.56v-2.2c-3.27.7-3.96-1.4-3.96-1.4-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.58-2.62-.3-5.37-1.31-5.37-5.83 0-1.29.46-2.34 1.21-3.17-.12-.3-.52-1.5.12-3.13 0 0 .99-.32 3.24 1.2a11.2 11.2 0 0 1 5.9 0c2.25-1.52 3.24-1.2 3.24-1.2.64 1.63.24 2.83.12 3.13.76.83 1.21 1.88 1.21 3.17 0 4.53-2.75 5.53-5.38 5.82.43.37.8 1.09.8 2.2v3.23c0 .31.22.68.81.56A11.8 11.8 0 0 0 12 .5Z"
+            /></svg
+          ><span>GitHub</span></a
+        >
+        <a class="talk" href="#s13"
+          >연락하기
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M4 16 16 4M5 4h11v11"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+        ></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="earlier" hidden tabindex="-1"></p>
+      <section id="s0" class="hero" aria-labelledby="title">
+        <div class="copy">
+          <div class="mono"><i></i> DEVELOPER PORTFOLIO <span>/</span> 2026</div>
+          <h1 id="title">AI 서비스<br />풀스택 개발자<span>.</span></h1>
+          <p>
+            Python으로 AI가 만든 보고서의 숫자를 검증하고, JavaScript로 교사가 필요한 도구를 찾는
+            화면을 만듭니다.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#report"
+              >보고서 검사해 보기
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2v15m-7-7 7 7 7-7"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></a
+            ><a href="#s12"
+              >구현 코드 보기
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 16 16 4M5 4h11v11"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <a class="diagram" href="#s12" aria-label="화면과 서버, 데이터베이스를 구현한 코드 보기"
+          ><img
+            src="stack.svg"
+            width="620"
+            height="485"
+            alt="웹 화면과 서버 API, 데이터베이스를 쌓아 올린 구조도"
+            fetchpriority="high"
+        /></a>
+      </section>
+      <section id="work" aria-labelledby="workname">
+        <article id="report" aria-labelledby="workname">
+          <div class="story">
+            <div class="headline">
+              <div class="kicker">대표 작업　 /　교사 스튜디오</div>
+              <h2 id="workname">다른 항목의 점수가 <br />보고서에 섞였다면?</h2>
+              <p>
+                수업 평균 4.2점이 안전 항목에 들어가면 어떻게 찾을까요? Python으로 항목별 평균을
+                다시 계산해 그래프와 요약문을 대조했습니다.
+              </p>
+              <p class="try">
+                <b>오류 예시를 고르거나 숫자를 바꿔 보세요.</b
+                ><span
+                  ><br />안전 평균은 약 4.33점입니다. 보고서 화면과 요약문에는 한 자리로 반올림한
+                  4.3점이 표시됩니다.</span
+                >
+              </p>
+            </div>
+            <div class="extras">
+              <div class="links">
+                <a href="#s5">수업 도구 시연 →</a
+                ><a href="survey.png"
+                  >보고서 화면
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/teacher-studio/blob/main/skills/teacher-data/assets/sample-data/survey-synthetic.csv"
+                  >합성 원자료
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/teacher-studio/blob/main/tools/test_report_integrity.py#L64-L102"
+                  >Python 테스트
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+              <p class="small">
+                단독 개발한 수업 도구 8개 중 자료 분석 사례입니다. 12월에 Codex와 함께 추가한 검사를
+                합성 설문으로 재현했습니다.
+              </p>
+            </div>
+          </div>
+          <div class="frame">
+            <div class="survey" role="group" aria-labelledby="data-title">
+              <div class="labtop">
+                <span id="data-title">안전 항목 점수 분포</span><small>합성 설문 · 84건</small>
+              </div>
+              <div id="bars" data-counts="0,1,8,37,38"></div>
+              <noscript><p>5점 38건 · 4점 37건 · 3점 8건 · 2점 1건 · 1점 0건</p></noscript>
+              <div class="calc">364점 ÷ 84건 = <b>약 4.33점</b></div>
+              <div class="checks" role="group" aria-label="보고서 검사할 사본" hidden>
+                <button data-fault="clean" aria-pressed="true">정상 예시</button
+                ><button data-fault="graph" aria-pressed="false">그래프 오류</button
+                ><button data-fault="text" aria-pressed="false">요약 오류</button>
+              </div>
+              <div class="values">
+                <label
+                  >그래프 데이터<input
+                    type="text"
+                    id="gv"
+                    inputmode="decimal"
+                    value="4.33"
+                    maxlength="6"
+                    readonly /></label
+                ><label
+                  >요약문<input
+                    type="text"
+                    id="tv"
+                    inputmode="decimal"
+                    value="4.3"
+                    maxlength="6"
+                    readonly
+                /></label>
+              </div>
+              <p role="status" id="verdict">원자료 집계값과 일치합니다.</p>
+            </div>
+          </div>
+        </article>
+        <div class="sectionHead" id="cases">
+          <h2>개발 기록 <sup>03</sup></h2>
+          <div class="toggle" role="group" aria-label="작업 표시 방식" hidden>
+            <button aria-label="갤러리로 보기" aria-pressed="true" data-layout="grid">
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z" /></svg
+              >갤러리
+            </button>
+            <button aria-label="목록으로 보기" aria-pressed="false" data-layout="list">
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M1 3h2m3 0h11M1 9h2m3 0h11M1 15h2m3 0h11" /></svg
+              >목록
+            </button>
+          </div>
+        </div>
+        <div id="items">
+          <article class="tile">
+            <a class="feature" href="#s7" aria-label="학교 업무 안내 개발 기록 열기"
+              ><div class="cover c0">
+                <img
+                  src="noan_demo_poster.jpg"
+                  width="1280"
+                  height="800"
+                  alt="교사용 업무 안내 홈페이지"
+                />
+              </div>
+              <div class="meta">
+                <span>01 &nbsp;/&nbsp; 단독 기획·개발·운영</span
+                ><span class="tech">JavaScript</span>
+              </div>
+              <h3>
+                학교 업무 안내
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg></h3
+            ></a>
+            <p>업무로 검색하는 안내서 25장을 만들고, 그중 17장에 복사해 쓸 예문을 넣었습니다.</p>
+            <div class="jump">
+              <a href="#s8">검색 화면 보기<span aria-hidden="true"> →</span></a>
+            </div>
+          </article>
+          <article class="tile">
+            <a class="feature" href="#s10" aria-label="AI-이음 사례 열기"
+              ><div class="cover c1">
+                <img src="ie_phone.jpg" width="686" height="1302" alt="관광 홍보 영상 화면" /><img
+                  src="ie_short.jpg"
+                  width="472"
+                  height="1070"
+                  alt="노을이 지는 갈대밭을 담은 팀 영상 예시"
+                />
+              </div>
+              <div class="meta">
+                <span>02 &nbsp;/&nbsp; 3인 팀 · 서버 개발·운영</span
+                ><span class="tech">영상 제작</span>
+              </div>
+              <h3>
+                AI-이음
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg></h3
+            ></a>
+            <p>
+              승인된 대본으로 영상 생성과 편집을 시작하도록 서버를 연결했습니다. 현장 시험에서 9명
+              중 8명이 영상을 완성했습니다.
+            </p>
+            <div class="jump">
+              <a href="#s11">제작 과정 보기<span aria-hidden="true"> →</span></a>
+            </div>
+          </article>
+          <article class="tile">
+            <a class="feature" href="#s6" aria-label="곁눈 사례 열기"
+              ><div class="cover c2">
+                <div class="signal" aria-hidden="true">
+                  <span>기본 질문 비율 <em>모의 요청</em></span
+                  ><strong>6 <small>/ 8건</small></strong>
+                  <div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span>전체 합산 <b>경고 유지</b></span>
+                </div>
+              </div>
+              <div class="meta">
+                <span>03 &nbsp;/&nbsp; 6인 팀 · 백엔드 개발·배포</span
+                ><span class="tech">FastAPI · SQL</span>
+              </div>
+              <h3>
+                곁눈 서버
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg></h3
+            ></a>
+            <p>
+              의심 문자 확인 서비스에서 AI가 기본 질문만 반복해도 서버는 정상으로 보였습니다. 경고가
+              늦어지는 조건을 재현했습니다.
+            </p>
+            <div class="jump">
+              <a href="#replay">경고 실험 해 보기<span aria-hidden="true"> →</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div id="casebook">
+        <section class="case" id="s7" aria-labelledby="s7-name">
+          <div class="casebar">
+            <span>PROJECT &nbsp; / &nbsp; 01</span
+            ><a href="#cases" aria-label="사례 닫고 개발 기록 목록으로 돌아가기"
+              >목록으로 <span aria-hidden="true">×</span></a
+            >
+          </div>
+          <h2 id="s7-name">학교 업무 안내와 교사 스튜디오</h2>
+          <p class="byline">업무 안내 2026.09 시작　/　단독 기획·개발·배포·운영</p>
+          <p class="lead">
+            교사가 업무에 맞는 예문을 찾는 안내 사이트와, 퀴즈·보고서 등 수업 자료를 만드는 교사
+            스튜디오를 각각 만들었습니다.
+          </p>
+          <div class="duo" id="s8">
+            <figure>
+              <video
+                muted
+                controls
+                preload="none"
+                playsinline
+                poster="noan_demo_poster.jpg"
+                src="noan_demo.mp4"
+                aria-label="교사가 업무를 골라 예문을 찾는 무음 시연"
+              ></video>
+              <figcaption>학교 이름을 가린 업무 안내 사이트 · 무음 시연</figcaption>
+            </figure>
+            <div>
+              <h3>도구 이름을 몰라도 찾을 수 있게</h3>
+              <p>
+                교사 12명을 위해 업무별 안내서 25장과 AI 도구 46개의 사용법을 정리했습니다. 안내서
+                17장에는 복사할 예문을 넣었습니다. 웹과 인쇄 안내서가 같은 원본을 사용하며, 교원
+                연수를 두 차례 진행했습니다.
+              </p>
+              <p>
+                16개 페이지를 비교해 14픽셀 미만의 글씨가 있던 곳을 <b>435곳에서 39곳</b>으로
+                줄였습니다. 안내 화면 114장 중 25장에서 개인정보를 가렸습니다.
+              </p>
+              <div class="links">
+                <a href="https://zln02.github.io/noan-ai/"
+                  >업무 안내 열기
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a href="https://github.com/zln02/noan-ai/blob/main/tools/ux-readability.py"
+                  >측정 코드
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="duo" id="s5">
+            <figure>
+              <div class="examples">
+                <video
+                  muted
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="ts_ex-quiz-solar-system_poster.jpg"
+                  src="ts_ex-quiz-solar-system.mp4"
+                  aria-label="태양계 퀴즈 시연"
+                ></video>
+                <div class="choose" role="group" aria-label="수업 자료 시연 선택">
+                  <button data-v="ts_ex-quiz-solar-system" aria-pressed="true">태양계 퀴즈</button
+                  ><button data-v="ts_ex-drag-recycle" aria-pressed="false">분리배출 게임</button
+                  ><button data-v="ts_ex-slides-photosynthesis" aria-pressed="false">
+                    광합성 수업
+                  </button>
+                </div>
+              </div>
+              <figcaption>교사 스튜디오로 제작한 수업 자료입니다.</figcaption>
+              <noscript
+                ><video
+                  muted
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="ts_ex-drag-recycle_poster.jpg"
+                  src="ts_ex-drag-recycle.mp4"
+                  aria-label="분리배출 게임"
+                ></video
+                ><video
+                  muted
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="ts_ex-slides-photosynthesis_poster.jpg"
+                  src="ts_ex-slides-photosynthesis.mp4"
+                  aria-label="광합성 수업"
+                ></video
+              ></noscript>
+            </figure>
+            <div>
+              <h3>교사 스튜디오</h3>
+              <p>
+                퀴즈, 발표 자료, 보고서 등을 만드는 도구 8개를 혼자 개발했습니다. 글자 겹침과 학생
+                정보를 받는 입력란을 점검하도록 구성했습니다.
+              </p>
+              <p>
+                수업 과제 8개를 두 모델과 도구 사용 여부에 따라 네 조건에서 비교했습니다. Python으로
+                동시에 두 작업까지 실행하고, 재시작할 때는 완료한 작업을 건너뛰게 했습니다.
+              </p>
+              <div class="links">
+                <a href="#report">보고서 검사 ↑</a
+                ><a href="https://github.com/zln02/teacher-studio"
+                  >코드와 설치법
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/README.md"
+                  >평가 결과와 한계
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="closebar">
+            <a href="#cases">↑ &nbsp; 개발 기록</a><a href="#s10">다음 작업 &nbsp; AI-이음 →</a>
+          </div>
+        </section>
+        <section class="case" id="s10" aria-labelledby="s10-name">
+          <div class="casebar">
+            <span>PROJECT &nbsp; / &nbsp; 02</span
+            ><a href="#cases" aria-label="사례 닫고 개발 기록 목록으로 돌아가기"
+              >목록으로 <span aria-hidden="true">×</span></a
+            >
+          </div>
+          <h2 id="s10-name">AI-이음</h2>
+          <p class="byline">2026.09 시작　/　3인 팀 · 제작 과정 연결, 서버 운영, 결과 분석</p>
+          <p class="lead">
+            지역 홍보 담당자가 대본과 출처를 확인한 뒤 영상을 만들 수 있도록 제작 단계를 서버에서
+            연결했습니다.
+          </p>
+          <div class="duo" id="s11">
+            <figure>
+              <div class="film">
+                <img
+                  src="ie_phone.jpg"
+                  width="686"
+                  height="1302"
+                  alt="팀 영상의 모바일 재생 예시"
+                  loading="lazy"
+                /><img
+                  src="ie_short.jpg"
+                  width="472"
+                  height="1070"
+                  alt="관광 영상의 갈대밭 장면"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                팀에서 시험 제작한 영상의 화면입니다. 서버 코드는 비공개입니다.
+              </figcaption>
+            </figure>
+            <div>
+              <h3>담당자가 승인한 대본으로 제작</h3>
+              <ol class="flow">
+                <li>
+                  <b>자료와 대본</b>공공 관광 자료에서 출처를 확인할 수 있게 대본을 준비합니다.
+                </li>
+                <li><b>담당자 검토</b>사실관계와 장면 구성을 검토하고 대본을 승인합니다.</li>
+                <li>
+                  <b>생성과 편집</b>승인한 내용을 바탕으로 영상을 생성하고 편집 단계로 넘깁니다.
+                </li>
+              </ol>
+              <p>
+                11월 현장 시험에서 <b>참가자 9명 중 8명</b>이 영상을 완성했습니다. 팀이 별도로 시험
+                제작한 영상 10편은 이 결과에 포함하지 않았습니다.
+              </p>
+              <div class="links">
+                <a href="https://zln02.github.io/ai-ieum-site/"
+                  >기획 당시 서비스 안내
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="closebar">
+            <a href="#cases">↑ &nbsp; 개발 기록</a><a href="#s6">다음 작업 &nbsp; 곁눈 →</a>
+          </div>
+        </section>
+        <section class="case" id="s6" aria-labelledby="s6-name">
+          <div class="casebar">
+            <span>PROJECT &nbsp; / &nbsp; 03</span
+            ><a href="#cases" aria-label="사례 닫고 개발 기록 목록으로 돌아가기"
+              >목록으로 <span aria-hidden="true">×</span></a
+            >
+          </div>
+          <h2 id="s6-name">곁눈</h2>
+          <p class="byline">2026.07 – 08　/　6인 팀 · 서버, 데이터베이스, 배포, 평가</p>
+          <p class="lead">
+            의심 문자를 확인하는 서비스입니다. AI가 새 질문을 만들지 못해도 서버는 응답했습니다.
+            준비된 기본 질문이 반복되는 비율을 세서 경고를 기록했습니다.
+          </p>
+          <div class="duo">
+            <figure>
+              <video
+                controls
+                muted
+                preload="none"
+                playsinline
+                src="gy_walk.mp4"
+                poster="gy_walk_poster.jpg"
+                aria-label="당시 곁눈 앱 화면을 연결한 무음 시연"
+              ></video>
+              <figcaption>팀의 앱 화면을 연결한 무음 시연 · 서버 운영 종료</figcaption>
+            </figure>
+            <div>
+              <h3>제가 맡은 서버와 저장 구조</h3>
+              <p>
+                FastAPI로 기능을 연결하고, 개인정보를 가린 문장만 PostgreSQL에 저장하도록
+                설계했습니다. 검색, 이미지 글자 인식, 개인정보 가리기, AI 지시문과 앱 화면은 팀원이
+                맡았습니다.
+              </p>
+              <p>
+                개발에 쓰지 않고 따로 둔 평가 자료 30건 중 21건이 미리 정한 기준과 일치했습니다.
+                실제 이용자의 피해 예방률은 측정하지 않았습니다.
+              </p>
+              <div class="links">
+                <a href="https://zln02.github.io/gyeotnun/"
+                  >고정 예시 보기
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/gyeotnun/blob/main/api/routers/checks.py#L143-L160"
+                  >저장 절차
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a href="https://github.com/zln02/gyeotnun"
+                  >서버 코드
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div id="s9" class="duo lab">
+            <aside class="replay" id="replay" aria-labelledby="replaytitle">
+              <div class="run-head">
+                <span
+                  ><svg width="22" height="19" viewBox="0 0 22 19" fill="none" aria-hidden="true">
+                    <path
+                      d="M1 10h5L9 2l4 15 3-7h5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  곁눈 · 경고 실험</span
+                ><a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay"
+                  >Python 코드 ↗</a
+                >
+              </div>
+              <h2 id="replaytitle">같은 요청인데 왜 경고가 다를까?</h2>
+              <p class="run-guide">
+                AI가 질문을 못 만들면 기본 질문을 씁니다. 최근 20건 안에서 요청이 5건 이상 쌓이고
+                기본 질문이 절반을 넘으면 경고합니다.
+              </p>
+              <div class="run-ui" hidden>
+                <div role="group" class="run-tabs" aria-label="경고 실험 선택">
+                  <button data-case="split" type="button" aria-pressed="true">분산 처리</button>
+                  <button data-case="boundary" type="button" aria-pressed="false">절반일 때</button>
+                  <button data-case="recovery" type="button" aria-pressed="false">재경고</button>
+                  <button data-case="window" type="button" aria-pressed="false">최근 20건</button>
+                </div>
+                <div class="runevents" aria-hidden="true"></div>
+                <div class="run-control">
+                  <button type="button" id="run-prev" aria-label="요청 한 건 뒤로">−</button
+                  ><label for="run-step">요청 <output id="run-pos" for="run-step"></output></label
+                  ><input id="run-step" type="range" min="1" aria-label="요청 순서" /><button
+                    type="button"
+                    id="run-next"
+                    aria-label="요청 한 건 앞으로"
+                  >
+                    +
+                  </button>
+                </div>
+                <div class="run-unit">기본 질문 수 / 요청 수</div>
+                <div class="run-results" aria-live="polite" aria-atomic="true">
+                  <div class="run-stats">
+                    <div><span>전체 합산</span><b></b><strong></strong></div>
+                    <div><span>처리기 A</span><b></b><strong></strong></div>
+                    <div><span>처리기 B</span><b></b><strong></strong></div>
+                  </div>
+                  <p id="run-why"></p>
+                </div>
+                <div class="run-key">
+                  <span>기본 질문</span><span>AI 질문</span
+                  ><small>모의 실험 · Python 계산 결과</small>
+                </div>
+              </div>
+              <p id="run-alt">
+                두 처리기에 요청이 네 건씩 들어오면 둘 다 판단을 보류합니다. 여덟 건을 합치면 기본
+                질문이 여섯 건일 때 경고 기준을 넘습니다.
+                <a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay"
+                  >모의 실험 보기 ↗</a
+                >
+              </p>
+            </aside>
+            <div>
+              <div class="kicker">직접 해 보기　/　02</div>
+              <h3>서버는 정상인데 질문은 왜 같을까?</h3>
+              <p>
+                AI 사용 한도가 소진된 구간에서 질문 생성 요청 13건 모두 준비된 기본 질문으로
+                바뀌었습니다. 이후 최근 요청에서 기본 질문의 비율을 세도록 했습니다.
+              </p>
+              <p>
+                두 처리기가 네 건씩 나눠 세면 둘 다 경고를 놓칩니다. ‘분산 처리’에서 요청을 4건에서
+                5건으로 움직여 전체 합산 결과를 비교해 보세요.
+              </p>
+              <p class="small">
+                12월에 Codex와 함께 모의 요청을 Python과 SQLite로 재현한 결과입니다. 운영 서버에서
+                합산 기능을 실행한 기록은 없습니다.
+              </p>
+              <div class="links">
+                <a
+                  href="https://github.com/zln02/gyeotnun/blob/main/api/routers/dialogue.py#L52-L71"
+                  >기존 경고 코드
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/gyeotnun/blob/main/api/tools/compare_quality_replay.py"
+                  >비교 코드
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <details class="notes">
+            <summary>팀 실험과 데이터 관리 기록</summary>
+            <p>
+              8월 16일 팀 실험에서 동시에 보낸 문자 요청 세 건 중 마지막 완료 시간이 14.77초에서
+              5.46초로 줄었습니다. 한 건의 평균 응답 시간과 구분해야 합니다.
+            </p>
+            <p>
+              두 차례 평가에서 음성 자료를 각각 8건씩 제외한 뒤 초기에는 22건 중 21건, 확대 후에는
+              112건 중 80건이 기준과 일치했습니다. 자료가 달라 두 결과만으로 성능 변화를 판단하기
+              어렵습니다.
+            </p>
+            <p>
+              운영 기록 262행이 잘못 삭제된 이후 백업을 임시 테이블에 복원해 대조하고, 예상 건수와
+              일치할 때만 삭제하도록 검사 절차를 추가했습니다.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/zln02/gyeotnun/blob/main/docs/reports/2026-08-16_동시접속_2단계.txt#L62-L75"
+                >완료 시간
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></a
+              ><a
+                href="https://github.com/zln02/gyeotnun/blob/main/docs/evaluation/기준선_확대평가셋_2026-08-11.md#L31-L38"
+                >평가 조건
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></a
+              ><a
+                href="https://github.com/zln02/gyeotnun/blob/main/api/tools/delete_rows.py#L19-L36"
+                >삭제 전 검사
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></a
+              ><a href="https://zln02.github.io/gyeotnun/watch.html"
+                >소리 있는 소개 영상
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </details>
+          <div class="closebar">
+            <a href="#cases">↑ &nbsp; 개발 기록</a
+            ><a href="#s7">다음 작업 &nbsp; 학교 업무 도우미 →</a>
+          </div>
+        </section>
+      </div>
+      <section id="s12" class="section">
+        <div class="sectionHead">
+          <h2>기술과 코드</h2>
+          <a href="https://github.com/zln02"
+            >GitHub 프로필
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M4 16 16 4M5 4h11v11"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></a>
+        </div>
+        <div class="stacklist">
+          <div class="skill">
+            <span>01</span>
+            <h3>JavaScript · HTML · CSS</h3>
+            <p>업무 이름으로 안내서를 찾고 예문을 복사하는 화면</p>
+            <div class="links">
+              <a href="#s7" aria-label="업무 검색 사례 보기">사례 보기</a
+              ><a href="https://github.com/zln02/noan-ai/blob/main/guide/home-alpine.js#L159-L174"
+                >업무 검색
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>02</span>
+            <h3>Python</h3>
+            <p>합성 설문 보고서의 그래프와 요약을 원자료와 대조</p>
+            <div class="links">
+              <a href="#report" aria-label="수치 검사 사례 보기">사례 보기</a
+              ><a
+                href="https://github.com/zln02/teacher-studio/blob/main/tools/test_report_integrity.py#L64-L102"
+                >수치 검사
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>03</span>
+            <h3>Python · FastAPI</h3>
+            <p>기본 질문이 반복되는 비율을 집계하고 경고를 남기는 서버</p>
+            <div class="links">
+              <a href="#replay" aria-label="경고 처리 사례 보기">사례 보기</a
+              ><a href="https://github.com/zln02/gyeotnun/blob/main/api/routers/dialogue.py#L52-L74"
+                >경고 처리
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>04</span>
+            <h3>SQL · PostgreSQL</h3>
+            <p>의심 문자 확인 기록과 질문의 관계를 설계한 테이블</p>
+            <div class="links">
+              <a href="#s6" aria-label="데이터 구조 사례 보기">사례 보기</a
+              ><a href="https://github.com/zln02/gyeotnun/blob/main/api/models/db.py#L56-L84"
+                >데이터 구조
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>05</span>
+            <h3>Python · SQLite</h3>
+            <p>모의 요청의 중복 저장 방지와 충돌 시 되돌리기</p>
+            <div class="links">
+              <a href="#replay" aria-label="저장 로직 사례 보기">사례 보기</a
+              ><a
+                href="https://github.com/zln02/gyeotnun/blob/main/api/quality_replay/storage.py#L24-L60"
+                >저장 로직
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>06</span>
+            <h3>Docker · nginx</h3>
+            <p>곁눈 서버의 실행 환경과 배포 절차</p>
+            <div class="links">
+              <a href="#s6" aria-label="배포 기록 사례 보기">사례 보기</a
+              ><a href="https://github.com/zln02/gyeotnun/blob/main/deploy/README.md#L7-L16"
+                >배포 기록
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="about">
+        <div class="sectionHead"><h2>소개</h2></div>
+        <div class="aboutcols">
+          <div>
+            <h3>이력</h3>
+            <ul class="awards">
+              <li><b>학력</b> 컴퓨터공학 전공 · 2027.02 졸업예정</li>
+              <li><b>교육</b> LG전자 DX School 5기 수료 (992시간)</li>
+              <li><b>현재</b> 중학교 AI교육 코디네이터 (2026.09 시작)</li>
+              <li><b>주력</b> Python 기반 AI 서비스 개발</li>
+            </ul>
+          </div>
+          <div>
+            <h3>수상</h3>
+            <ul class="awards">
+              <li><span>2026.09</span>K-디지털 트레이닝 해커톤 아이디어상 · 의심 문자 확인 AI</li>
+              <li><span>2026.06</span>LG전자 DX School DX 프로젝트 장려상 · IoT 가전 제어</li>
+              <li><span>2026.03</span>LG전자 DX School CX 프로젝트 최우수상</li>
+              <li><span>2026.03</span>한국능률협회 AI 아이디어 공모전 대상 · 감염병 조기경보</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="s13" class="section">
+        <div>
+          <h2>연락하기</h2>
+          <p>
+            교사용 웹사이트와 보고서 자동화, AI 영상 제작 도구를 개발합니다.<br />채용 문의나
+            프로젝트에서 해결하고 싶은 문제를 보내 주세요.
+          </p>
+        </div>
+        <div>
+          <div class="mail">
+            <a href="mailto:wlsdud5035@gmail.com" id="email"
+              >wlsdud5035@gmail.com
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 16 16 4M5 4h11v11"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></a
+            ><button id="cp" hidden>복사</button>
+          </div>
+          <span role="status" id="status"></span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 zln02</span
+        ><a href="https://github.com/zln02"
+          >GitHub
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M4 16 16 4M5 4h11v11"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg></a
+        ><button id="motion" hidden>모션 끄기</button><a href="#s0">맨 위로 ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

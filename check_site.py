@@ -1,45 +1,172 @@
-"""배포 전 점검: python check_site.py [index.html 경로]
-- 블라인드 채용 금지어(이름·학교·지역·기관명)가 없는지
-- 페이지가 참조하는 파일이 모두 있는지
-- 장면 id 중복, 이동 버튼(data-go)·자세히 버튼(data-d)이 가리키는 대상이 있는지
-- 같은 숫자가 장면마다 다르게 적히지 않았는지
-문제가 있으면 종료 코드 1."""
-import re, sys, pathlib
+"""배포 전 검사. python3 check_site.py [index.html 경로]로 실행한다.
 
-html_path = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "index.html")
-root = html_path.parent
-s = html_path.read_text(encoding="utf-8")
-errors, warns = [], []
+외부 사이트에 접속하거나 자바스크립트를 실행하지 않는다. 링크 이동과
+실제 화면은 브라우저에서 별도로 확인한다. 오류가 있으면 종료 코드 1.
+"""
 
-FORBIDDEN = ["박진영", "Jinyoung", "동신", "광주", "노안", "나주", "교내"]
-for w in FORBIDDEN:
-    if w in s:
-        errors.append(f"금지어 '{w}' {s.count(w)}곳")
+import json
+import re
+import sys
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
-refs = set(re.findall(r'(?:src|poster|href)="([^"#?:]+\.(?:mp4|jpg|png|js|css|webp|gif))"', s))
-refs |= {m + ext for m in re.findall(r"v:'([^']+)'", s) for ext in (".mp4", "_poster.jpg")}
-for r in sorted(refs):
-    if not (root / r).exists():
-        errors.append(f"파일 없음: {r}")
 
-ids = re.findall(r'<section class="layer[^"]*" id="([^"]+)"', s)
-if len(ids) != len(set(ids)):
-    errors.append(f"장면 id 중복: {ids}")
-for g in set(re.findall(r'data-go="([^"]+)"', s)):
-    if g not in ids:
-        errors.append(f"data-go 대상 없음: {g}")
-for d in set(re.findall(r'data-d="([^"]+)"', s)):
-    if f'<template id="d-{d}">' not in s:
-        errors.append(f"자세히 내용 없음: d-{d}")
+FORBIDDEN = ("박진영", "Jinyoung", "동신", "광주", "노안", "나주", "교내")
+REQUIRED = {"s0", "work", "about", "report", "replay"} | {f"s{i}" for i in range(5, 14)}
+FACTS = {
+    "선생님 수": ("12명",),
+    "현장 시험": ("9명중8", "8/9명"),
+    "업무 안내서": ("25장",),
+    "글씨 개선": ("435",),
+}
+REPLAY = "quality-replay.json"
 
-# 같은 사실을 여러 곳에 적은 숫자: 하나라도 빠지면 경고
-FACTS = {"선생님 수": ["12명"], "현장 시험": ["9명 중 8", "8 / 9명"], "업무 안내서": ["25장"], "글씨 개선": ["435"]}
-for name, pats in FACTS.items():
-    if not any(p in s for p in pats):
-        warns.append(f"'{name}' 숫자를 찾지 못함 — 다른 숫자로 바뀌었는지 확인")
 
-print(f"장면 {len(ids)}개 · 참조 파일 {len(refs)}개")
-for w in warns: print("경고:", w)
-for e in errors: print("오류:", e)
-print("통과" if not errors else "실패")
-sys.exit(1 if errors else 0)
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = Counter()
+        self.targets = set()
+        self.files = {Path(REPLAY)}
+        self.errors = []
+
+    def reference(self, url, base=Path(".")):
+        try:
+            ref = urlsplit(url.strip())
+        except ValueError:
+            self.errors.append("잘못된 참조 주소")
+            return
+        if ref.scheme or ref.netloc:
+            return
+        path = unquote(ref.path)
+        if path in ("", "/", "./", "index.html", "./index.html", "/index.html"):
+            if ref.fragment:
+                self.targets.add(("링크", unquote(ref.fragment)))
+            return
+        self.files.add(Path(path.lstrip("/")) if path.startswith("/") else base / path)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            value = attrs["id"]
+            if not value or any(c.isspace() for c in value):
+                self.errors.append(f"{self.getpos()[0]}행의 id가 비었거나 공백 포함")
+            else:
+                self.ids[value] += 1
+        for key in ("href", "src", "poster"):
+            if key in attrs:
+                if not (attrs[key] or "").strip():
+                    self.errors.append(f"{self.getpos()[0]}행의 {key} 누락")
+                else:
+                    self.reference(attrs[key])
+        for key in ("aria-controls", "aria-labelledby", "aria-describedby", "for"):
+            if key in attrs:
+                for target in (attrs[key] or "").split() or [""]:
+                    self.targets.add((key, target))
+        if attrs.get("data-go"):
+            self.targets.add(("data-go", attrs["data-go"].lstrip("#")))
+        if attrs.get("data-d"):
+            self.targets.add(("data-d", "d-" + attrs["data-d"]))
+        if attrs.get("data-v"):
+            for suffix in (".mp4", "_poster.jpg"):
+                self.reference(attrs["data-v"] + suffix)
+
+    def source(self, path, text):
+        for word in FORBIDDEN:
+            if word.casefold() in text.casefold():
+                self.errors.append(f"{path.name}에 블라인드 금지어 '{word}' 포함")
+        if path.suffix in (".css", ".html"):
+            css = text if path.suffix == ".css" else "\n".join(
+                re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.I | re.S)
+            )
+            for url in re.findall(r"""url\(\s*['"]?([^'")]+)""", css, re.I):
+                self.reference(url, path.parent)
+        if path.suffix in (".js", ".html"):
+            # 미리보기처럼 스크립트에서 선택하는 정적 파일도 검사한다.
+            for url in re.findall(
+                r"""['"]([\w./-]+\.(?:jpg|jpeg|png|svg|webp|json|mp4)(?:\?[^'"]*)?)['"]""",
+                text, re.I,
+            ):
+                if url != "_poster.jpg":  # data-v에서 파일 이름을 조립하는 접미사
+                    self.reference(url)
+
+
+def check_replay(data):
+    """한쪽 작업자만 세면 놓치는 경고를 합산했을 때의 기준값과 비교한다."""
+    if not isinstance(data, dict) or not isinstance(data.get("scenarios"), list):
+        return ["경고 실험 시나리오 목록 없음"]
+    errors = []
+    if data.get("policy") != {"minimum": 5, "window": 20, "threshold": 0.5}:
+        errors.append("경고 기준 변경. 최소 5건, 최근 20건, 절반 초과 조건 확인 필요")
+    split = [s for s in data["scenarios"] if isinstance(s, dict) and s.get("id") == "split"]
+    if len(split) != 1 or not isinstance(split[0].get("steps"), list) or len(split[0]["steps"]) != 8:
+        return errors + ["split 시나리오 1개와 요청 8건 필요"]
+    # 전체 기본 질문 수와 경고 상태, A·B 각각의 (전체 요청, 기본 질문) 수
+    expected = {
+        4: (3, "warming", (2, 1), (2, 2)),
+        5: (4, "alert", (3, 2), (2, 2)),
+        8: (6, "holding", (4, 3), (4, 3)),
+    }
+    for n, (fallbacks, state, a, b) in expected.items():
+        step = split[0]["steps"][n - 1]
+        if not isinstance(step, dict):
+            errors.append(f"split {n}번째 요청 형식 오류")
+            continue
+        if step.get("global") != {"count": n, "fallbacks": fallbacks, "state": state}:
+            errors.append(f"split {n}번째 합산 결과 불일치. 예상 {fallbacks}/{n} {state}")
+        if step.get("workers") != {
+            "A": {"count": a[0], "fallbacks": a[1], "state": "warming"},
+            "B": {"count": b[0], "fallbacks": b[1], "state": "warming"},
+        }:
+            errors.append(f"split {n}번째 작업자별 집계 또는 보류 상태 불일치")
+    return errors
+
+
+def main(index):
+    root = index.parent.resolve()
+    html = index.read_text(encoding="utf-8")
+    page = Page()
+    page.feed(html)
+    page.close()
+    page.source(Path(index.name), html)
+    for target, count in page.ids.items():
+        if count > 1:
+            page.errors.append(f"id 중복 {count}곳: {target}")
+    for target in sorted(REQUIRED - page.ids.keys()):
+        page.errors.append(f"기존 주소 누락: #{target}")
+    for kind, target in sorted(page.targets):
+        if target not in page.ids:
+            page.errors.append(f"{kind} 대상 없음: {target}")
+
+    # 분리한 스타일과 스크립트 안의 파일 경로도 따라간다.
+    checked = set()
+    while page.files - checked:
+        path = min(page.files - checked)
+        checked.add(path)
+        file = (root / path).resolve()
+        if root not in file.parents or not file.is_file():
+            page.errors.append(f"로컬 참조 파일 없음: {path}")
+        elif path.suffix in (".css", ".js", ".json"):
+            text = file.read_text(encoding="utf-8")
+            page.source(path, text)
+            if path == Path(REPLAY):
+                page.errors.extend(check_replay(json.loads(text)))
+
+    print(f"id {len(page.ids)}개 · 대상 {len(page.targets)}개 · 참조 파일 {len(checked)}개")
+    compact = re.sub(r"\s+|<[^>]*>", "", html)
+    for fact, patterns in FACTS.items():
+        if not any(pattern in compact for pattern in patterns):
+            print(f"경고: '{fact}' 숫자를 찾지 못함 — 바뀌었는지 확인")
+    for error in page.errors:
+        print("오류:", error)
+    print("실패" if page.errors else "통과")
+    return int(bool(page.errors))
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("index.html")))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        sys.exit(f"오류: {exc}")
