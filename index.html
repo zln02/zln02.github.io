@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 서비스 풀스택 개발자 · 업무 자동화(AX) | zln02</title>
-<meta name="description" content="Java로 만든 AI 실습 기록, Python으로 개발한 곁눈 서버, 교사를 위한 수업 자료 자동화 도구를 화면과 코드로 소개합니다.">
-<meta property="og:title" content="AI 서비스 풀스택 개발자 · 업무 자동화(AX) | zln02">
-<meta property="og:description" content="Java로 만든 AI 실습 기록, Python으로 개발한 곁눈 서버, 교사를 위한 수업 자료 자동화 도구를 화면과 코드로 소개합니다.">
+<title>Python · AI 서비스 개발과 업무 자동화 | zln02</title>
+<meta name="description" content="Python으로 AI 서비스의 서버와 검증 도구를 만듭니다. 곁눈의 모의 요청 수를 바꿔 보며 동작을 확인하고, 학교 업무와 수업 자료를 자동화한 작업을 둘러보세요.">
+<meta property="og:title" content="Python · AI 서비스 개발과 업무 자동화 | zln02">
+<meta property="og:description" content="Python으로 AI 서비스의 서버와 검증 도구를 만듭니다. 곁눈의 모의 요청 수를 바꿔 보며 동작을 확인하고, 학교 업무와 수업 자료를 자동화한 작업을 둘러보세요.">
 <meta property="og:image" content="https://zln02.github.io/og.jpg">
 <meta name="theme-color" content="#fafbf9">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -42,16 +42,12 @@ h1{font-size:clamp(54px,6.35vw,89px);line-height:1.11;letter-spacing:-.049em;wor
 .actions{gap:30px;margin-top:32px;font-weight:640;font-size:16px}
 .primary{gap:19px;min-height:54px;border-radius:9px;padding:0 22px;color:#fff;background:var(--blue);box-shadow:0 3px 4px #1745f315}
 .primary:hover{color:#fff;background:#0c32c7}.textlink{min-height:46px}
-.art{width:106%;margin-left:-2%;pointer-events:none}
-.stack{display:block;width:100%;height:auto;overflow:visible}
-@keyframes rise{0%{transform:translateY(var(--shift))}100%{transform:none}}
+
 @keyframes show{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
  html:not(.still){scroll-behavior:smooth}
  html:not(.still) :is(button,a,summary strong,.plus,.thumb img){transition:color .22s,background-color .22s,transform .3s}
- html:not(.still) .part>g{animation:rise 1.15s cubic-bezier(.25,.8,.25,1) both}
- .mid{--shift:47px}.top{--shift:96px}
- html:not(.still) .callouts{animation:show .6s .5s backwards}
+
  html:not(.still) details[open] .expanded{animation:show .28s ease-out}
  html:not(.still) .primary:hover{transform:translateY(-2px)}
  html:not(.still) summary:hover .thumb img{transform:scale(1.075)}
@@ -165,6 +161,43 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
 @media(max-width:690px){.filters{justify-content:space-between;gap:0}.filters button{font-size:14px;min-height:45px}.steps button{font-size:14px}.walkbody p{font-size:16px}.wh{padding-bottom:5px}.walk{padding:20px}}
 @media(max-width:355px){.filters button{font-size:13px}.steps{gap:3px}.walk{padding:16px}}
 @media print{.js .filters,.js .steps{display:none}.item[hidden],.walkbody [hidden]{display:block}.walk,.walk *{background:none!important;color:#111!important}.walk{padding:0}}
+/* Executable portfolio example. No live queries or user records. */
+.intro{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:5%;padding:clamp(42px,5vw,74px) 0}
+h1{font-size:clamp(48px,4.93vw,71px);line-height:1.15;letter-spacing:-.056em}
+.copy p{font-size:clamp(16px,1.32vw,19px);line-height:1.74;max-width:24em}
+.copy .role-note{font-weight:600;font-size:15px;color:var(--blue);margin-top:19px}
+.replay{min-width:0;color:#f7faff;background:#102041;border-radius:18px;padding:clamp(22px,2.4vw,34px);box-shadow:0 14px 32px -20px #0c1d4652;scroll-margin-top:calc(var(--bar) + 15px)}
+.run-head,.run-head span,.run-key,.run-key span,.run-control,.run-tabs{display:flex;align-items:center}
+.run-head,.run-key{justify-content:space-between}.run-head span{gap:9px;color:#a5c3ff;font-weight:640;font-size:15px}
+.run-head a{font-weight:620;font-size:14px;color:#bdd4ff;padding:8px 0;margin:-8px 0}
+.replay h2{margin:15px 0 7px;font-size:clamp(22px,2.03vw,30px);line-height:1.32;letter-spacing:-.039em;color:#fff}
+.run-guide,#run-alt{color:#c7d4ec;font-size:15px;line-height:1.58}
+.run-tabs{gap:5px;margin:19px 0;padding:4px;background:#081632;border-radius:10px}
+.run-tabs button{flex:1;color:#c0cee9;font-size:14px;font-weight:620;border-radius:7px;min-height:39px}
+.run-tabs button[aria-pressed=true]{background:#f1f6ff;color:#102653}
+.run-tabs button[aria-pressed=false]:hover,.run-control button:hover:not(:disabled){background:#254577}
+.runevents{display:flex;gap:4px;align-items:center;height:28px}
+.runevents i,.run-key span:before{background:#7caaff;border-radius:4px}.runevents i{flex:1;display:block;height:100%;min-width:0}
+.runevents i[data-kind=fallback],.run-key span:first-child:before{background:#ffbf6b}
+.runevents i[data-age=past]{opacity:.23}.runevents i[data-age=future]{background:transparent;box-shadow:inset 0 0 0 1px #547194}
+.run-control{gap:12px;margin:8px 0 14px}.run-control label{display:flex;gap:5px;align-items:center;font-size:14px;color:#d5e2fa}
+.run-control output{font:600 14px var(--mono);color:white}.run-control button{font-size:20px;border-radius:8px;width:39px;height:39px;background:#263d65;color:#fff}
+.run-control button:disabled{opacity:.4;cursor:default}.run-control input{flex:1;width:55px;min-width:44px;margin:0;accent-color:#a9c5ff;cursor:pointer;height:38px}
+.run-unit{font-size:13px;line-height:1.4;margin-bottom:6px;color:#c4d3ee}.run-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.run-stats>div{display:grid;justify-items:start;position:relative;padding:0 0 0 13px;border-left:1px solid #3c5177}
+.run-stats>div:first-child{border-left:0;padding-left:0}.run-stats span{color:#c0d2f4;font-size:14px}
+.run-stats b{font:600 21px/1.5 var(--mono);letter-spacing:-.055em}.run-stats strong{font-size:14px;color:#bfd2f1}
+.run-stats .alert,.run-stats .holding{color:#ffca82}.run-stats .ok,.run-stats .recovered{color:#80e8bc}
+#run-why{min-height:3.1em;font-size:16px;line-height:1.55;margin:17px 0 13px}
+.run-key{border-top:1px solid #395072;padding-top:13px;color:#b4c6e8;gap:14px;flex-wrap:wrap;row-gap:6px;font-size:13px}
+.run-key span:before{content:'';width:10px;height:10px;margin-right:6px;border-radius:3px}.run-key small{font:inherit;margin-left:auto}
+.replay :focus-visible{outline:3px solid #a5eaff;outline-offset:2px}.replay a:hover{color:white;text-decoration:underline}
+#run-alt{margin-top:16px}#run-alt a{text-decoration:underline}
+@media(max-width:1050px) and (min-width:881px){h1{font-size:4.8vw}.intro{gap:3%}.actions{gap:16px}.run-tabs button{font-size:13px}}
+@media(max-width:880px){.intro{grid-template-columns:1fr;gap:30px;padding:40px 0}.copy{max-width:640px}.copy p{max-width:34em}.replay{width:100%}h1{font-size:clamp(32px,8.9vw,58px)}.replay h2{font-size:clamp(20px,4.6vw,28px)}}
+@media(max-width:600px){.intro{padding:30px 0 38px;gap:27px}.brow{font-size:11px}.replay{padding:20px 17px;border-radius:15px}.run-tabs{gap:1px;margin:14px 0}.run-tabs button{font-size:13px;min-height:42px}.run-guide{font-size:14px}.run-control{gap:8px;margin-bottom:12px}.run-stats{gap:4px}.run-stats b{font-size:18px}.run-key small{margin:0}.run-stats>div{padding-left:10px}.run-key{justify-content:flex-start;gap:6px 12px}.runevents{gap:3px;height:23px}.run-head a{min-height:42px}.run-head span{font-size:14px}.run-head a,.run-stats strong,.run-stats span{font-size:13px}.copy .role-note{font-size:14px;margin-top:12px}.actions{margin-top:19px}.copy p{font-size:16px}#run-why{font-size:15px}}
+@media(max-width:365px){.replay{padding:16px 13px}.run-tabs button{font-size:12px}.run-control{gap:5px}.run-head span{gap:4px}.run-stats b{font-size:16px}.actions{gap:12px}.run-stats strong{font-size:12px}}
+@media print{.replay{display:none}.intro{display:block}h1{font-size:32px}}
 </style>
 </head><body>
 <a href="#work" class="skip">프로젝트로 건너뛰기</a>
@@ -176,126 +209,42 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
 <main>
 <section class="layer intro wrap" id="s0" aria-labelledby="title">
  <div class="copy">
-  <div class="brow"><span></span>FULL STACK <i></i> AI · AX</div>
-  <h1 id="title">AI 서비스<br>풀스택 개발자<span class="stop">.</span></h1>
-  <p>Java로 실습 화면부터 기록 저장까지 구현하고, Python으로 의심 문자 확인 서비스의 서버를 개발했습니다. 지금은 <strong>교사의 수업 자료 제작과 점검을 자동화</strong>합니다.</p>
-  <div class="actions"><a class="primary" href="#lab">실습 기록 구현 보기 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-  <a class="textlink" href="https://zln02.github.io/gyeotnun/" target="_blank" rel="noopener">곁눈 체험 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+  <div class="brow"><span></span>BACKEND <i></i> AI AUTOMATION</div>
+  <h1 id="title">Python 기반<br>AI 서비스 개발자<span class="stop">.</span></h1>
+  <p>의심 문자 확인 서비스 <strong>곁눈</strong>에서 서버가 응답해도 AI가 질문을 만들지 못하는 문제를 발견했습니다. 미리 준비한 질문으로 대체되는 횟수를 추적해 경고를 남겼습니다.</p>
+  <p class="role-note">Python · FastAPI · SQL　/　웹 개발 · 업무 자동화</p>
+  <div class="actions"><a class="primary" href="#s6">곁눈 개발 기록 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  <a class="textlink" href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay" target="_blank" rel="noopener">검증 코드 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
  </div>
- <div class="art"><svg class="stack" viewBox="0 0 640 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stitle sdesc">
-<title id="stitle">AI Workflow Lab에서 실습 기록이 저장되는 과정</title><desc id="sdesc">JSP 화면이 질문과 답변을 보내면 Java 서버를 거쳐 MySQL에 기록됩니다.</desc>
-<defs>
- <linearGradient id="case" x2="1" y2=".18"><stop stop-color="#d6dfe9"/><stop offset=".12" stop-color="#f4f7ff"/><stop offset=".45" stop-color="#d3dcea"/><stop offset=".49" stop-color="#e5e9f2"/><stop offset=".515" stop-color="#a2afc5"/><stop offset=".83" stop-color="#7a859a"/><stop offset=".98" stop-color="#b9c5d8"/><stop offset="1" stop-color="#919cb1"/></linearGradient>
- <linearGradient id="plate" x2=".9" y2=".58"><stop stop-color="#c9d4e6"/><stop offset=".4" stop-color="#f4f8ff"/><stop offset=".79" stop-color="#c8d3e7"/><stop offset="1" stop-color="#f6faff"/></linearGradient>
- <linearGradient id="cobalt" x2="1" y2=".56"><stop stop-color="#1936cd"/><stop offset=".29" stop-color="#2464ff"/><stop offset=".62" stop-color="#1644fb"/><stop offset=".95" stop-color="#1132d2"/></linearGradient>
- <linearGradient id="glass"><stop stop-color="#2a50f1"/><stop offset=".032" stop-color="#466eff"/><stop offset=".28" stop-color="#1539dd"/><stop offset=".46" stop-color="#0b26c1"/><stop offset=".49" stop-color="#1e46ed"/><stop offset=".507" stop-color="#071cac"/><stop offset=".952" stop-color="#061b95"/><stop offset=".984" stop-color="#1431c6"/><stop offset="1" stop-color="#304fed"/></linearGradient>
- <linearGradient id="ink"><stop stop-color="#364464"/><stop offset=".04" stop-color="#495577"/><stop offset=".46" stop-color="#1f2944"/><stop offset=".49" stop-color="#303d59"/><stop offset=".52" stop-color="#101831"/><stop offset=".94" stop-color="#151e30"/><stop offset="1" stop-color="#394258"/></linearGradient>
- <linearGradient id="carbon" x1="0" y1="0" x2=".86" y2=".7"><stop stop-color="#667492"/><stop offset=".53" stop-color="#232d4b"/><stop offset=".85" stop-color="#384660"/><stop offset="1" stop-color="#596988"/></linearGradient>
- <linearGradient id="shine" x2=".38" y2=".93"><stop stop-color="#aee7ff"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
- <linearGradient id="led" x2="0" y2="1"><stop stop-color="#5886ff"/><stop offset=".5" stop-color="#d0fcff"/><stop offset="1" stop-color="#6cbeff"/></linearGradient>
- <linearGradient id="bolt"><stop stop-color="#8795af"/><stop offset=".42" stop-color="#fafbff"/><stop offset=".7" stop-color="#a2aec7"/><stop offset="1" stop-color="#677792"/></linearGradient>
- <pattern id="vent" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1.9" cy="2" r="1.15" fill="#11182b"/></pattern>
- <pattern id="rib" width="5" height="24" patternUnits="userSpaceOnUse"><rect x="1" width="2.3" height="24" rx="1.15" fill="#030c29"/><rect x="3.7" width=".8" height="24" rx=".4" fill="#617193"/></pattern>
- <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse" x="4" y="3"><circle cx="2" cy="2" r="1" fill="#90a6cd"/></pattern>
- <radialGradient id="fog"><stop offset=".46" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
- <mask id="fade"><ellipse cx="315" cy="231" rx="338" ry="242" fill="url(#fog)"/></mask>
- <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="16"/></filter>
- <filter id="ss" x="-25%" y="-50%" width="150%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
- <path id="face" d="M-171 -9 L-19 -83 Q0 -92 19 -83 L171 -9 Q189 0 171 9 L19 83 Q0 92 -19 83 L-171 9 Q-189 0 -171 -9Z"/>
- <path id="sides" d="M-180 0 Q-180 5 -171 9 L-19 83 Q0 92 19 83 L171 9 Q180 5 180 0 V35 Q180 40 171 44 L19 118 Q0 127 -19 118 L-171 44 Q-180 40 -180 35Z"/>
- <path id="lip" d="M-180 0 Q-180 5 -171 9 L-19 83 Q0 92 19 83 L171 9 Q180 5 180 0" fill="none"/>
- <g id="pin"><rect x="-4.8" y="-22" width="9.6" height="22" fill="url(#bolt)"/><ellipse rx="4.8" ry="2.3" cy="-22" fill="#eaedf6"/><ellipse rx="4.8" ry="2.3" fill="#bdc9dd"/></g>
- <g id="pins"><use href="#pin" x="-138" y="22"/><use href="#pin" x="138" y="22"/><use href="#pin" y="76"/></g>
- <g id="port"><rect width="35" height="17" x="0" y="0" rx="2.5" fill="#ebf0fa"/><rect width="34" height="16" rx="2" fill="#26314c"/><rect x="3" y="2" width="28" height="12" rx="1" fill="#10192e"/><path d="M4 9h26" stroke="#62708a" stroke-width="1.6"/><path d="M6 7h22" stroke="#c7b894" stroke-width="1.5" stroke-dasharray="1 2"/></g>
- <g id="light"><circle r="4.5" fill="#78d1ff" opacity=".6"/><circle r="2.7" fill="#e3faff"/></g>
- <g id="code" stroke-linecap="round" stroke-linejoin="round" stroke-width="12" fill="none"><path d="M-32 -23 L-61 0 L-32 23 M11 -40 L-11 40 M32 -23 L61 0 L32 23"/></g>
-</defs>
-<g opacity=".44" mask="url(#fade)"><rect width="640" height="470" fill="url(#dots)"/></g>
-<g stroke="#849abe" stroke-width="1" stroke-dasharray="3 5" opacity=".56" fill="none">
-<path d="M134 64V350 M494 64V350 M314 134V445 M64 251L440 433 M185 433L569 246"/>
-</g>
-<g transform="translate(314 316)">
- <use href="#face" transform="translate(7 64) scale(1.035 1.03)" fill="#627398" opacity=".30" filter="url(#blur)"/>
- <use href="#face" transform="translate(3 54) scale(.95 .94)" fill="#283f73" opacity=".19" filter="url(#ss)"/>
- <use href="#sides" transform="translate(0 10) scale(.94 1)" fill="url(#ink)"/>
- <use href="#sides" fill="url(#case)"/><use href="#face" fill="url(#plate)" stroke="white" stroke-width="1.3"/>
- <use href="#lip" y="31" stroke="#8c99ae"/><use href="#lip" y="32" stroke="#fff" opacity=".69"/>
- <g transform="matrix(1 .486 0 1 -158 27)">
-  <use href="#port"/><use href="#port" x="39"/><rect x="89" y="-1" width="49" height="18.5" rx="3" fill="url(#vent)" opacity=".95"/>
- </g>
- <g transform="matrix(1 -.486 0 1 24 84)">
-  <rect width="129" height="19" rx="3" fill="url(#rib)" opacity=".9"/>
- </g>
- <use href="#face" transform="scale(.88 .88)" fill="none" stroke="#9aaac2" stroke-width="1"/>
- <use href="#face" transform="translate(0 -6) scale(.94 .91)" fill="#1c2947" filter="url(#blur)" opacity=".50"/>
- <use href="#face" transform="translate(0 -21) scale(.96 .94)" fill="#273359" filter="url(#ss)" opacity=".46"/>
-</g>
-<g class="part mid" transform="translate(314 215)"><g>
- <use href="#pins" y="8"/>
- <use href="#sides" y="8" fill="url(#glass)"/><use href="#lip" stroke="#66acff" stroke-width="2.7" y="38"/>
- <use href="#sides" fill="url(#ink)"/><use href="#face" fill="url(#carbon)" stroke="#7584a4" stroke-width="1.4"/>
- <use href="#face" transform="scale(.89 .89)" fill="none" stroke="#8294b4"/>
- <g transform="matrix(1 .486 0 1 -156 22)">
-  <rect width="86" height="24" fill="url(#rib)"/><path d="M100 6H132 M100 12H132 M100 18H132" stroke="#122038" stroke-width="3.5" stroke-linecap="round"/>
-  <path d="M101 6H119 M101 12H110 M101 18H124" stroke="url(#led)" stroke-width="2.6" stroke-linecap="round"/>
- </g>
- <g transform="matrix(1 -.486 0 1 27 80)">
-  <rect width="126" height="24" rx="4" fill="url(#rib)"/>
- </g>
- <use href="#face" transform="translate(0 -6) scale(.97 .87)" fill="#061740" filter="url(#blur)" opacity=".75"/>
- <use href="#face" transform="translate(0 -18) scale(.97 .89)" fill="#072bb6" filter="url(#ss)" opacity=".6"/>
-</g></g>
-<g class="part top" transform="translate(314 115)"><g>
- <use href="#pins" y="4"/>
- <use href="#sides" transform="translate(0 12) scale(.95 .99)" fill="url(#case)"/>
- <use href="#sides" y="4" fill="url(#glass)"/><use href="#lip" stroke="#75a1ff" stroke-width="1.4" y="36"/>
- <use href="#sides" fill="url(#glass)"/>
- <use href="#face" fill="url(#cobalt)" stroke="#87c4ff" stroke-width="1.6"/>
- <use href="#face" transform="scale(.978 .964)" fill="none" stroke="url(#shine)" stroke-width="1" opacity=".64"/>
- <use href="#lip" y="1" stroke="#adcaff" stroke-width="1" opacity=".62"/>
- <g transform="matrix(1 .486 0 1 -156 28)">
-  <use href="#light" x="7" y="7"/><use href="#light" x="21" y="7"/><use href="#light" x="35" y="7"/>
-  <rect x="89" y="5" width="44" height="5" rx="2.5" fill="#071265"/><rect x="90" y="5" width="29" height="4" rx="2" fill="url(#led)"/>
- </g>
- <g transform="matrix(1 -.486 0 1 32 88)"><path d="M0 0H116 M0 5H116" stroke="#0b196f" stroke-width="1.6"/><path d="M0 2H116 M0 7H116" stroke="#3b63fd" stroke-width="1"/></g>
- <g transform="matrix(.90 .439 -.90 .439 0 0)"><use href="#code" y="6" stroke="#0633d1"/><use href="#code" stroke="white"/></g>
-</g></g>
-<g class="callouts" fill="none" stroke="#7588a8" stroke-width="1">
- <path d="M433 79L480 47H522"/><path d="M182 249L142 219H120"/><path d="M460 359L497 385H525"/>
- <g fill="#164aff" stroke="white" stroke-width="2"><circle cx="433" cy="79" r="4.4"/><circle cx="182" cy="249" r="4.4"/><circle cx="460" cy="359" r="4.4"/></g>
- <g fill="#264064" stroke="none" font-family="ui-monospace,Menlo,monospace" font-size="14" font-weight="500" letter-spacing="-.4"><text x="534" y="52">JSP</text><text x="69" y="224">Java</text><text x="536" y="390">MySQL</text></g>
-</g>
-</svg></div>
+ <aside class="replay" id="replay" aria-labelledby="replaytitle">
+  <div class="run-head"><span><svg width="22" height="19" viewBox="0 0 22 19" fill="none" aria-hidden="true"><path d="M1 10h5L9 2l4 15 3-7h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 곁눈 · 경고 실험</span><a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay" target="_blank" rel="noopener">Python 코드 ↗</a></div>
+  <h2 id="replaytitle">같은 요청인데 왜 경고가 다를까?</h2>
+  <p class="run-guide">AI가 질문을 못 만들면 기본 질문을 씁니다. 최근 5~20건 중 기본 질문이 절반을 넘으면 경고합니다.</p>
+  <div class="run-ui" hidden>
+   <div role="group" class="run-tabs" aria-label="경고 실험 선택">
+    <button data-case="split" type="button" aria-pressed="true">분산 처리</button>
+    <button data-case="boundary" type="button" aria-pressed="false">절반일 때</button>
+    <button data-case="recovery" type="button" aria-pressed="false">재경고</button>
+    <button data-case="window" type="button" aria-pressed="false">최근 20건</button>
+   </div>
+   <div class="runevents" aria-hidden="true"></div>
+   <div class="run-control"><button type="button" id="run-prev" aria-label="요청 한 건 뒤로">−</button><label for="run-step">요청 <output id="run-pos" for="run-step"></output></label><input id="run-step" type="range" min="1" aria-label="요청 순서"><button type="button" id="run-next" aria-label="요청 한 건 앞으로">+</button></div>
+   <div class="run-unit">기본 질문 수 / 요청 수</div><div class="run-results" aria-live="polite" aria-atomic="true">
+    <div class="run-stats"><div><span>전체 합산</span><b></b><strong></strong></div><div><span>처리기 A</span><b></b><strong></strong></div><div><span>처리기 B</span><b></b><strong></strong></div></div>
+    <p id="run-why"></p>
+   </div>
+   <div class="run-key"><span>기본 질문</span><span>AI 질문</span><small>모의 실험 · Python 계산 결과</small></div>
+  </div>
+  <p id="run-alt">두 처리기에 요청이 네 건씩 들어오면 둘 다 판단을 보류합니다. 여덟 건을 합치면 기본 질문이 여섯 건일 때 경고 기준을 넘습니다. <a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay">모의 실험 보기 ↗</a></p>
+ </aside>
+
 </section>
 <div class="wrap" id="work">
  <div class="wh"><h2>프로젝트<sup aria-label="8개" aria-live="polite">08</sup></h2>
  <div class="switch" role="group" aria-label="프로젝트 보기 방식"><button type="button" aria-pressed="true" aria-controls="items" data-layout="list"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h.4M4 12h.4M4 19h.4M9 5h11M9 12h11M9 19h11"/></svg>목록</button><button type="button" aria-pressed="false" aria-controls="items" data-layout="grid"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx=".8"/><rect x="14.5" y="3.5" width="6" height="6" rx=".8"/><rect x="3.5" y="14.5" width="6" height="6" rx=".8"/><rect x="14.5" y="14.5" width="6" height="6" rx=".8"/></svg>갤러리</button></div></div>
- <div class="filters" role="group" aria-label="분야별 프로젝트"><button type="button" aria-controls="items" data-filter="all" aria-pressed="true">전체</button><button type="button" aria-controls="items" data-filter="full" aria-pressed="false">풀스택</button><button type="button" aria-controls="items" data-filter="back" aria-pressed="false">백엔드</button><button type="button" aria-controls="items" data-filter="ax" aria-pressed="false">AX·교육</button><button type="button" aria-controls="items" data-filter="design" aria-pressed="false">데이터·설계</button></div>
+ <div class="filters" role="group" aria-label="분야별 프로젝트"><button type="button" aria-controls="items" data-filter="all" aria-pressed="true">전체</button><button type="button" aria-controls="items" data-filter="full" aria-pressed="false">웹 개발</button><button type="button" aria-controls="items" data-filter="back" aria-pressed="false">백엔드</button><button type="button" aria-controls="items" data-filter="ax" aria-pressed="false">AX·교육</button><button type="button" aria-controls="items" data-filter="design" aria-pressed="false">데이터·설계</button></div>
  <div id="items">
-<section class="layer item lab" id="lab" data-roles="full back"><details><summary><span class="sn">01</span><span class="thumb"><svg viewBox="0 0 240 140" width="100%" height="100%" aria-hidden="true"><rect width="240" height="140" fill="#153ee4"/><g fill="white"><rect x="32" y="20" width="158" height="96" rx="8"/><path stroke="#dfe6fc" d="M32 38H190"/><circle cx="44" cy="29" r="3" fill="#4575ee"/><path d="M50 54H115M50 68H146M50 82H88M50 96H100" stroke="#becef9" stroke-linecap="round" stroke-width="6"/><rect x="123" y="65" width="85" height="59" rx="8" fill="#0b226b"/><path d="m149 85-9 9 9 9m32 0 9-9-9-9m-12-4-8 26" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g></svg></span><span class="itemname"><strong>AI Workflow Lab</strong><span>AI 도구 비교와 실습 기록</span></span><span class="duty">풀스택 개발<small>Java · JSP · MySQL</small></span><span class="proof">실습한 질문과 답변을 저장하고 프로젝트별로 다시 보는 기능을 만들었습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
- <div class="expanded"><div class="visual"><figure>
-  <div class="walk"><div class="walktop"><span>LAB / SESSION</span><span>코드 해설</span></div>
-  <h3>답변을 받은 다음에는?</h3>
-  <div class="steps" role="group" aria-label="실습 기록 처리 단계">
-   <button type="button" data-step="ui" aria-pressed="true" aria-controls="step-ui">화면</button><span aria-hidden="true">→</span>
-   <button type="button" data-step="api" aria-pressed="false" aria-controls="step-api">서버</button><span aria-hidden="true">→</span>
-   <button type="button" data-step="db" aria-pressed="false" aria-controls="step-db">저장·조회</button>
-  </div>
-  <div aria-live="polite" aria-atomic="true" class="walkbody">
-   <div id="step-ui"><code>session.jsp</code><p>모델이 답변하면 화면에서 질문과 답변을 한 쌍으로 묶어 프로젝트 번호와 함께 서버로 보냅니다.</p><a href="https://github.com/zln02/AI-Workflow-Lab/blob/master/AI/user/lab/session.jsp#L686-L710" target="_blank" rel="noopener">전송 코드 보기 ↗</a></div>
-   <div id="step-api"><code>LabSessionServlet.java</code><p>서버는 로그인한 계정에서 사용자 번호를 가져옵니다. 이 번호를 실습 내용에 붙여 저장을 요청합니다.</p><a href="https://github.com/zln02/AI-Workflow-Lab/blob/master/WEB-INF/src/servlet/LabSessionServlet.java#L74-L100" target="_blank" rel="noopener">요청 처리 코드 보기 ↗</a></div>
-   <div id="step-db"><code>LabSessionDAO.java</code><p>MySQL에 기록을 저장합니다. 다시 열 때는 사용자와 프로젝트가 모두 일치하는 기록을 최신순으로 가져옵니다.</p><a href="https://github.com/zln02/AI-Workflow-Lab/blob/master/WEB-INF/src/dao/LabSessionDAO.java#L15-L54" target="_blank" rel="noopener">저장 코드 ↗</a><a href="https://github.com/zln02/AI-Workflow-Lab/blob/master/WEB-INF/src/dao/LabSessionDAO.java#L74-L96" target="_blank" rel="noopener">조회 코드 ↗</a></div>
-  </div></div>
-  <figcaption>실제 코드를 단계별로 설명합니다. AI를 호출하거나 데이터를 저장하지 않습니다.</figcaption>
- </figure></div><div class="article"><span class="pill">학습 프로젝트 · 2026.01 – 03 · 개발 종료</span>
- <p class="role"><b>담당</b> 실습 화면 · Java 서버 · MySQL 저장과 조회</p>
- <dl class="psr"><div><dt>문제</dt><dd>여러 AI 도구로 실습하면 어느 프로젝트에서 어떤 답변을 받았는지 다시 찾기 어렵습니다.</dd></div>
- <div><dt>구현</dt><dd>실습 화면에서 질문과 답변을 보내고, 서버가 로그인한 사용자의 프로젝트별로 기록을 저장하도록 만들었습니다.</dd></div>
- <div><dt>한계</dt><dd>저장에 실패해도 실습 화면에 오류가 표시되지 않습니다. 답변을 받았는지와 기록이 저장됐는지를 따로 알려 주는 것이 다음 개선점입니다.</dd></div></dl>
- <div class="tags"><span>Java</span><span>JSP</span><span>JavaScript</span><span>Servlet</span><span>MySQL</span></div>
- <div class="links"><a href="https://github.com/zln02/AI-Workflow-Lab" target="_blank" rel="noopener">코드와 실행 조건 ↗</a></div></div></div>
-</details></section>
-<section class="layer item gy" id="s6" data-roles="back"><details><summary><span class="sn">02</span><span class="thumb"><img src="gy_walk_poster.jpg" alt="" width="640" height="360" loading="eager"></span><span class="itemname"><strong>곁눈</strong><span>의심 문자 확인 서비스</span></span><span class="duty">서버 설계·배포·평가<small>6인 팀</small></span><span class="proof">서버가 응답해도 AI 질문이 나오지 않는 문제를 찾아 경고 기능을 추가했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+<section class="layer item gy" id="s6" data-roles="back"><details><summary><span class="sn">01</span><span class="thumb"><img src="gy_walk_poster.jpg" alt="" width="640" height="360" loading="eager"></span><span class="itemname"><strong>곁눈</strong><span>의심 문자 확인 서비스</span></span><span class="duty">서버 설계·배포·평가<small>6인 팀</small></span><span class="proof">AI가 새 질문을 만들지 못하는 상황을 감지하고, 요청이 나뉘면 경고가 늦어지는 이유를 검증했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
  <div class="expanded"><div class="visual"><figure><video muted controls preload="none" playsinline poster="gy_walk_poster.jpg" src="gy_walk.mp4" aria-label="곁눈 앱에서 의심 문자를 입력하고 확인 질문에 답하는 시연"></video><figcaption>당시 앱 화면을 이어 만든 무음 시연입니다. 서버 운영은 종료했습니다.</figcaption><div class="links"><a href="https://zln02.github.io/gyeotnun/" target="_blank" rel="noopener">예시 문자로 체험 ↗</a><a href="https://zln02.github.io/gyeotnun/watch.html" target="_blank" rel="noopener">소개 영상 (소리 있음) ↗</a></div></figure></div><div class="article"><span class="pill">K-디지털 트레이닝 해커톤 아이디어상 · 2026.07 – 09</span>
   <p class="role"><b>역할</b> 서버 개발 · 데이터 저장 구조 설계 · 배포 · 평가 · 6인 팀</p>
   <dl class="psr">
@@ -308,7 +257,7 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
     <a href="https://github.com/zln02/gyeotnun/blob/main/api/routers/checks.py#L143-L160" target="_blank" rel="noopener">저장 절차 ↗</a>
     <a href="https://github.com/zln02/gyeotnun/blob/main/api/tools/delete_rows.py#L19-L31" target="_blank" rel="noopener">삭제 조건 ↗</a>
   </div>
-  <section class="layer ops" id="s9"><h4>AI가 만든 질문이 사라진 이유</h4><p>AI 사용 한도가 소진됐을 때도 서버는 정상 응답했습니다. 해당 구간의 질문 생성 요청 13건은 모두 기본 질문으로 바뀌었습니다. 이후 기본 질문의 비율을 추적해 절반을 넘으면 경고가 남도록 했습니다.</p><div class="links"><a href="https://github.com/zln02/gyeotnun/blob/main/docs/reports/2026-08-09_운영_LLM폴백_상태점검.txt">운영 기록 ↗</a><a href="https://github.com/zln02/gyeotnun/blob/main/api/routers/dialogue.py#L52-L71">경고 처리 코드 ↗</a><a href="https://github.com/zln02/gyeotnun/blob/main/api/tools/delete_rows.py#L19-L36">삭제 전 검사 ↗</a></div></section><h4>평가 조건과 데이터 관리</h4>
+  <section class="layer ops" id="s9"><h4>AI가 만든 질문이 사라진 이유</h4><p>AI 사용 한도가 소진됐을 때도 서버는 정상 응답했습니다. 해당 구간의 질문 생성 요청 13건은 모두 기본 질문으로 바뀌었습니다. 이후 기본 질문의 비율을 추적해 절반을 넘으면 경고가 남도록 했습니다.</p><div class="links"><a href="https://github.com/zln02/gyeotnun/blob/main/docs/reports/2026-08-09_운영_LLM폴백_상태점검.txt">운영 기록 ↗</a><a href="https://github.com/zln02/gyeotnun/blob/main/api/routers/dialogue.py#L52-L71">경고 처리 코드 ↗</a><a href="https://github.com/zln02/gyeotnun/blob/main/api/tools/delete_rows.py#L19-L36">삭제 전 검사 ↗</a></div><h4>경고가 늦어지는 조건을 재현했습니다</h4><p>기존 서버는 요청을 처리하는 프로그램마다 기록을 따로 셉니다. 요청이 나뉘어 두 곳에서 각각 5건을 채우지 못하면 경고가 늦어질 수 있습니다.</p><p>대회 이후 12월에 Codex의 도움을 받아 Python과 SQLite로 같은 모의 요청을 나눠 센 결과와 합친 결과를 비교했습니다. 실제 이용 기록은 사용하지 않았습니다.</p><div class="links"><a href="#replay">모의 실험 조작하기 ↑</a><a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay">실행 코드와 테스트 ↗</a><a href="https://github.com/zln02/gyeotnun/blob/main/api/tools/compare_quality_replay.py">기존 경고 함수와 대조 ↗</a></div><h4>동시에 세 건을 요청한 팀 실험</h4><p>서버가 AI의 응답을 기다리는 동안 다른 요청을 처리할 수 있게 바꾼 뒤, 동시에 보낸 문자 요청 세 건 중 마지막 요청이 끝나는 시간이 14.77초에서 5.46초로 줄었습니다. 8월 16일 팀 비교 실험의 결과입니다.</p><div class="links"><a href="https://github.com/zln02/gyeotnun/blob/main/docs/reports/2026-08-16_동시접속_2단계.txt#L62-L75">세 건의 완료 시각 비교 ↗</a></div></section><h4>평가 조건과 데이터 관리</h4>
   <ul class="log">
     <li class="y">평가 자료를 30건에서 120건으로 늘렸습니다. 두 평가에서 음성 자료 8건씩을 제외하고 채점했습니다.</li>
     <li class="w">초기에는 22건 중 21건, 확대 후에는 112건 중 80건에서 판단이 기준과 일치했습니다. 평가 자료가 달라 이 차이만으로 성능 변화를 판단하기 어렵습니다.</li>
@@ -319,7 +268,26 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
   <p class="gloss"><b>시연 범위</b>　예시 문자 체험은 미리 준비한 응답을 보여 줍니다.</p>
   <div class="links"><a href="https://github.com/zln02/gyeotnun/blob/main/docs/evaluation/기준선_확대평가셋_2026-08-11.md#L31-L38" target="_blank" rel="noopener">평가 결과표 ↗</a><a href="https://github.com/zln02/gyeotnun" target="_blank" rel="noopener">코드 ↗</a></div></div></div>
  </details></section>
-<section class="layer item noan" id="s7" data-roles="ax"><details><summary><span class="sn">03</span><span class="thumb"><img src="noan_demo_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>학교 AI 업무 도우미</strong><span>교사를 위한 업무별 사용 안내</span></span><span class="duty">기획·개발·운영<small>단독</small></span><span class="proof">교사 12명을 위한 안내 사이트를 개발하고 교원 연수를 두 차례 진행했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+<section class="layer item ts" id="s5" data-roles="ax full"><details><summary><span class="sn">02</span><span class="thumb"><img src="ts_ex-quiz-solar-system_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>교사 스튜디오</strong><span>수업 자료 제작과 보고서 검증</span></span><span class="duty">기획·개발<small>단독</small></span><span class="proof">교사가 원하는 자료를 입력하면 제작 도구를 선택하고 결과물을 점검하도록 설계했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+ <div class="expanded"><div class="visual"><figure><div class="examples"><video muted controls preload="none" playsinline poster="ts_ex-quiz-solar-system_poster.jpg" src="ts_ex-quiz-solar-system.mp4" aria-label="태양계 퀴즈 시연"></video><div class="choose" role="group" aria-label="수업 자료 시연 선택"><button data-v="ts_ex-quiz-solar-system" aria-pressed="true">태양계 퀴즈</button><button data-v="ts_ex-drag-recycle" aria-pressed="false">분리배출 게임</button><button data-v="ts_ex-slides-photosynthesis" aria-pressed="false">광합성 수업</button></div></div><figcaption>교사 스튜디오로 제작한 수업 자료입니다.</figcaption><noscript><video muted controls preload="none" playsinline poster="ts_ex-drag-recycle_poster.jpg" src="ts_ex-drag-recycle.mp4" aria-label="분리배출 게임"></video><video muted controls preload="none" playsinline poster="ts_ex-slides-photosynthesis_poster.jpg" src="ts_ex-slides-photosynthesis.mp4" aria-label="광합성 수업"></video></noscript></figure></div><div class="article"><span class="pill">무료 공개 · 2026.11</span>
+  <p class="role"><b>역할</b> 단독 기획·개발·운영 · 교원 연수 진행</p>
+  <dl class="psr">
+    <div><dt>문제</dt><dd>AI로 만든 수업 자료는 <b>오래된 학교 컴퓨터에서 깨지거나</b>, 학생 정보나 쓰면 안 되는 라이선스가 섞이기 쉬웠습니다.</dd></div>
+    <div><dt>구현</dt><dd>요청에 따라 <b>제작 도구 8개</b> 중 적합한 도구로 자료를 만들고, 글자 겹침이나 학생 정보 입력란을 점검하도록 구성했습니다.</dd></div>
+    <div><dt>결과</dt><dd>교사가 수업에 쓸 자료를 직접 만들 수 있도록 제작 도구와 <b>설치 방법을 공개</b>했습니다.</dd></div>
+  </dl>
+  <h4>기술 검토 및 선택 기준</h4>
+  <ul class="log">
+    <li class="y">학교 컴퓨터의 구형 브라우저에서도 작동하도록 일부 코드를 변환했습니다.</li>
+    <li class="n">이용 조건이 명확한 라이브러리와 글꼴을 골랐습니다.</li>
+    <li class="y">외부 도구는 출처와 이용 조건을 확인하고 사용자 동의를 거쳐 설치하도록 했습니다.</li>
+  </ul>
+  <h4>다른 항목의 숫자가 들어가도 찾을 수 있을까?</h4><p>가상 설문 84건에서 안전 점수 평균은 4.33점입니다. 한 사본에서는 그래프의 4.33점을, 다른 사본에서는 요약의 4.3점을 각각 4.2점으로 바꿨습니다. 12월에 Codex와 함께 추가한 테스트에서 두 오류를 각각 찾아냈습니다.</p><div class="links"><a href="https://github.com/zln02/teacher-studio/blob/main/skills/teacher-data/scripts/check_report.py#L155-L223">집계 결과와 대조하는 코드 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/tools/test_report_integrity.py">잘못된 숫자를 넣은 테스트 ↗</a></div>
+  <div class="tags"><span>Agent Skills</span><span>Claude Code</span><span>Codex CLI</span><span>Python</span><span>HTML/JS</span><span>axe-core</span></div>
+  <p class="gloss"><b>하네스</b>는 AI가 정해진 도구와 점검 규칙 안에서 작업하도록 하는 구조입니다. <b>Agent Skills</b>는 어떤 요청에 어떤 도구를 쓸지 알려 주는 설명서입니다.</p>
+  <div class="links"><a href="https://github.com/zln02/teacher-studio" target="_blank" rel="noopener">코드·설치 방법 ↗</a></div></div></div>
+ </details></section>
+<section class="layer item noan" id="s7" data-roles="ax full"><details><summary><span class="sn">03</span><span class="thumb"><img src="noan_demo_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>학교 AI 업무 도우미</strong><span>교사를 위한 업무별 사용 안내</span></span><span class="duty">기획·개발·운영<small>단독</small></span><span class="proof">교사 12명을 위한 안내 사이트를 개발하고 교원 연수를 두 차례 진행했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
  <div class="expanded"><div class="visual"><figure><div id="s8"><video muted controls preload="none" playsinline poster="noan_demo_poster.jpg" src="noan_demo.mp4" aria-label="업무를 선택해 AI 도구 사용법을 찾는 화면"></video></div><figcaption>학교 이름을 가린 실제 업무 안내 사이트입니다.</figcaption><div class="links"><a href="https://zln02.github.io/noan-ai/" target="_blank" rel="noopener">업무 안내 열기 ↗</a><a href="https://github.com/zln02/noan-ai/blob/main/tools/ux-readability.py" target="_blank" rel="noopener">글자 크기 측정 코드 ↗</a></div></figure></div><div class="article"><span class="pill hot">운영 중 · 2026.09 – 현재</span>
   <p class="role"><b>역할</b> 기획·개발·배포·운영 전 과정 단독 수행 · AI교육 코디네이터</p>
   <dl class="psr">
@@ -355,25 +323,7 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
   <p class="gloss"><b>측정한 것</b>　팀이 시험 제작한 영상 편수와 현장 시험에서 영상을 완성한 참가자 수를 구분했습니다.<br><b>다음 단계</b>　참가자가 제작 중 어느 단계에서 어려움을 겪는지 확인할 계획입니다.</p>
   <div class="links"><a href="https://zln02.github.io/ai-ieum-site/" target="_blank" rel="noopener">기획 당시 공개 안내 ↗</a><span>프로젝트 코드는 비공개입니다.</span></div></div></div>
  </details></section>
-<section class="layer item ts" id="s5" data-roles="ax"><details><summary><span class="sn">05</span><span class="thumb"><img src="ts_ex-quiz-solar-system_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>교사 스튜디오</strong><span>수업용 게임과 슬라이드 제작</span></span><span class="duty">기획·개발<small>단독</small></span><span class="proof">교사가 원하는 자료를 입력하면 제작 도구를 선택하고 결과물을 점검하도록 설계했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
- <div class="expanded"><div class="visual"><figure><div class="examples"><video muted controls preload="none" playsinline poster="ts_ex-quiz-solar-system_poster.jpg" src="ts_ex-quiz-solar-system.mp4" aria-label="태양계 퀴즈 시연"></video><div class="choose" role="group" aria-label="수업 자료 시연 선택"><button data-v="ts_ex-quiz-solar-system" aria-pressed="true">태양계 퀴즈</button><button data-v="ts_ex-drag-recycle" aria-pressed="false">분리배출 게임</button><button data-v="ts_ex-slides-photosynthesis" aria-pressed="false">광합성 수업</button></div></div><figcaption>교사 스튜디오로 제작한 수업 자료입니다.</figcaption><noscript><video muted controls preload="none" playsinline poster="ts_ex-drag-recycle_poster.jpg" src="ts_ex-drag-recycle.mp4" aria-label="분리배출 게임"></video><video muted controls preload="none" playsinline poster="ts_ex-slides-photosynthesis_poster.jpg" src="ts_ex-slides-photosynthesis.mp4" aria-label="광합성 수업"></video></noscript></figure></div><div class="article"><span class="pill">무료 공개 · 2026.11</span>
-  <p class="role"><b>역할</b> 단독 기획·개발·운영 · 교원 연수 진행</p>
-  <dl class="psr">
-    <div><dt>문제</dt><dd>AI로 만든 수업 자료는 <b>오래된 학교 컴퓨터에서 깨지거나</b>, 학생 정보나 쓰면 안 되는 라이선스가 섞이기 쉬웠습니다.</dd></div>
-    <div><dt>구현</dt><dd>요청에 따라 <b>제작 도구 8개</b> 중 적합한 도구로 자료를 만들고, 글자 겹침이나 학생 정보 입력란을 점검하도록 구성했습니다.</dd></div>
-    <div><dt>결과</dt><dd>교사가 수업에 쓸 자료를 직접 만들 수 있도록 제작 도구와 <b>설치 방법을 공개</b>했습니다.</dd></div>
-  </dl>
-  <h4>기술 검토 및 선택 기준</h4>
-  <ul class="log">
-    <li class="y">학교 컴퓨터의 구형 브라우저에서도 작동하도록 일부 코드를 변환했습니다.</li>
-    <li class="n">이용 조건이 명확한 라이브러리와 글꼴을 골랐습니다.</li>
-    <li class="y">외부 도구는 출처와 이용 조건을 확인하고 사용자 동의를 거쳐 설치하도록 했습니다.</li>
-  </ul>
-  <div class="tags"><span>Agent Skills</span><span>Claude Code</span><span>Codex CLI</span><span>Python</span><span>HTML/JS</span><span>axe-core</span></div>
-  <p class="gloss"><b>하네스</b>는 AI가 정해진 도구와 점검 규칙 안에서 작업하도록 하는 구조입니다. <b>Agent Skills</b>는 어떤 요청에 어떤 도구를 쓸지 알려 주는 설명서입니다.</p>
-  <div class="links"><a href="https://github.com/zln02/teacher-studio" target="_blank" rel="noopener">코드·설치 방법 ↗</a></div></div></div>
- </details></section>
-<section class="layer item urban" id="s1" data-roles="design"><details><summary><span class="sn">06</span><span class="thumb"><img src="ui_clinical.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>Urban Immune</strong><span>감염병 조기경보 실험</span></span><span class="duty">검증 설계·예측 비교<small>3인 팀</small></span><span class="proof">실험용 유행 기준을 실제 통계와 비교해 평가의 한계를 확인했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+<section class="layer item urban" id="s1" data-roles="design"><details><summary><span class="sn">05</span><span class="thumb"><img src="ui_clinical.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>Urban Immune</strong><span>감염병 조기경보 실험</span></span><span class="duty">검증 설계·예측 비교<small>3인 팀</small></span><span class="proof">실험용 유행 기준을 실제 통계와 비교해 평가의 한계를 확인했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
  <div class="expanded"><div class="visual"><figure><img src="ui_clinical.jpg" loading="lazy" alt="감염병 경보 실험에 사용한 임시 기준과 임상 통계의 비교 그래프"><figcaption>임시 기준과 실제 자료를 대조한 비교 결과입니다.</figcaption></figure></div><div class="article"><span class="pill">한국능률협회 AI 아이디어 공모전 대상 · 3인 팀</span>
   <p class="role"><b>역할</b> 프로젝트 관리 · 모델 비교 실험 · 검증 설계 · 시스템 구조와 운영 환경 설계</p>
   <dl class="psr">
@@ -393,7 +343,7 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
   <p class="gloss"><b>해석의 한계</b>　실험용 기준에서 얻은 점수를 실제 감염병 유행을 예측하는 성능으로 해석하기 어렵습니다.</p>
   <div class="links"><a href="https://github.com/zln02/urban-immune-system" target="_blank" rel="noopener">코드 ↗</a><a href="https://github.com/zln02/urban-immune-system/blob/main/analysis/outputs/backtest_17regions.json#L436-L450" target="_blank" rel="noopener">경보 평가 결과 ↗</a><a href="https://github.com/zln02/urban-immune-system/blob/main/analysis/outputs/label_validation_influenza.json#L13-L28" target="_blank" rel="noopener">임시 기준 검증 결과 ↗</a><a href="https://github.com/zln02/urban-immune-system/blob/main/analysis/outputs/clinical_validation_real.json">예측 비교 ↗</a></div></div></div>
  </details></section>
-<section class="layer item model" id="s2" data-roles="design"><details><summary><span class="sn">07</span><span class="thumb"><img src="tq_admin.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>ThinQ Sentinel</strong><span>공기청정기 제어 시제품</span></span><span class="duty">문제 정의·설계·발표<small>5인 팀장</small></span><span class="proof">공기청정기 작동 조건을 설계했습니다. 두 단계 제어 코드는 팀원이 구현했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+<section class="layer item model" id="s2" data-roles="design"><details><summary><span class="sn">06</span><span class="thumb"><img src="tq_admin.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>ThinQ Sentinel</strong><span>공기청정기 제어 시제품</span></span><span class="duty">문제 정의·설계·발표<small>5인 팀장</small></span><span class="proof">공기청정기 작동 조건을 설계했습니다. 두 단계 제어 코드는 팀원이 구현했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
  <div class="expanded"><div class="visual"><figure><img src="tq_admin.jpg" loading="lazy" alt="공기청정기 상태를 확인하는 관리 화면"><figcaption>팀이 만든 시제품 관리 화면입니다.</figcaption></figure></div><div class="article">
 
   <p class="role"><b>역할</b> 5인 팀장 · 문제 정의·기술 설계·발표 · LG전자 DX School 장려상</p>
@@ -404,7 +354,7 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
   <div class="links"><a href="https://github.com/zln02/thinq-workspace-sentinel" target="_blank" rel="noopener">코드 ↗</a></div>
   </div></div>
  </details></section>
-<section class="layer item quant" id="quant" data-roles="back design"><details><summary><span class="sn">08</span><span class="thumb"><span class="qtext" aria-hidden="true">&gt;_</span></span><span class="itemname"><strong>Quant Agent</strong><span>자동매매 시스템</span></span><span class="duty">설계·개발·운영<small>단독</small></span><span class="proof">외부 AI 사용 한도가 소진되면 매매 판단이 멈추는 문제를 확인하고 판단 방식을 바꿨습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+<section class="layer item quant" id="quant" data-roles="back design"><details><summary><span class="sn">07</span><span class="thumb"><span class="qtext" aria-hidden="true">&gt;_</span></span><span class="itemname"><strong>Quant Agent</strong><span>자동매매 시스템</span></span><span class="duty">설계·개발·운영<small>단독</small></span><span class="proof">외부 AI 사용 한도가 소진되면 매매 판단이 멈추는 문제를 확인하고 판단 방식을 바꿨습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
  <div class="expanded"><div class="visual"><figure><div class="terminal" aria-label="자동매매 시스템 변경 내역"><b>Quant Agent</b><span>2026.02 — 06</span><p>외부 AI 판단</p><span>↓</span><p>규칙 기반 판단</p></div></figure></div><div class="article"><span class="pill">운영 종료</span>
 
   <p class="role"><b>역할</b> 단독 설계·개발·운영 · 2026.02 – 06 · 약 4개월 운영 후 종료</p>
@@ -414,13 +364,36 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
   </dl>
   <p class="gloss">운영을 종료했고 소스 코드는 비공개로 보관하고 있습니다.</p></div></div>
  </details></section>
+<section class="layer item lab" id="lab" data-roles="full back"><details><summary><span class="sn">08</span><span class="thumb"><svg viewBox="0 0 240 140" width="100%" height="100%" aria-hidden="true"><rect width="240" height="140" fill="#153ee4"/><g fill="white"><rect x="32" y="20" width="158" height="96" rx="8"/><path stroke="#dfe6fc" d="M32 38H190"/><circle cx="44" cy="29" r="3" fill="#4575ee"/><path d="M50 54H115M50 68H146M50 82H88M50 96H100" stroke="#becef9" stroke-linecap="round" stroke-width="6"/><rect x="123" y="65" width="85" height="59" rx="8" fill="#0b226b"/><path d="m149 85-9 9 9 9m32 0 9-9-9-9m-12-4-8 26" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g></svg></span><span class="itemname"><strong>AI Workflow Lab</strong><span>Java 학습 프로젝트</span></span><span class="duty">웹 개발 실습<small>Java · JSP · MySQL</small></span><span class="proof">실습한 질문과 답변을 저장하고 프로젝트별로 다시 보는 기능을 만들었습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+ <div class="expanded"><div class="visual"><figure>
+  <div class="walk"><div class="walktop"><span>LAB / SESSION</span><span>코드 해설</span></div>
+  <h3>답변을 받은 다음에는?</h3>
+  <div class="steps" role="group" aria-label="실습 기록 처리 단계">
+   <button type="button" data-step="ui" aria-pressed="true" aria-controls="step-ui">화면</button><span aria-hidden="true">→</span>
+   <button type="button" data-step="api" aria-pressed="false" aria-controls="step-api">서버</button><span aria-hidden="true">→</span>
+   <button type="button" data-step="db" aria-pressed="false" aria-controls="step-db">저장·조회</button>
+  </div>
+  <div aria-live="polite" aria-atomic="true" class="walkbody">
+   <div id="step-ui"><code>session.jsp</code><p>모델이 답변하면 화면에서 질문과 답변을 한 쌍으로 묶어 프로젝트 번호와 함께 서버로 보냅니다.</p><a href="https://github.com/zln02/AI-Workflow-Lab/blob/master/AI/user/lab/session.jsp#L686-L710" target="_blank" rel="noopener">전송 코드 보기 ↗</a></div>
+   <div id="step-api"><code>LabSessionServlet.java</code><p>서버는 로그인한 계정에서 사용자 번호를 가져옵니다. 이 번호를 실습 내용에 붙여 저장을 요청합니다.</p><a href="https://github.com/zln02/AI-Workflow-Lab/blob/master/WEB-INF/src/servlet/LabSessionServlet.java#L74-L100" target="_blank" rel="noopener">요청 처리 코드 보기 ↗</a></div>
+   <div id="step-db"><code>LabSessionDAO.java</code><p>MySQL에 기록을 저장합니다. 다시 열 때는 사용자와 프로젝트가 모두 일치하는 기록을 최신순으로 가져옵니다.</p><a href="https://github.com/zln02/AI-Workflow-Lab/blob/master/WEB-INF/src/dao/LabSessionDAO.java#L15-L54" target="_blank" rel="noopener">저장 코드 ↗</a><a href="https://github.com/zln02/AI-Workflow-Lab/blob/master/WEB-INF/src/dao/LabSessionDAO.java#L74-L96" target="_blank" rel="noopener">조회 코드 ↗</a></div>
+  </div></div>
+  <figcaption>실제 코드를 단계별로 설명합니다. AI를 호출하거나 데이터를 저장하지 않습니다.</figcaption>
+ </figure></div><div class="article"><span class="pill">학습 프로젝트 · 2026.01 – 03 · 개발 종료</span>
+ <p class="role"><b>담당</b> 실습 화면 · Java 서버 · MySQL 저장과 조회</p>
+ <dl class="psr"><div><dt>문제</dt><dd>여러 AI 도구로 실습하면 어느 프로젝트에서 어떤 답변을 받았는지 다시 찾기 어렵습니다.</dd></div>
+ <div><dt>구현</dt><dd>실습 화면에서 질문과 답변을 보내고, 서버가 로그인한 사용자의 프로젝트별로 기록을 저장하도록 만들었습니다.</dd></div>
+ <div><dt>한계</dt><dd>저장에 실패해도 실습 화면에 오류가 표시되지 않습니다. 답변을 받았는지와 기록이 저장됐는지를 따로 알려 주는 것이 다음 개선점입니다.</dd></div></dl>
+ <div class="tags"><span>Java</span><span>JSP</span><span>JavaScript</span><span>Servlet</span><span>MySQL</span></div>
+ <div class="links"><a href="https://github.com/zln02/AI-Workflow-Lab" target="_blank" rel="noopener">코드와 실행 조건 ↗</a></div></div></div>
+</details></section>
 </div></div>
 <section class="layer skills wrap" id="s12"><h2>기술과 경험</h2><div class="skilllist">
-      <div class="tile"><h3>풀스택 개발</h3><p>실습 화면에서 보낸 질문과 답변을 사용자와 프로젝트별로 저장하고 다시 조회하도록 구현했습니다.</p><div class="tags"><span>Java</span><span>JSP</span><span>JavaScript</span><span>MySQL</span></div></div>
-      <div class="tile"><h3>서버 · 배포</h3><p>곁눈에서 요청 처리와 데이터 저장 구조를 설계하고 서버를 AWS EC2에 배포했습니다.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span><span>nginx</span><span>AWS EC2</span></div></div>
+      <div class="tile"><h3>Python · 서버</h3><p>곁눈에서 요청 처리와 데이터 저장 구조를 설계하고 서버를 AWS EC2에 배포했습니다.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span><span>nginx</span><span>AWS EC2</span></div></div>
+      <div class="tile"><h3>SQL · 검증</h3><p>곁눈의 경고 조건을 재현하는 도구에서 같은 요청은 한 번만 저장하고, 같은 번호에 다른 내용이 들어오면 저장을 취소합니다.</p><div class="tags"><span>SQLite</span><span>Python</span><span>unittest</span></div></div>
       <div class="tile"><h3>업무 자동화 · AX</h3><p>교사가 주제를 설명하면 수업 자료를 만들고 화면의 글자 겹침과 학생 정보 입력란을 검사하도록 구성했습니다.</p><div class="tags"><span>Claude</span><span>Codex</span><span>Agent Skills</span></div></div>
       <div class="tile"><h3>데이터 · 모델</h3><p>감염병 경보의 검증 방법을 설계하고 모델을 비교했습니다.</p><div class="tags"><span>pandas</span><span>비교 실험</span><span>scikit-learn</span><span>SHAP</span></div></div>
-      <div class="tile"><h3>화면</h3><p>업무 안내 사이트를 혼자 개발하고 화면 크기별로 글씨를 점검했습니다.</p><div class="tags"><span>HTML/CSS/JS</span><span>반응형 웹</span></div></div>
+      <div class="tile"><h3>웹 개발</h3><p>교사용 안내 사이트를 개발하고 화면별 글씨 크기를 점검했습니다. Java 학습 프로젝트에서는 실습 기록을 저장하고 다시 보는 기능을 만들었습니다.</p><div class="tags"><span>HTML/CSS/JS</span><span>반응형 웹</span><span>Java · JSP</span></div></div>
 
     </div></section>
 <section class="wrap about" id="about"><h2>소개</h2><div class="aboutcols"><div>
@@ -441,7 +414,7 @@ summary:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
   </ul>
 </div></div></section>
 <section class="layer end" id="s13"><div class="wrap">
-<div><h2>연락하기</h2><p>2027년 1월 입사를 목표로 하는 신입 풀스택 개발자입니다.<br>이력서는 메일로 요청하시면 보내 드립니다.</p></div>
+<div><h2>연락하기</h2><p>2027년 1월 입사를 목표로 하는 신입 개발자입니다. Python 서버 개발과 AI 업무 자동화에 관심이 있습니다.<br>이력서는 메일로 요청하시면 보내 드립니다.</p></div>
 <div class="mail"><a href="mailto:wlsdud5035@gmail.com" id="email">wlsdud5035@gmail.com <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" id="cp" aria-label="이메일 주소 복사"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button><span role="status" id="status"></span></div></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 zln02</span><a href="https://github.com/zln02">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="?motion=off" id="motion">모션 끄기</a><a href="#s0" aria-label="맨 위로"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div></footer>
@@ -540,6 +513,64 @@ get('cp').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(e.textContent.trim());get('status').textContent='이메일 주소를 복사했습니다.'}
  catch{const r=document.createRange();r.selectNodeContents(e);getSelection().removeAllRanges();getSelection().addRange(r);get('status').textContent='선택한 주소를 직접 복사해 주세요.'}
 });
+// Render an offline replay produced by Python. The browser does not implement the policy.
+async function startReplay(){
+ const response=await fetch('./quality-replay.json');
+ if(!response.ok)throw new Error('replay unavailable');
+ const {policy,scenarios}=await response.json();
+ const controls=all('[data-case]'),slider=get('run-step'),rows=all('.run-stats>div');
+ const names={warming:'표본 부족',ok:'경고 없음',alert:'경고 발생',holding:'경고 유지',recovered:'경고 해제'};
+ const cases=new Map(scenarios.map(s=>[s.id,s.steps]));
+ if(!controls.every(b=>cases.get(b.dataset.case)?.length))return;
+ let key,steps;
+ function explain({global:g,worker,fallback},n){
+  if(g.state==='warming')return '이번 요청은 '+worker+'에서 '+(fallback?'기본':'AI')+' 질문으로 응답했습니다. 전체 요청이 '+policy.minimum+'건 쌓일 때까지 판단을 보류합니다.';
+  if(key==='split')return 'A와 B는 각각 '+policy.minimum+'건 미만이라 판단을 보류합니다. 합쳐서 세면 다섯 번째 요청부터 경고가 뜹니다.';
+  if(key==='boundary')return g.fallbacks===g.count*policy.threshold?'기본 질문이 정확히 절반입니다. 기준을 넘어야 경고하므로 아직 경고하지 않습니다.':'기본 질문은 '+g.count+'건 중 '+g.fallbacks+'건입니다. 다음 요청을 더하면 정확히 절반이 됩니다.';
+  if(key==='window' && n>policy.window)return '앞의 '+(n-policy.window)+'건이 집계에서 빠졌습니다. 최근 '+policy.window+'건 중 기본 질문은 '+g.fallbacks+'건으로 '+names[g.state]+' 상태입니다.';
+  if(g.state==='recovered')return '기본 질문 비율이 절반으로 내려가 경고를 해제합니다. 다음 요청으로 기준을 다시 넘으면 새 경고를 남깁니다.';
+  if(g.state==='holding')return '같은 문제가 계속되고 있습니다. 경고 상태는 유지하되 같은 경고를 반복해서 남기지 않습니다.';
+  if(g.state==='alert')return '기본 질문이 절반을 넘었습니다. '+(steps.slice(0,n-1).some(s=>s.global.state==='recovered')?'한 번 해제된 뒤여서 새 경고를 남깁니다.':'처음 기준을 넘긴 시점에 경고를 한 번 남깁니다.');
+  return '기본 질문은 최근 '+g.count+'건 중 '+g.fallbacks+'건입니다. 기준을 넘지 않아 경고하지 않습니다.';
+ }
+ function render(){
+  const n=slider.valueAsNumber, entry=steps[n-1];
+  get('run-pos').textContent=n+' / '+steps.length;
+  slider.setAttribute('aria-valuetext',steps.length+'건 중 '+n+'번째 요청');
+  get('run-prev').disabled=n===1;
+  get('run-next').disabled=n===steps.length;
+  const ticks=steps.map(({fallback},i)=>{
+   const mark=document.createElement('i');
+   mark.dataset.kind=fallback?'fallback':'generated';
+   mark.dataset.age=i>=n?'future':i<n-policy.window?'past':'current';
+   return mark;
+  });
+  document.querySelector('.runevents').replaceChildren(...ticks);
+  [entry.global,entry.workers.A,entry.workers.B].forEach(({state,count,fallbacks},i)=>{
+   const tag=rows[i].querySelector('strong');
+   rows[i].querySelector('b').textContent=count?fallbacks+' / '+count:'—';
+   tag.textContent=count?names[state]:'요청 없음';
+   tag.className=state;
+  });
+  get('run-why').textContent=explain(entry,n);
+ }
+ function select(id){
+  key=id; steps=cases.get(id);
+  controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.case===id)));
+  slider.max=steps.length;
+  slider.value=id==='recovery'?8:id==='window'?21:steps.length;
+  render();
+ }
+ controls.forEach(b=>b.addEventListener('click',()=>select(b.dataset.case)));
+ slider.addEventListener('input',render);
+ get('run-prev').addEventListener('click',()=>{slider.stepDown();render()});
+ get('run-next').addEventListener('click',()=>{slider.stepUp();render()});
+ select('split');
+ get('run-alt').hidden=true;
+ document.querySelector('.run-ui').hidden=false;
+ if(location.hash&&get(location.hash.slice(1)))reveal(location.hash);
+}
+startReplay().catch(()=>{get('run-alt').hidden=false});
 function motionState(){
  const m=get('motion');m.hidden=reduced.matches;m.style.display=reduced.matches?'none':'';
  m.textContent=noMotion()?'모션 켜기':'모션 끄기';
