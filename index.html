@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python · AI 서비스 개발과 업무 자동화 | zln02</title>
-<meta name="description" content="Python으로 AI 서비스의 서버와 검증 도구를 만듭니다. 곁눈의 모의 요청 수를 바꿔 보며 동작을 확인하고, 학교 업무와 수업 자료를 자동화한 작업을 둘러보세요.">
+<meta name="description" content="Python으로 영상 제작과 교사 업무를 자동화합니다. AI-이음의 대본 승인과 영상 제작 과정, 교사 스튜디오의 일괄 평가 코드, 곁눈의 경고 실험을 확인하세요.">
 <meta property="og:title" content="Python · AI 서비스 개발과 업무 자동화 | zln02">
-<meta property="og:description" content="Python으로 AI 서비스의 서버와 검증 도구를 만듭니다. 곁눈의 모의 요청 수를 바꿔 보며 동작을 확인하고, 학교 업무와 수업 자료를 자동화한 작업을 둘러보세요.">
+<meta property="og:description" content="Python으로 영상 제작과 교사 업무를 자동화합니다. AI-이음의 대본 승인과 영상 제작 과정, 교사 스튜디오의 일괄 평가 코드, 곁눈의 경고 실험을 확인하세요.">
 <meta property="og:image" content="https://zln02.github.io/og.jpg">
 <meta name="theme-color" content="#fafbf9">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -211,10 +211,10 @@ h1{font-size:clamp(48px,4.93vw,71px);line-height:1.15;letter-spacing:-.056em}
  <div class="copy">
   <div class="brow"><span></span>BACKEND <i></i> AI AUTOMATION</div>
   <h1 id="title">Python 기반<br>AI 서비스 개발자<span class="stop">.</span></h1>
-  <p>의심 문자 확인 서비스 <strong>곁눈</strong>에서 서버가 응답해도 AI가 질문을 만들지 못하는 문제를 발견했습니다. 미리 준비한 질문으로 대체되는 횟수를 추적해 경고를 남겼습니다.</p>
-  <p class="role-note">Python · FastAPI · SQL　/　웹 개발 · 업무 자동화</p>
+  <p><strong>AI-이음</strong>에서는 대본 검토부터 영상 생성·편집까지 서버로 연결했습니다. 교사를 위한 웹 도구를 만들고, AI가 만든 자료의 숫자가 맞는지 검사합니다.</p>
+  <p class="role-note">FastAPI · SQL · JavaScript　/　영상 제작 · 업무 자동화</p>
   <div class="actions"><a class="primary" href="#s6">곁눈 개발 기록 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
-  <a class="textlink" href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay" target="_blank" rel="noopener">검증 코드 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+  <a class="textlink" href="#s10">영상 제작 과정 ↓</a></div>
  </div>
  <aside class="replay" id="replay" aria-labelledby="replaytitle">
   <div class="run-head"><span><svg width="22" height="19" viewBox="0 0 22 19" fill="none" aria-hidden="true"><path d="M1 10h5L9 2l4 15 3-7h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> 곁눈 · 경고 실험</span><a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay" target="_blank" rel="noopener">Python 코드 ↗</a></div>
@@ -268,44 +268,7 @@ h1{font-size:clamp(48px,4.93vw,71px);line-height:1.15;letter-spacing:-.056em}
   <p class="gloss"><b>시연 범위</b>　예시 문자 체험은 미리 준비한 응답을 보여 줍니다.</p>
   <div class="links"><a href="https://github.com/zln02/gyeotnun/blob/main/docs/evaluation/기준선_확대평가셋_2026-08-11.md#L31-L38" target="_blank" rel="noopener">평가 결과표 ↗</a><a href="https://github.com/zln02/gyeotnun" target="_blank" rel="noopener">코드 ↗</a></div></div></div>
  </details></section>
-<section class="layer item ts" id="s5" data-roles="ax full"><details><summary><span class="sn">02</span><span class="thumb"><img src="ts_ex-quiz-solar-system_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>교사 스튜디오</strong><span>수업 자료 제작과 보고서 검증</span></span><span class="duty">기획·개발<small>단독</small></span><span class="proof">교사가 원하는 자료를 입력하면 제작 도구를 선택하고 결과물을 점검하도록 설계했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
- <div class="expanded"><div class="visual"><figure><div class="examples"><video muted controls preload="none" playsinline poster="ts_ex-quiz-solar-system_poster.jpg" src="ts_ex-quiz-solar-system.mp4" aria-label="태양계 퀴즈 시연"></video><div class="choose" role="group" aria-label="수업 자료 시연 선택"><button data-v="ts_ex-quiz-solar-system" aria-pressed="true">태양계 퀴즈</button><button data-v="ts_ex-drag-recycle" aria-pressed="false">분리배출 게임</button><button data-v="ts_ex-slides-photosynthesis" aria-pressed="false">광합성 수업</button></div></div><figcaption>교사 스튜디오로 제작한 수업 자료입니다.</figcaption><noscript><video muted controls preload="none" playsinline poster="ts_ex-drag-recycle_poster.jpg" src="ts_ex-drag-recycle.mp4" aria-label="분리배출 게임"></video><video muted controls preload="none" playsinline poster="ts_ex-slides-photosynthesis_poster.jpg" src="ts_ex-slides-photosynthesis.mp4" aria-label="광합성 수업"></video></noscript></figure></div><div class="article"><span class="pill">무료 공개 · 2026.11</span>
-  <p class="role"><b>역할</b> 단독 기획·개발·운영 · 교원 연수 진행</p>
-  <dl class="psr">
-    <div><dt>문제</dt><dd>AI로 만든 수업 자료는 <b>오래된 학교 컴퓨터에서 깨지거나</b>, 학생 정보나 쓰면 안 되는 라이선스가 섞이기 쉬웠습니다.</dd></div>
-    <div><dt>구현</dt><dd>요청에 따라 <b>제작 도구 8개</b> 중 적합한 도구로 자료를 만들고, 글자 겹침이나 학생 정보 입력란을 점검하도록 구성했습니다.</dd></div>
-    <div><dt>결과</dt><dd>교사가 수업에 쓸 자료를 직접 만들 수 있도록 제작 도구와 <b>설치 방법을 공개</b>했습니다.</dd></div>
-  </dl>
-  <h4>기술 검토 및 선택 기준</h4>
-  <ul class="log">
-    <li class="y">학교 컴퓨터의 구형 브라우저에서도 작동하도록 일부 코드를 변환했습니다.</li>
-    <li class="n">이용 조건이 명확한 라이브러리와 글꼴을 골랐습니다.</li>
-    <li class="y">외부 도구는 출처와 이용 조건을 확인하고 사용자 동의를 거쳐 설치하도록 했습니다.</li>
-  </ul>
-  <h4>다른 항목의 숫자가 들어가도 찾을 수 있을까?</h4><p>가상 설문 84건에서 안전 점수 평균은 4.33점입니다. 한 사본에서는 그래프의 4.33점을, 다른 사본에서는 요약의 4.3점을 각각 4.2점으로 바꿨습니다. 12월에 Codex와 함께 추가한 테스트에서 두 오류를 각각 찾아냈습니다.</p><div class="links"><a href="https://github.com/zln02/teacher-studio/blob/main/skills/teacher-data/scripts/check_report.py#L155-L223">집계 결과와 대조하는 코드 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/tools/test_report_integrity.py">잘못된 숫자를 넣은 테스트 ↗</a></div>
-  <div class="tags"><span>Agent Skills</span><span>Claude Code</span><span>Codex CLI</span><span>Python</span><span>HTML/JS</span><span>axe-core</span></div>
-  <p class="gloss"><b>하네스</b>는 AI가 정해진 도구와 점검 규칙 안에서 작업하도록 하는 구조입니다. <b>Agent Skills</b>는 어떤 요청에 어떤 도구를 쓸지 알려 주는 설명서입니다.</p>
-  <div class="links"><a href="https://github.com/zln02/teacher-studio" target="_blank" rel="noopener">코드·설치 방법 ↗</a></div></div></div>
- </details></section>
-<section class="layer item noan" id="s7" data-roles="ax full"><details><summary><span class="sn">03</span><span class="thumb"><img src="noan_demo_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>학교 AI 업무 도우미</strong><span>교사를 위한 업무별 사용 안내</span></span><span class="duty">기획·개발·운영<small>단독</small></span><span class="proof">교사 12명을 위한 안내 사이트를 개발하고 교원 연수를 두 차례 진행했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
- <div class="expanded"><div class="visual"><figure><div id="s8"><video muted controls preload="none" playsinline poster="noan_demo_poster.jpg" src="noan_demo.mp4" aria-label="업무를 선택해 AI 도구 사용법을 찾는 화면"></video></div><figcaption>학교 이름을 가린 실제 업무 안내 사이트입니다.</figcaption><div class="links"><a href="https://zln02.github.io/noan-ai/" target="_blank" rel="noopener">업무 안내 열기 ↗</a><a href="https://github.com/zln02/noan-ai/blob/main/tools/ux-readability.py" target="_blank" rel="noopener">글자 크기 측정 코드 ↗</a></div></figure></div><div class="article"><span class="pill hot">운영 중 · 2026.09 – 현재</span>
-  <p class="role"><b>역할</b> 기획·개발·배포·운영 전 과정 단독 수행 · AI교육 코디네이터</p>
-  <dl class="psr">
-    <div><dt>문제</dt><dd>교사들이 업무에 맞는 AI 도구를 선택하고 <b>첫 사용 방법을 찾는 데</b> 어려움을 겪었습니다.</dd></div>
-    <div><dt>구현</dt><dd>업무를 선택하면 <b>진행 순서와 AI 입력 예시</b>를 제공하는 안내 사이트를 구현했습니다.</dd></div>
-    <div><dt>결과</dt><dd>교사 12명을 위해 업무별 안내서 25장과 AI 도구 46개의 사용 안내를 만들고 <b>교원 연수를 두 차례</b> 진행했습니다.</dd></div>
-  </dl>
-  <h4>운영 중 확인한 문제</h4>
-  <ul class="log">
-    <li class="y">16개 페이지에서 14픽셀보다 작은 글씨가 표시되는 곳을 435곳에서 39곳으로 줄였습니다.</li>
-    <li class="y">안내에 쓰는 화면 114장을 검토해 25장에서 개인정보를 가렸습니다.</li>
-    <li class="y">업무별 안내에는 개인정보가 담긴 부분을 제외하라는 주의 문구를 넣었습니다.</li>
-    <li class="y">웹 안내서와 인쇄 안내서가 같은 원본 자료를 쓰도록 구성했습니다.</li>
-  </ul>
-  <div class="tags"><span>HTML/CSS/JS</span><span>JSON</span><span>Node.js</span><span>Python</span><span>GitHub Pages</span><span>Claude Code</span></div>
-  </div></div>
- </details></section>
-<section class="layer item ieum" id="s10" data-roles="ax back"><details><summary><span class="sn">04</span><span class="thumb"><img src="ie_short.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>AI-이음</strong><span>관광 홍보 영상 제작</span></span><span class="duty">서버 개발·결과 분석<small>3인 팀</small></span><span class="proof">영상 제작 단계를 서버에서 연결했습니다. 현장 시험에서 참가자 9명 중 8명이 영상을 완성했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+<section class="layer item ieum" id="s10" data-roles="ax back"><details><summary><span class="sn">02</span><span class="thumb"><img src="ie_short.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>AI-이음</strong><span>관광 홍보 영상 제작</span></span><span class="duty">서버 개발·결과 분석<small>3인 팀</small></span><span class="proof">영상 제작 단계를 서버에서 연결했습니다. 현장 시험에서 참가자 9명 중 8명이 영상을 완성했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
  <div class="expanded"><div class="visual"><figure><div id="s11" class="film"><img src="ie_phone.jpg" alt="관광지 소개 영상의 휴대폰 재생 화면" loading="lazy"><img src="ie_short.jpg" alt="팀이 시험 제작한 세로 영상의 한 장면" loading="lazy"></div><figcaption>팀에서 시험 제작한 영상의 예시입니다.</figcaption></figure></div><div class="article"><span class="pill">마이AI랩 선정 · 2026.09 시작</span>
   <p class="role"><b>역할</b> 영상 제작 과정 개발 · 서버 운영 · 결과 분석 · 3인 팀</p>
   <dl class="psr">
@@ -322,6 +285,43 @@ h1{font-size:clamp(48px,4.93vw,71px);line-height:1.15;letter-spacing:-.056em}
   <div class="tags"><span>Python</span><span>PostgreSQL</span><span>Claude API</span><span>TourAPI</span><span>영상 생성 모델</span></div>
   <p class="gloss"><b>측정한 것</b>　팀이 시험 제작한 영상 편수와 현장 시험에서 영상을 완성한 참가자 수를 구분했습니다.<br><b>다음 단계</b>　참가자가 제작 중 어느 단계에서 어려움을 겪는지 확인할 계획입니다.</p>
   <div class="links"><a href="https://zln02.github.io/ai-ieum-site/" target="_blank" rel="noopener">기획 당시 공개 안내 ↗</a><span>프로젝트 코드는 비공개입니다.</span></div></div></div>
+ </details></section>
+<section class="layer item ts" id="s5" data-roles="ax full"><details><summary><span class="sn">03</span><span class="thumb"><img src="ts_ex-quiz-solar-system_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>교사 스튜디오</strong><span>수업 자료 제작과 보고서 검증</span></span><span class="duty">기획·개발<small>단독</small></span><span class="proof">교사가 원하는 자료를 입력하면 제작 도구를 선택하고 결과물을 점검하도록 설계했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+ <div class="expanded"><div class="visual"><figure><div class="examples"><video muted controls preload="none" playsinline poster="ts_ex-quiz-solar-system_poster.jpg" src="ts_ex-quiz-solar-system.mp4" aria-label="태양계 퀴즈 시연"></video><div class="choose" role="group" aria-label="수업 자료 시연 선택"><button data-v="ts_ex-quiz-solar-system" aria-pressed="true">태양계 퀴즈</button><button data-v="ts_ex-drag-recycle" aria-pressed="false">분리배출 게임</button><button data-v="ts_ex-slides-photosynthesis" aria-pressed="false">광합성 수업</button></div></div><figcaption>교사 스튜디오로 제작한 수업 자료입니다.</figcaption><noscript><video muted controls preload="none" playsinline poster="ts_ex-drag-recycle_poster.jpg" src="ts_ex-drag-recycle.mp4" aria-label="분리배출 게임"></video><video muted controls preload="none" playsinline poster="ts_ex-slides-photosynthesis_poster.jpg" src="ts_ex-slides-photosynthesis.mp4" aria-label="광합성 수업"></video></noscript></figure></div><div class="article"><span class="pill">무료 공개 · 2026.11</span>
+  <p class="role"><b>역할</b> 단독 기획·개발·운영 · 교원 연수 진행</p>
+  <dl class="psr">
+    <div><dt>문제</dt><dd>AI로 만든 수업 자료는 <b>오래된 학교 컴퓨터에서 깨지거나</b>, 학생 정보나 쓰면 안 되는 라이선스가 섞이기 쉬웠습니다.</dd></div>
+    <div><dt>구현</dt><dd>요청에 따라 <b>제작 도구 8개</b> 중 적합한 도구로 자료를 만들고, 글자 겹침이나 학생 정보 입력란을 점검하도록 구성했습니다.</dd></div>
+    <div><dt>결과</dt><dd>교사가 수업에 쓸 자료를 직접 만들 수 있도록 제작 도구와 <b>설치 방법을 공개</b>했습니다.</dd></div>
+  </dl>
+  <h4>기술 검토 및 선택 기준</h4>
+  <ul class="log">
+    <li class="y">학교 컴퓨터의 구형 브라우저에서도 작동하도록 일부 코드를 변환했습니다.</li>
+    <li class="n">이용 조건이 명확한 라이브러리와 글꼴을 골랐습니다.</li>
+    <li class="y">외부 도구는 출처와 이용 조건을 확인하고 사용자 동의를 거쳐 설치하도록 했습니다.</li>
+  </ul>
+  <h4>수업 자료를 여러 조건에서 한꺼번에 평가했습니다</h4><p>수업 과제 8개를 AI 모델 두 종류와 도구 사용 여부를 조합한 네 조건에서 비교했습니다. Python으로 한 번에 두 작업까지 실행하고, 다시 시작할 때 완료된 작업은 건너뜁니다. 과제에 따라 결과가 달라 도구를 쓰면 항상 낫다고 결론 내리지 않았습니다.</p><div class="links"><a href="https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/raw/orch.py#L329-L354">작업 저장과 재시도 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/raw/orch.py#L431-L448">병렬 실행 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/README.md">평가 결과와 한계 ↗</a></div><h4>다른 항목의 숫자가 들어가도 찾을 수 있을까?</h4><p>가상 설문 84건에서 안전 점수 평균은 4.33점입니다. 한 사본에서는 그래프의 4.33점을, 다른 사본에서는 요약의 4.3점을 각각 4.2점으로 바꿨습니다. 12월에 Codex와 함께 추가한 테스트에서 두 오류를 각각 찾아냈습니다.</p><div class="links"><a href="https://github.com/zln02/teacher-studio/blob/main/skills/teacher-data/scripts/check_report.py#L155-L223">집계 결과와 대조하는 코드 ↗</a><a href="https://github.com/zln02/teacher-studio/blob/main/tools/test_report_integrity.py">잘못된 숫자를 넣은 테스트 ↗</a></div>
+  <div class="tags"><span>Agent Skills</span><span>Claude Code</span><span>Codex CLI</span><span>Python</span><span>HTML/JS</span><span>axe-core</span></div>
+  <p class="gloss"><b>하네스</b>는 AI가 정해진 도구와 점검 규칙 안에서 작업하도록 하는 구조입니다. <b>Agent Skills</b>는 어떤 요청에 어떤 도구를 쓸지 알려 주는 설명서입니다.</p>
+  <div class="links"><a href="https://github.com/zln02/teacher-studio" target="_blank" rel="noopener">코드·설치 방법 ↗</a></div></div></div>
+ </details></section>
+<section class="layer item noan" id="s7" data-roles="ax full"><details><summary><span class="sn">04</span><span class="thumb"><img src="noan_demo_poster.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>학교 AI 업무 도우미</strong><span>교사를 위한 업무별 사용 안내</span></span><span class="duty">기획·개발·운영<small>단독</small></span><span class="proof">교사 12명을 위한 안내 사이트를 개발하고 교원 연수를 두 차례 진행했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
+ <div class="expanded"><div class="visual"><figure><div id="s8"><video muted controls preload="none" playsinline poster="noan_demo_poster.jpg" src="noan_demo.mp4" aria-label="업무를 선택해 AI 도구 사용법을 찾는 화면"></video></div><figcaption>학교 이름을 가린 실제 업무 안내 사이트입니다.</figcaption><div class="links"><a href="https://zln02.github.io/noan-ai/" target="_blank" rel="noopener">업무 안내 열기 ↗</a><a href="https://github.com/zln02/noan-ai/blob/main/tools/ux-readability.py" target="_blank" rel="noopener">글자 크기 측정 코드 ↗</a></div></figure></div><div class="article"><span class="pill hot">운영 중 · 2026.09 – 현재</span>
+  <p class="role"><b>역할</b> 기획·개발·배포·운영 전 과정 단독 수행 · AI교육 코디네이터</p>
+  <dl class="psr">
+    <div><dt>문제</dt><dd>교사들이 업무에 맞는 AI 도구를 선택하고 <b>첫 사용 방법을 찾는 데</b> 어려움을 겪었습니다.</dd></div>
+    <div><dt>구현</dt><dd>업무를 선택하면 <b>진행 순서와 AI 입력 예시</b>를 제공하는 안내 사이트를 구현했습니다.</dd></div>
+    <div><dt>결과</dt><dd>교사 12명을 위해 업무별 안내서 25장과 AI 도구 46개의 사용 안내를 만들고 <b>교원 연수를 두 차례</b> 진행했습니다.</dd></div>
+  </dl>
+  <h4>운영 중 확인한 문제</h4>
+  <ul class="log">
+    <li class="y">16개 페이지에서 14픽셀보다 작은 글씨가 표시되는 곳을 435곳에서 39곳으로 줄였습니다.</li>
+    <li class="y">안내에 쓰는 화면 114장을 검토해 25장에서 개인정보를 가렸습니다.</li>
+    <li class="y">업무별 안내에는 개인정보가 담긴 부분을 제외하라는 주의 문구를 넣었습니다.</li>
+    <li class="y">웹 안내서와 인쇄 안내서가 같은 원본 자료를 쓰도록 구성했습니다.</li>
+  </ul>
+  <div class="tags"><span>HTML/CSS/JS</span><span>JSON</span><span>Node.js</span><span>Python</span><span>GitHub Pages</span><span>Claude Code</span></div>
+  </div></div>
  </details></section>
 <section class="layer item urban" id="s1" data-roles="design"><details><summary><span class="sn">05</span><span class="thumb"><img src="ui_clinical.jpg" alt="" width="640" height="360" loading="lazy"></span><span class="itemname"><strong>Urban Immune</strong><span>감염병 조기경보 실험</span></span><span class="duty">검증 설계·예측 비교<small>3인 팀</small></span><span class="proof">실험용 유행 기준을 실제 통계와 비교해 평가의 한계를 확인했습니다.</span><span class="plus"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg></span></summary>
  <div class="expanded"><div class="visual"><figure><img src="ui_clinical.jpg" loading="lazy" alt="감염병 경보 실험에 사용한 임시 기준과 임상 통계의 비교 그래프"><figcaption>임시 기준과 실제 자료를 대조한 비교 결과입니다.</figcaption></figure></div><div class="article"><span class="pill">한국능률협회 AI 아이디어 공모전 대상 · 3인 팀</span>
@@ -414,7 +414,7 @@ h1{font-size:clamp(48px,4.93vw,71px);line-height:1.15;letter-spacing:-.056em}
   </ul>
 </div></div></section>
 <section class="layer end" id="s13"><div class="wrap">
-<div><h2>연락하기</h2><p>2027년 1월 입사를 목표로 하는 신입 개발자입니다. Python 서버 개발과 AI 업무 자동화에 관심이 있습니다.<br>이력서는 메일로 요청하시면 보내 드립니다.</p></div>
+<div><h2>연락하기</h2><p>2027년 1월 입사를 목표로 하는 신입 개발자입니다. 영상 제작과 업무 자동화를 위한 웹 서비스를 만듭니다.<br>이력서는 메일로 요청하시면 보내 드립니다.</p></div>
 <div class="mail"><a href="mailto:wlsdud5035@gmail.com" id="email">wlsdud5035@gmail.com <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><button type="button" id="cp" aria-label="이메일 주소 복사"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg></button><span role="status" id="status"></span></div></div></section>
 </main>
 <footer><div class="wrap"><span>© 2026 zln02</span><a href="https://github.com/zln02">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a href="?motion=off" id="motion">모션 끄기</a><a href="#s0" aria-label="맨 위로"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4M5 11l7-7 7 7"/></svg></a></div></footer>
