@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from collections import Counter
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -156,6 +157,11 @@ def main(index):
 
     print(f"id {len(page.ids)}개 · 대상 {len(page.targets)}개 · 참조 파일 {len(checked)}개")
     compact = re.sub(r"\s+|<[^>]*>", "", html)
+    # Keep graduation and project dates, but leave hiring dates out of public copy.
+    month = r"(?:20)?\d{2}(?:년|[./-])0?(?:1[0-2]|[1-9])(?:월|(?!\d))"
+    hiring = r"(?:입사|근무시작|출근가능)"
+    if re.search(rf"{month}.{{0,8}}{hiring}|{hiring}.{{0,8}}{month}", unescape(compact)):
+        page.errors.append("채용 시작 월은 공개하지 않습니다.")
     for fact, patterns in FACTS.items():
         if not any(pattern in compact for pattern in patterns):
             print(f"경고: '{fact}' 숫자를 찾지 못함 — 바뀌었는지 확인")
