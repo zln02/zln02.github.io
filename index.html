@@ -6,12 +6,12 @@
     <title>zln02 · AI 서비스 풀스택 개발자</title>
     <meta
       name="description"
-      content="교사 스튜디오에서 설문 보고서의 오류를 잡는 Python 검사와 곁눈에서 서버 경고가 늦어지는 조건을 직접 시험할 수 있습니다."
+      content="미술 수업의 AI 영상 생성과 행사 퀴즈쇼를 시연합니다. 설문 보고서의 숫자와 서버 경고 조건도 직접 시험할 수 있습니다."
     />
     <meta property="og:title" content="zln02 · AI 서비스 풀스택 개발자" />
     <meta
       property="og:description"
-      content="학교 업무 사이트와 교사 스튜디오, 영상 제작 도구 AI-이음, 의심 문자 확인 서비스 곁눈을 소개합니다. 웹 개발부터 Python 기반 업무 자동화까지 담당한 범위와 결과를 확인하세요."
+      content="미술 수업용 AI 영상 도구와 행사 퀴즈쇼, 교사 스튜디오, 영상 제작 도구 AI-이음, 의심 문자 확인 서비스 곁눈을 소개합니다. 웹 개발부터 Python 기반 업무 자동화까지 담당한 범위와 결과를 확인하세요."
     />
     <meta property="og:image" content="https://zln02.github.io/og.jpg?v=26-12" />
     <meta name="theme-color" content="#fbfbfa" />
@@ -30,7 +30,9 @@
       if (new URLSearchParams(location.search).get("motion") === "off")
         document.documentElement.classList.add("still");
     </script>
+    <link rel="stylesheet" href="education.css" />
     <script src="app.js" defer></script>
+    <script src="education.js" defer></script>
   </head>
   <body>
     <a href="#work" class="skip">대표 작업으로 건너뛰기</a>
@@ -71,12 +73,11 @@
           <div class="mono"><i></i> DEVELOPER PORTFOLIO <span>/</span> 2026</div>
           <h1 id="title">AI 서비스<br />풀스택 개발자<span>.</span></h1>
           <p>
-            Python으로 AI가 만든 보고서의 숫자를 검증하고, JavaScript로 교사가 필요한 도구를 찾는
-            화면을 만듭니다.
+            교사의 요청으로 AI 미술 도구와 행사 퀴즈쇼를 개발했습니다. 미술 수업 6차시에서 이미지 83건과 영상 69건이 생성됐습니다.
           </p>
           <div class="actions">
-            <a class="primary" href="#report"
-              >보고서 검사해 보기
+            <a class="primary" href="#s7"
+              >수업·행사 시연 보기
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path
                   d="M10 2v15m-7-7 7 7 7-7"
@@ -85,8 +86,7 @@
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 /></svg></a
-            ><a href="#s12"
-              >구현 코드 보기
+            ><a href="#report">보고서 검사하기
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                 <path
                   d="M4 16 16 4M5 4h11v11"
@@ -221,21 +221,21 @@
         </div>
         <div id="items">
           <article class="tile">
-            <a class="feature" href="#s7" aria-label="학교 업무 안내 개발 기록 열기"
+            <a class="feature" href="#s7" aria-label="AI 미술 수업과 행사 퀴즈쇼 개발 기록 열기"
               ><div class="cover c0">
                 <img
-                  src="noan_demo_poster.jpg"
+                  src="pair.jpg"
                   width="1280"
-                  height="800"
-                  alt="교사용 업무 안내 홈페이지"
+                  height="720"
+                  alt="학 그림과 실제로 날개를 펼치는 생성 결과 비교"
                 />
               </div>
               <div class="meta">
-                <span>01 &nbsp;/&nbsp; 단독 기획·개발·운영</span
-                ><span class="tech">JavaScript</span>
+                <span>01 &nbsp;/&nbsp; 웹 도구 설계·개발</span
+                ><span class="tech">교육 AX</span>
               </div>
               <h3>
-                학교 업무 안내
+                AI 미술 수업과 행사 퀴즈쇼
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path
                     d="M4 16 16 4M5 4h11v11"
@@ -246,9 +246,9 @@
                   />
                 </svg></h3
             ></a>
-            <p>업무로 검색하는 안내서 25장을 만들고, 그중 17장에 복사해 쓸 예문을 넣었습니다.</p>
+            <p>미술 수업 6차시에서 생성 작업 157건 중 152건이 완료됐습니다. 퀴즈쇼에서는 교사가 직접 문항과 진행 규칙을 바꿉니다.</p>
             <div class="jump">
-              <a href="#s8">검색 화면 보기<span aria-hidden="true"> →</span></a>
+              <a href="#art">미술 시연 →</a><a href="#s8">퀴즈 시연<span aria-hidden="true"> →</span></a>
             </div>
           </article>
           <article class="tile">
@@ -329,61 +329,48 @@
               >목록으로 <span aria-hidden="true">×</span></a
             >
           </div>
-          <h2 id="s7-name">학교 업무 안내와 교사 스튜디오</h2>
-          <p class="byline">업무 안내 2026.09 시작　/　단독 기획·개발·배포·운영</p>
-          <p class="lead">
-            교사가 업무에 맞는 예문을 찾는 안내 사이트와, 퀴즈·보고서 등 수업 자료를 만드는 교사
-            스튜디오를 각각 만들었습니다.
-          </p>
-          <div class="duo" id="s8">
-            <figure>
-              <video
-                muted
-                controls
-                preload="none"
-                playsinline
-                poster="noan_demo_poster.jpg"
-                src="noan_demo.mp4"
-                aria-label="교사가 업무를 골라 예문을 찾는 무음 시연"
-              ></video>
-              <figcaption>학교 이름을 가린 업무 안내 사이트 · 무음 시연</figcaption>
-            </figure>
-            <div>
-              <h3>도구 이름을 몰라도 찾을 수 있게</h3>
-              <p>
-                교사 12명을 위해 업무별 안내서 25장과 AI 도구 46개의 사용법을 정리했습니다. 안내서
-                17장에는 복사할 예문을 넣었습니다. 웹과 인쇄 안내서가 같은 원본을 사용하며, 교원
-                연수를 두 차례 진행했습니다.
-              </p>
-              <p>
-                16개 페이지를 비교해 14픽셀 미만의 글씨가 있던 곳을 <b>435곳에서 39곳</b>으로
-                줄였습니다. 안내 화면 114장 중 25장에서 개인정보를 가렸습니다.
-              </p>
-              <div class="links">
-                <a href="https://zln02.github.io/noan-ai/"
-                  >업무 안내 열기
-                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 16 16 4M5 4h11v11"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg></a
-                ><a href="https://github.com/zln02/noan-ai/blob/main/tools/ux-readability.py"
-                  >측정 코드
-                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                    <path
-                      d="M4 16 16 4M5 4h11v11"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    /></svg
-                ></a>
-              </div>
-            </div>
-          </div>
+          <h2 id="s7-name">AI 미술 수업과 <span>행사 퀴즈쇼</span></h2>
+<p class="byline">AI 교육 코디네이터　 /　 웹 도구 설계·개발</p>
+<p class="lead">교사의 요청으로 미술 수업용 AI 영상 도구와 행사 퀴즈쇼를 개발했습니다. 학생은 그림의 움직임을 정하고, 교사는 직접 문제를 출제합니다.</p>
+<dl class="resultbar" aria-label="미술 수업 생성 기록">
+<div><dt>미술 수업</dt><dd>6<small>차시</small></dd></div>
+<div class="primarynum"><dt>생성 완료</dt><dd>152<small>건</small><b>/ 157건</b></dd></div>
+<div><dt>이미지 완료</dt><dd>83<small>건</small><b>/ 88건</b></dd></div>
+<div><dt>영상 완료</dt><dd>69<small>건</small><b>/ 69건</b></dd></div></dl>
+<div class="duo field-demo" id="art"><div class="album" data-album="미술"><div class="switch" hidden><div role="group" aria-label="미술 영상 선택"><button type="button" data-choice="art" aria-controls="clip-art" aria-pressed="false">도구 시연</button><button type="button" data-choice="pair" aria-controls="clip-pair" aria-pressed="false">5초 결과 비교</button></div><a download href="art.mp4" class="download">MP4 받기 ↓</a></div><div id="clip-art"><figure class="screen">
+    <div class="filmstrip"><video src="art.mp4" preload="none" playsinline muted aria-label="미술 도구 입력 시연과 보관 영상 재생" controls poster="art.jpg" id="v-art" aria-describedby="note-art"></video><button hidden type="button" aria-label="미술 도구 전체 시연 시연 재생" data-start="art"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg>시연 보기 <i>0:18</i></span></button></div>
+    <figcaption id="note-art">입력 과정은 시연용으로 재현했고, 결과는 교사 시험 때 생성한 영상을 재생했습니다.</figcaption>
+    <details class="transcript"><summary>영상 내용 읽기</summary><p>미술 도구에 학 그림을 넣습니다. 시연용 문장으로 “학이 고개를 들고 날개를 활짝 펼쳐요”를 입력합니다. 보관해 둔 영상이 미리보기에 나타나고 내려받기 버튼이 활성화됩니다. 마지막에는 정지된 그림과 실제 5초 영상을 나란히 보여 줍니다.</p></details>
+    </figure></div><div id="clip-pair"><figure class="screen">
+    <div class="filmstrip"><video src="pair.mp4" preload="none" playsinline muted aria-label="학 그림과 생성 영상 비교" controls poster="pair.jpg" id="v-pair" aria-describedby="note-pair"></video><button hidden type="button" aria-label="그림과 생성 결과 비교 시연 재생" data-start="pair"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg>결과 보기 <i>0:05</i></span></button></div>
+    <figcaption id="note-pair">왼쪽은 교사 시험용 그림, 오른쪽은 당시 생성한 5초 영상입니다.</figcaption>
+    <details class="transcript"><summary>영상 내용 읽기</summary><p>소나무 옆에 한쪽 다리를 든 학이 있습니다. 왼쪽 그림은 그대로 있고, 오른쪽 영상에서 학이 고개를 들고 날개를 넓게 펼칩니다.</p></details>
+    </figure></div></div>
+<div class="narrative"><div class="kicker">01　/　미술 수업</div><h3>그림 한 장을 5초 영상으로</h3>
+<p>학생이 그림을 고른 뒤 움직임을 한 문장으로 적으면 됩니다. 원래 선과 색을 살리고 싶다면 그림 수정 단계를 건너뛸 수 있습니다.</p>
+<p>이미지와 영상은 외부 AI가 생성합니다. 저는 입력할 그림을 선택하는 화면부터 생성 요청, 상태 조회, 미리보기와 MP4 저장까지 연결했습니다.</p>
+<div class="tested"><b>수업에서 확인한 결과</b><p>6차시 동안 이미지 83건과 영상 69건이 생성되어 보관됐습니다. 집계 당시 나머지 이미지 5건은 대기 3건, 실패 2건이었습니다.</p></div>
+<details class="evidence"><summary>어떤 기록으로 확인했나요?</summary><p>결과보고서 작성 기록에 있는 수업일 6일을 기준으로 생성 작업을 종류와 상태별로 다시 셌습니다. 완료된 152건에 모두 보관 파일이 있었습니다. 반복 요청도 각각 1건으로 집계했습니다. 시연용 교사 시험작은 제외했습니다.</p></details>
+<details class="evidence"><summary>새 그림을 고르면 이전 결과는 어떻게 되나요?</summary><p>수정 전에는 새 그림을 골라도 이전 영상의 저장 링크가 남았습니다. 수정 사본은 파일이 바뀌면 미리보기와 링크를 비웁니다. 이전 요청의 응답이 늦게 와도 새 작업에 섞이지 않는지 모의 응답으로 검사했습니다.</p></details>
+</div></div>
+<div class="duo field-demo" id="s8"><div class="album" data-album="퀴즈"><div class="switch" hidden><div role="group" aria-label="퀴즈 영상 선택"><button type="button" data-choice="host" aria-controls="clip-host" aria-pressed="false">문항 만들기</button><button type="button" data-choice="game" aria-controls="clip-game" aria-pressed="false">참가자 플레이</button></div><a download href="host.mp4" class="download">MP4 받기 ↓</a></div><div id="clip-host"><figure class="screen">
+    <div class="filmstrip"><video src="host.mp4" preload="none" playsinline muted aria-label="퀴즈 문항 편집과 출제 실제 화면 녹화" controls poster="host.jpg" id="v-host" aria-describedby="note-host"></video><button hidden type="button" aria-label="퀴즈 문항 편집과 출제 시연 재생" data-start="host"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg>시연 보기 <i>0:14</i></span></button></div>
+    <figcaption id="note-host">시연용 문항을 저장한 뒤 실제 출제 화면에서 문장과 제한 시간을 확인했습니다.</figcaption>
+    <details class="transcript"><summary>영상 내용 읽기</summary><p>문항 편집기에서 달은 지구 주위를 돈다는 문장을 OX 문제로 저장합니다. 제한 시간을 15초에서 10초로 바꾸고 첫 문제에 같은 문장과 10초 타이머가 뜨는 것을 확인한 뒤 O를 선택합니다.</p></details>
+    </figure></div><div id="clip-game"><figure class="screen">
+    <div class="filmstrip"><video src="game.mp4" preload="none" playsinline muted aria-label="행사 퀴즈쇼 실제 화면 녹화" controls poster="game.jpg" id="v-game" aria-describedby="note-game"></video><button hidden type="button" aria-label="행사 퀴즈쇼 시연 재생" data-start="game"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg>시연 보기 <i>0:17</i></span></button></div>
+    <figcaption id="note-game">기존 퀴즈쇼에서 과학 문항 하나를 골라 가상 참가자로 진행했습니다.</figcaption>
+    <details class="transcript"><summary>영상 내용 읽기</summary><p>한 번에 내는 문제를 6개에서 1개로, 제한 시간을 15초에서 20초로 바꿉니다. 가상 별명으로 시작해 태양계에서 가장 큰 행성으로 목성을 고르면 정답 해설이 뜹니다. 결과 화면에는 한 문제를 맞혀 선물 대상이 됐다고 표시됩니다.</p></details>
+    </figure></div></div>
+<div class="narrative"><div class="kicker">02　/　행사 게임</div><h3>교사가 직접 출제하는 퀴즈쇼</h3>
+<p>행사마다 문항과 진행 시간이 달라집니다. 진행자가 코드를 고치지 않고 문항, 제한 시간, 보너스 간격과 선물 기준을 정할 수 있게 만들었습니다.</p>
+<p>참가자는 별명으로 입장합니다. 답을 고르면 해설이 나오고, 마지막에는 점수와 선물 대상 여부를 확인합니다.</p>
+<div class="tested"><b>두 가지 조건으로 직접 실행</b><p>새로 쓴 OX 문항이 10초 제한으로 출제됐습니다. 별도 시연에서는 20초짜리 과학 문제를 풀어 채점과 선물 대상 표시까지 확인했습니다.</p></div>
+<details class="evidence"><summary>문항과 규칙을 다른 기기로 옮기려면?</summary><p>백업 파일에 기기의 관리 설정이 섞이는 문제를 재현했습니다. 수정 사본에서는 문항과 진행 규칙 네 가지만 옮깁니다. 기본 문항 386개가 유지되고 구형 파일을 불러와도 이 기기의 관리 설정이 바뀌지 않는지 검사했습니다.</p></details>
+<details class="evidence"><summary>허용 범위를 넘는 시간은 어떻게 처리하나요?</summary><p>15초에서 61초로 바꿔 저장을 시도하자 범위 안내가 뜨고 기존 설정이 유지됐습니다. 20초로 바꾼 뒤에는 변경한 값이 문제에 적용됐습니다.</p></details>
+</div></div>
+<div class="after"><div><span class="kicker">구현 방식</span><h3>수정한 그림은 번호로 연결</h3><p>원본을 쓰면 파일을 보내고, 수정한 그림을 쓰면 이미 생성한 결과의 번호를 보냅니다. 요청 경로를 나눠 수정한 그림을 다시 내려받고 올리는 단계를 덜었습니다.</p></div>
+<div><span class="kicker">검증 범위</span><h3>수업 기록과 시연의 구분</h3><p>위 숫자는 미술 수업의 생성 건수입니다. 퀴즈는 가상 참가자로 시험했습니다. 교사용 안내 사이트에는 사용법과 연수 자료를 정리했습니다.</p><a href="https://github.com/zln02/zln02.github.io#개발-기록" class="readme">GitHub 개발 기록 →</a></div></div>
           <div class="duo" id="s5">
             <figure>
               <div class="examples">
@@ -785,7 +772,7 @@
           </details>
           <div class="closebar">
             <a href="#cases">↑ &nbsp; 개발 기록</a
-            ><a href="#s7">다음 작업 &nbsp; 학교 업무 도우미 →</a>
+            ><a href="#s7">다음 작업 &nbsp; AI 미술 수업과 행사 퀴즈쇼 →</a>
           </div>
         </section>
       </div>
@@ -808,20 +795,11 @@
           <div class="skill">
             <span>01</span>
             <h3>JavaScript · HTML · CSS</h3>
-            <p>업무 이름으로 안내서를 찾고 예문을 복사하는 화면</p>
+            <p>그림 선택과 영상 생성 상태 표시, 퀴즈 규칙 설정과 채점</p>
             <div class="links">
-              <a href="#s7" aria-label="업무 검색 사례 보기">사례 보기</a
-              ><a href="https://github.com/zln02/noan-ai/blob/main/guide/home-alpine.js#L159-L174"
-                >업무 검색
-                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <path
-                    d="M4 16 16 4M5 4h11v11"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  /></svg
-              ></a>
+              <a href="#art">미술 수업 시연</a>
+              <a href="#s8">행사 게임 시연</a>
+              <a href="https://github.com/zln02/zln02.github.io/blob/main/education.js">시연 화면 코드 ↗</a>
             </div>
           </div>
           <div class="skill">
@@ -931,7 +909,7 @@
             <ul class="awards">
               <li><b>학력</b> 컴퓨터공학 전공 · 2027.02 졸업예정</li>
               <li><b>교육</b> LG전자 DX School 5기 수료 (992시간)</li>
-              <li><b>현재</b> 중학교 AI교육 코디네이터 (2026.09 시작)</li>
+              <li><b>현재</b> AI 교육 코디네이터</li>
               <li><b>주력</b> Python 기반 AI 서비스 개발</li>
             </ul>
           </div>
@@ -950,7 +928,7 @@
         <div>
           <h2>연락하기</h2>
           <p>
-            교사용 웹사이트와 보고서 자동화, AI 영상 제작 도구를 개발합니다.<br />채용 문의나
+            수업용 웹 도구와 보고서 자동화, AI 영상 제작 도구를 개발합니다.<br />채용 문의나
             프로젝트에서 해결하고 싶은 문제를 보내 주세요.
           </p>
         </div>

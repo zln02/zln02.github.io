@@ -14,13 +14,19 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 
-FORBIDDEN = ("박진영", "Jinyoung", "동신", "광주", "노안", "나주", "교내")
-REQUIRED = {"s0", "work", "about", "report", "replay"} | {f"s{i}" for i in range(5, 14)}
+import os
+
+# Keep specific institutions and names out of the published source, too.
+FORBIDDEN = ("중학교", "초등학교", "고등학교", "학생번호", "접속 코드") + tuple(
+    x.strip() for x in os.environ.get("PORTFOLIO_PRIVATE_WORDS", "").splitlines() if x.strip()
+)
+REQUIRED = {"s0", "art", "work", "about", "report", "replay"} | {f"s{i}" for i in range(5, 14)}
 FACTS = {
-    "선생님 수": ("12명",),
+    "미술 수업": ("6차시",),
     "현장 시험": ("9명중8", "8/9명"),
-    "업무 안내서": ("25장",),
-    "글씨 개선": ("435",),
+    "전체 생성": ("152건/157건",),
+    "이미지": ("83건/88건",),
+    "영상": ("69건/69건",),
 }
 REPLAY = "quality-replay.json"
 
@@ -77,7 +83,7 @@ class Page(HTMLParser):
     def source(self, path, text):
         for word in FORBIDDEN:
             if word.casefold() in text.casefold():
-                self.errors.append(f"{path.name}에 블라인드 금지어 '{word}' 포함")
+                self.errors.append(f"{path.name}에 공개 제한 문구 포함")
         if path.suffix in (".css", ".html"):
             css = text if path.suffix == ".css" else "\n".join(
                 re.findall(r"<style\b[^>]*>(.*?)</style>", text, re.I | re.S)

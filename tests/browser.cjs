@@ -130,6 +130,7 @@ const path = require("path"),
         "s11",
         "s5",
         "s8",
+        "art",
         "replay",
         "s12",
         "about",
@@ -161,6 +162,8 @@ const path = require("path"),
     assert.equal(placement.length, 0);
     await viewport(390, 844);
     await click(".primary");
+    assert.equal(await page.evaluate(() => location.hash), "#s7");
+    await click('.actions [href="#report"]');
     assert.equal(await page.evaluate(() => location.hash), "#report");
     for (const kind of ["graph", "text", "clean"]) {
       await click("[data-fault=" + kind + "]");
@@ -237,7 +240,7 @@ const path = require("path"),
       });
     }
     for (const [id, q] of [
-      ["s8", "#s8 video"],
+      ["s8", "#v-host"],
       ["s6", "#s6 video"],
     ]) {
       await hash(id);
@@ -245,7 +248,20 @@ const path = require("path"),
       await click(".case:not([hidden]) .casebar a");
       assert(await page.locator(q).evaluate((v) => v.paused));
     }
-    console.log("5 media sources playable, no hidden playback");
+    for (const [block, keys] of [["art", ["art", "pair"]], ["s8", ["host", "game"]]]) {
+      await hash(block);
+      for (const key of keys) {
+        await click('[data-choice="' + key + '"]');
+        const save = page.locator("#" + block + " .download");
+        assert.equal(await save.getAttribute("href"), key + ".mp4");
+        await click('[data-start="' + key + '"]');
+        await page.waitForFunction(id => document.getElementById(id).currentTime > 0, "v-" + key);
+        assert.equal(await page.locator("video").evaluateAll(v => v.filter(x => !x.paused).length), 1);
+      }
+      await click(".case:not([hidden]) .casebar a");
+      assert(await page.locator("video").evaluateAll(v => v.every(x => x.paused)));
+    }
+    console.log("8 media sources playable, no hidden playback");
     await page.evaluate(() =>
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
