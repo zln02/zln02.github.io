@@ -24,7 +24,7 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23184bf4' d='M2 6h32l-7 7H2zM2 30l7-7h25v7zM13 15h12l-9 6H4z'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261221" />
     <script>
       document.documentElement.classList.add("js");
       if (new URLSearchParams(location.search).get("motion") === "off")
@@ -73,7 +73,8 @@
           <div class="mono"><i></i> DEVELOPER PORTFOLIO <span>/</span> 2026</div>
           <h1 id="title">AI 서비스<br />풀스택 개발자<span>.</span></h1>
           <p>
-            교사의 요청으로 AI 미술 도구와 행사 퀴즈쇼를 개발했습니다. 미술 수업 6차시에서 이미지 83건과 영상 69건이 생성됐습니다.
+            학생이 그림을 고르고 움직임을 적으면 짧은 영상으로 만드는 웹 도구를 개발했습니다.
+            미술 수업 6차시 동안 이 도구로 만든 영상 69건이 저장됐습니다.
           </p>
           <div class="actions">
             <a class="primary" href="#s7"
@@ -98,24 +99,19 @@
             ></a>
           </div>
         </div>
-        <a class="diagram" href="#s12" aria-label="화면과 서버, 데이터베이스를 구현한 코드 보기"
-          ><img
-            src="stack.svg"
-            width="620"
-            height="485"
-            alt="웹 화면과 서버 API, 데이터베이스를 쌓아 올린 구조도"
-            fetchpriority="high"
-        /></a>
+        <a class="diagram" href="#art" aria-label="그림과 영상 비교 시연 열기">
+          <img src="pair.jpg" width="1280" height="720" alt="교사 시험용 학 그림과 날개를 펼친 영상의 한 장면" fetchpriority="high" />
+          <span><b>미술 수업용 영상 도구</b><span>5초 시연 보기 →</span></span>
+        </a>
       </section>
       <section id="work" aria-labelledby="workname">
         <article id="report" aria-labelledby="workname">
           <div class="story">
             <div class="headline">
-              <div class="kicker">대표 작업　 /　교사 스튜디오</div>
-              <h2 id="workname">다른 항목의 점수가 <br />보고서에 섞였다면?</h2>
+              <div class="kicker">교사 스튜디오　 /　합성 설문으로 검증</div>
+              <h2 id="workname">설문 보고서의 숫자를<br />원자료와 대조합니다</h2>
               <p>
-                수업 평균 4.2점이 안전 항목에 들어가면 어떻게 찾을까요? Python으로 항목별 평균을
-                다시 계산해 그래프와 요약문을 대조했습니다.
+                수업 만족도 점수가 안전 항목에 잘못 들어간 경우를 가정했습니다. Python으로 항목별 평균을 다시 계산해 그래프와 요약문을 각각 검사했습니다.
               </p>
               <p class="try">
                 <b>오류 예시를 고르거나 숫자를 바꿔 보세요.</b
@@ -227,15 +223,15 @@
                   src="pair.jpg"
                   width="1280"
                   height="720"
-                  alt="학 그림과 실제로 날개를 펼치는 생성 결과 비교"
+                  alt="교사 시험용 그림과 영상 결과 비교"
                 />
               </div>
               <div class="meta">
                 <span>01 &nbsp;/&nbsp; 웹 도구 설계·개발</span
-                ><span class="tech">교육 AX</span>
+                ><span class="tech">교육 도구</span>
               </div>
               <h3>
-                AI 미술 수업과 행사 퀴즈쇼
+                수업용 영상 만들기와 퀴즈 출제
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path
                     d="M4 16 16 4M5 4h11v11"
@@ -266,7 +262,7 @@
                 ><span class="tech">영상 제작</span>
               </div>
               <h3>
-                AI-이음
+                관광 홍보 영상 제작 · AI-이음
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path
                     d="M4 16 16 4M5 4h11v11"
@@ -300,7 +296,7 @@
                 ><span class="tech">FastAPI · SQL</span>
               </div>
               <h3>
-                곁눈 서버
+                의심 문자 확인 서비스 · 곁눈
                 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path
                     d="M4 16 16 4M5 4h11v11"
@@ -329,9 +325,9 @@
               >목록으로 <span aria-hidden="true">×</span></a
             >
           </div>
-          <h2 id="s7-name">AI 미술 수업과 <span>행사 퀴즈쇼</span></h2>
+          <h2 id="s7-name">그림을 영상으로 만드는 수업과 <span>행사 퀴즈쇼</span></h2>
 <p class="byline">AI 교육 코디네이터　 /　 웹 도구 설계·개발</p>
-<p class="lead">교사의 요청으로 미술 수업용 AI 영상 도구와 행사 퀴즈쇼를 개발했습니다. 학생은 그림의 움직임을 정하고, 교사는 직접 문제를 출제합니다.</p>
+<p class="lead">미술 시간에는 학생이 그림의 움직임을 한 문장으로 정합니다. 행사에서는 교사가 직접 퀴즈를 출제합니다. 교사의 요청을 받아 두 도구를 개발했습니다.</p>
 <dl class="resultbar" aria-label="미술 수업 생성 기록">
 <div><dt>미술 수업</dt><dd>6<small>차시</small></dd></div>
 <div class="primarynum"><dt>생성 완료</dt><dd>152<small>건</small><b>/ 157건</b></dd></div>
@@ -350,7 +346,7 @@
 <p>학생이 그림을 고른 뒤 움직임을 한 문장으로 적으면 됩니다. 원래 선과 색을 살리고 싶다면 그림 수정 단계를 건너뛸 수 있습니다.</p>
 <p>이미지와 영상은 외부 AI가 생성합니다. 저는 입력할 그림을 선택하는 화면부터 생성 요청, 상태 조회, 미리보기와 MP4 저장까지 연결했습니다.</p>
 <div class="tested"><b>수업에서 확인한 결과</b><p>6차시 동안 이미지 83건과 영상 69건이 생성되어 보관됐습니다. 집계 당시 나머지 이미지 5건은 대기 3건, 실패 2건이었습니다.</p></div>
-<details class="evidence"><summary>어떤 기록으로 확인했나요?</summary><p>결과보고서 작성 기록에 있는 수업일 6일을 기준으로 생성 작업을 종류와 상태별로 다시 셌습니다. 완료된 152건에 모두 보관 파일이 있었습니다. 반복 요청도 각각 1건으로 집계했습니다. 시연용 교사 시험작은 제외했습니다.</p></details>
+<details class="evidence"><summary>어떤 기록으로 확인했나요?</summary><p>결과보고서 작성 당시 6차시로 집계한 수업일을 기준으로 생성 작업을 종류와 상태별로 다시 셌습니다. 완료된 152건에 모두 보관 파일이 있었습니다. 반복 요청도 각각 1건으로 집계했습니다. 시연용 교사 시험작은 제외했습니다.</p></details>
 <details class="evidence"><summary>새 그림을 고르면 이전 결과는 어떻게 되나요?</summary><p>수정 전에는 새 그림을 골라도 이전 영상의 저장 링크가 남았습니다. 수정 사본은 파일이 바뀌면 미리보기와 링크를 비웁니다. 이전 요청의 응답이 늦게 와도 새 작업에 섞이지 않는지 모의 응답으로 검사했습니다.</p></details>
 </div></div>
 <div class="duo field-demo" id="s8"><div class="album" data-album="퀴즈"><div class="switch" hidden><div role="group" aria-label="퀴즈 영상 선택"><button type="button" data-choice="host" aria-controls="clip-host" aria-pressed="false">문항 만들기</button><button type="button" data-choice="game" aria-controls="clip-game" aria-pressed="false">참가자 플레이</button></div><a download href="host.mp4" class="download">MP4 받기 ↓</a></div><div id="clip-host"><figure class="screen">
@@ -461,7 +457,7 @@
               >목록으로 <span aria-hidden="true">×</span></a
             >
           </div>
-          <h2 id="s10-name">AI-이음</h2>
+          <h2 id="s10-name">관광 홍보 영상 제작 <span>· AI-이음</span></h2>
           <p class="byline">2026.09 시작　/　3인 팀 · 제작 과정 연결, 서버 운영, 결과 분석</p>
           <p class="lead">
             지역 홍보 담당자가 대본과 출처를 확인한 뒤 영상을 만들 수 있도록 제작 단계를 서버에서
@@ -529,11 +525,11 @@
               >목록으로 <span aria-hidden="true">×</span></a
             >
           </div>
-          <h2 id="s6-name">곁눈</h2>
+          <h2 id="s6-name">의심 문자 확인 서비스 <span>· 곁눈</span></h2>
           <p class="byline">2026.07 – 08　/　6인 팀 · 서버, 데이터베이스, 배포, 평가</p>
           <p class="lead">
             의심 문자를 확인하는 서비스입니다. AI가 새 질문을 만들지 못해도 서버는 응답했습니다.
-            준비된 기본 질문이 반복되는 비율을 세서 경고를 기록했습니다.
+            기본 질문으로 대체된 비율을 집계하고 경고를 남겼습니다.
           </p>
           <div class="duo">
             <figure>
@@ -549,24 +545,26 @@
               <figcaption>기존 팀 앱의 무음 시연 · 당시 서버 운영 종료</figcaption>
             </figure>
             <div>
-              <h3>제가 맡은 서버와 저장 구조</h3>
+              <h3>서버 개발과 데이터 관리</h3>
               <p>
-                FastAPI로 기능을 연결하고, 개인정보를 가린 문장만 PostgreSQL에 저장하도록
-                설계했습니다. 검색, 이미지 글자 인식, 개인정보 가리기, AI 지시문과 앱 화면은 팀원이
+                FastAPI와 PostgreSQL을 연결해 팀원이 구현한 개인정보 가리기를 거친 문자 본문을 저장했습니다. 검색, 이미지 글자 인식, 개인정보 가리기, AI 지시문과 앱 화면은 팀원이
                 맡았습니다.
               </p>
               <p>
                 당시 팀 서비스는 별도 평가 자료 30건 중 21건에서 판단이 기준과 일치했습니다.
                 실제 이용자의 피해 예방률은 측정하지 않았습니다.
               </p>
-              <h3>팀 프로젝트 이후 만든 웹앱</h3>
+              <h3>개인 후속 작업 · 문자와 사진 확인</h3>
               <p>
-                Codex의 도움을 받아 문자와 사진을 기기 안에서 확인하는 웹앱을 만들었습니다.
-                새 합성 문자 50건 중 45건에서 주의할 표현의 종류를 모두 맞혔습니다.
+                Codex의 도움을 받아 의심 문자를 입력하거나 사진을 올리면 기기 안에서 확인할 수 있는 웹앱을 만들었습니다.
+                공개 사례를 재구성한 마지막 12건의 첫 시험에서 주의할 표현의 종류를 모두 맞힌 경우는 문자 11건, 합성 이미지 9건이었습니다.
                 사진 인식에서 빠진 글은 원본과 대조해 고칠 수 있습니다.
+                별도 실험에서는 연락처를 바꾸라는 요청과 새 연락처가 적힌 부분을 따로 찾습니다.
               </p>
               <div class="links">
-                <a href="https://zln02.github.io/gyeotnun/showcase.html">화면과 검증 결과 ↗</a>
+                <a href="https://github.com/zln02/gyeotnun-engine">연락처 변경 감지 실험 ↗</a>
+                <a href="https://zln02.github.io/gyeotnun/showcase.html">웹앱 시연 ↗</a>
+                <a href="https://github.com/zln02/gyeotnun/blob/main/web/eval/README.md">문자·이미지 시험 기록 ↗</a>
                 <a href="https://zln02.github.io/gyeotnun/"
                   >문자 확인하기
                   <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -620,7 +618,7 @@
                   >Python 코드 ↗</a
                 >
               </div>
-              <h2 id="replaytitle">같은 요청인데 왜 경고가 다를까?</h2>
+              <h2 id="replaytitle">요청이 나뉘면 경고가 늦어집니다</h2>
               <p class="run-guide">
                 AI가 질문을 못 만들면 기본 질문을 씁니다. 최근 20건 안에서 요청이 5건 이상 쌓이고
                 기본 질문이 절반을 넘으면 경고합니다.
@@ -668,7 +666,7 @@
             </aside>
             <div>
               <div class="kicker">직접 해 보기　/　02</div>
-              <h3>서버는 정상인데 질문은 왜 같을까?</h3>
+              <h3>기본 질문으로 바뀐 비율을 확인합니다</h3>
               <p>
                 AI 사용 한도가 소진된 구간에서 질문 생성 요청 13건 모두 준비된 기본 질문으로
                 바뀌었습니다. 이후 최근 요청에서 기본 질문의 비율을 세도록 했습니다.
@@ -799,7 +797,7 @@
             <div class="links">
               <a href="#art">미술 수업 시연</a>
               <a href="#s8">행사 게임 시연</a>
-              <a href="https://github.com/zln02/zln02.github.io/blob/main/education.js">시연 화면 코드 ↗</a>
+              <a href="https://github.com/zln02/zln02.github.io/blob/main/education.js">시연 영상 재생 코드 ↗</a>
             </div>
           </div>
           <div class="skill">
@@ -825,7 +823,7 @@
           <div class="skill">
             <span>03</span>
             <h3>Python · FastAPI</h3>
-            <p>기본 질문이 반복되는 비율을 집계하고 경고를 남기는 서버</p>
+            <p>기본 질문으로 대체되는 비율을 집계하고 경고를 남기는 서버</p>
             <div class="links">
               <a href="#replay" aria-label="경고 처리 사례 보기">사례 보기</a
               ><a href="https://github.com/zln02/gyeotnun/blob/main/api/routers/dialogue.py#L52-L74"
