@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>시연 모음 | zln02</title>
+    <meta name="robots" content="noindex">
+    <meta
+      name="description"
+      content="미술 수업의 AI 영상 생성과 행사 퀴즈쇼를 시연합니다. 설문 보고서의 숫자와 서버 경고 조건도 직접 시험할 수 있습니다."
+    />
+    <meta property="og:title" content="zln02 · AI 서비스 풀스택 개발자" />
+    <meta
+      property="og:description"
+      content="미술 수업용 AI 영상 도구와 행사 퀴즈쇼, 교사 스튜디오, 영상 제작 도구 AI-이음, 의심 문자 확인 서비스 곁눈을 소개합니다. 웹 개발부터 Python 기반 업무 자동화까지 담당한 범위와 결과를 확인하세요."
+    />
+    <meta property="og:image" content="https://zln02.github.io/og.jpg?v=26-12" />
+    <meta name="theme-color" content="#fbfbfa" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23184bf4' d='M2 6h32l-7 7H2zM2 30l7-7h25v7zM13 15h12l-9 6H4z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261221" />
+    <script>
+      document.documentElement.classList.add("js");
+      if (new URLSearchParams(location.search).get("motion") === "off")
+        document.documentElement.classList.add("still");
+    </script>
+    <link rel="stylesheet" href="education.css" />
+    <script src="app.js" defer></script>
+    <script src="education.js" defer></script>
+  </head>
+  <body>
+    <a href="#work" class="skip">대표 작업으로 건너뛰기</a>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./" aria-label="zln02 포트폴리오 첫 화면"
+          ><svg aria-hidden="true" width="33" height="30" viewBox="0 0 34 30">
+            <path d="M0 2h34l-8 7H0zm10 10h16l-9 7H1zm-2 10h26v7H0z" fill="#204dfe" /></svg
+          >zln02</a
+        >
+        <nav aria-label="주요 메뉴">
+          <a href="#work">프로젝트</a><a href="#s12">기술과 코드</a><a href="#about">소개</a>
+        </nav>
+        <a class="github" aria-label="GitHub 프로필" href="https://github.com/zln02"
+          ><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.12.8-.25.8-.56v-2.2c-3.27.7-3.96-1.4-3.96-1.4-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.22 1.8 1.22 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.58-2.62-.3-5.37-1.31-5.37-5.83 0-1.29.46-2.34 1.21-3.17-.12-.3-.52-1.5.12-3.13 0 0 .99-.32 3.24 1.2a11.2 11.2 0 0 1 5.9 0c2.25-1.52 3.24-1.2 3.24-1.2.64 1.63.24 2.83.12 3.13.76.83 1.21 1.88 1.21 3.17 0 4.53-2.75 5.53-5.38 5.82.43.37.8 1.09.8 2.2v3.23c0 .31.22.68.81.56A11.8 11.8 0 0 0 12 .5Z"
+            /></svg
+          ><span>GitHub</span></a
+        >
+        <a class="talk" href="#s13"
+          >연락하기
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M4 16 16 4M5 4h11v11"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+        ></a>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="earlier" hidden tabindex="-1"></p>
+      <section id="s0" class="hero" aria-labelledby="title">
+        <div class="copy">
+          <div class="mono"><i></i> DEVELOPER PORTFOLIO <span>/</span> 2026</div>
+          <h1 id="title">AI 서비스<br />풀스택 개발자<span>.</span></h1>
+          <p>
+            학생이 그림을 고르고 움직임을 적으면 짧은 영상으로 만드는 웹 도구를 개발했습니다.
+            미술 수업 6차시 동안 이 도구로 만든 영상 69건이 저장됐습니다.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#s7"
+              >수업·행사 시연 보기
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2v15m-7-7 7 7 7-7"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></a
+            ><a href="#report">보고서 검사하기
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 16 16 4M5 4h11v11"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <a class="diagram" href="#art" aria-label="그림과 영상 비교 시연 열기">
+          <img src="pair.jpg" width="1280" height="720" alt="교사 시험용 학 그림과 날개를 펼친 영상의 한 장면" fetchpriority="high" />
+          <span><b>미술 수업용 영상 도구</b><span>5초 시연 보기 →</span></span>
+        </a>
+      </section>
+      <section id="work" aria-labelledby="workname">
+        <article id="report" aria-labelledby="workname">
+          <div class="story">
+            <div class="headline">
+              <div class="kicker">교사 스튜디오　 /　합성 설문으로 검증</div>
+              <h2 id="workname">설문 보고서의 숫자를<br />원자료와 대조합니다</h2>
+              <p>
+                수업 만족도 점수가 안전 항목에 잘못 들어간 경우를 가정했습니다. Python으로 항목별 평균을 다시 계산해 그래프와 요약문을 각각 검사했습니다.
+              </p>
+              <p class="try">
+                <b>오류 예시를 고르거나 숫자를 바꿔 보세요.</b
+                ><span
+                  ><br />안전 평균은 약 4.33점입니다. 보고서 화면과 요약문에는 한 자리로 반올림한
+                  4.3점이 표시됩니다.</span
+                >
+              </p>
+            </div>
+            <div class="extras">
+              <div class="links">
+                <a href="#s5">수업 도구 시연 →</a
+                ><a href="survey.png"
+                  >보고서 화면
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/teacher-studio/blob/main/skills/teacher-data/assets/sample-data/survey-synthetic.csv"
+                  >합성 원자료
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/teacher-studio/blob/main/tools/test_report_integrity.py#L64-L102"
+                  >Python 테스트
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+              <p class="small">
+                단독 개발한 수업 도구 8개 중 자료 분석 사례입니다. 12월에 Codex와 함께 추가한 검사를
+                합성 설문으로 재현했습니다.
+              </p>
+            </div>
+          </div>
+          <div class="frame">
+            <div class="survey" role="group" aria-labelledby="data-title">
+              <div class="labtop">
+                <span id="data-title">안전 항목 점수 분포</span><small>합성 설문 · 84건</small>
+              </div>
+              <div id="bars" data-counts="0,1,8,37,38"></div>
+              <noscript><p>5점 38건 · 4점 37건 · 3점 8건 · 2점 1건 · 1점 0건</p></noscript>
+              <div class="calc">364점 ÷ 84건 = <b>약 4.33점</b></div>
+              <div class="checks" role="group" aria-label="보고서 검사할 사본" hidden>
+                <button data-fault="clean" aria-pressed="true">정상 예시</button
+                ><button data-fault="graph" aria-pressed="false">그래프 오류</button
+                ><button data-fault="text" aria-pressed="false">요약 오류</button>
+              </div>
+              <div class="values">
+                <label
+                  >그래프 데이터<input
+                    type="text"
+                    id="gv"
+                    inputmode="decimal"
+                    value="4.33"
+                    maxlength="6"
+                    readonly /></label
+                ><label
+                  >요약문<input
+                    type="text"
+                    id="tv"
+                    inputmode="decimal"
+                    value="4.3"
+                    maxlength="6"
+                    readonly
+                /></label>
+              </div>
+              <p role="status" id="verdict">원자료 집계값과 일치합니다.</p>
+            </div>
+          </div>
+        </article>
+        <div class="sectionHead" id="cases">
+          <h2>개발 기록 <sup>03</sup></h2>
+          <div class="toggle" role="group" aria-label="작업 표시 방식" hidden>
+            <button aria-label="갤러리로 보기" aria-pressed="true" data-layout="grid">
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z" /></svg
+              >갤러리
+            </button>
+            <button aria-label="목록으로 보기" aria-pressed="false" data-layout="list">
+              <svg viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M1 3h2m3 0h11M1 9h2m3 0h11M1 15h2m3 0h11" /></svg
+              >목록
+            </button>
+          </div>
+        </div>
+        <div id="items">
+          <article class="tile">
+            <a class="feature" href="#s7" aria-label="AI 미술 수업과 행사 퀴즈쇼 개발 기록 열기"
+              ><div class="cover c0">
+                <img
+                  src="pair.jpg"
+                  width="1280"
+                  height="720"
+                  alt="교사 시험용 그림과 영상 결과 비교"
+                />
+              </div>
+              <div class="meta">
+                <span>01 &nbsp;/&nbsp; 웹 도구 설계·개발</span
+                ><span class="tech">교육 도구</span>
+              </div>
+              <h3>
+                수업용 영상 만들기와 퀴즈 출제
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg></h3
+            ></a>
+            <p>미술 수업 6차시에서 생성 작업 157건 중 152건이 완료됐습니다. 퀴즈쇼에서는 교사가 직접 문항과 진행 규칙을 바꿉니다.</p>
+            <div class="jump">
+              <a href="#art">미술 시연 →</a><a href="#s8">퀴즈 시연<span aria-hidden="true"> →</span></a>
+            </div>
+          </article>
+          <article class="tile">
+            <a class="feature" href="#s10" aria-label="AI-이음 사례 열기"
+              ><div class="cover c1">
+                <img src="ie_phone.jpg" width="686" height="1302" alt="관광 홍보 영상 화면" /><img
+                  src="ie_short.jpg"
+                  width="472"
+                  height="1070"
+                  alt="노을이 지는 갈대밭을 담은 팀 영상 예시"
+                />
+              </div>
+              <div class="meta">
+                <span>02 &nbsp;/&nbsp; 3인 팀 · 서버 개발·운영</span
+                ><span class="tech">영상 제작</span>
+              </div>
+              <h3>
+                관광 홍보 영상 제작 · AI-이음
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg></h3
+            ></a>
+            <p>
+              승인된 대본으로 영상 생성과 편집을 시작하도록 서버를 연결했습니다. 현장 시험에서 9명
+              중 8명이 영상을 완성했습니다.
+            </p>
+            <div class="jump">
+              <a href="#s11">제작 과정 보기<span aria-hidden="true"> →</span></a>
+            </div>
+          </article>
+          <article class="tile">
+            <a class="feature" href="#s6" aria-label="곁눈 사례 열기"
+              ><div class="cover c2">
+                <div class="signal" aria-hidden="true">
+                  <span>기본 질문 비율 <em>모의 요청</em></span
+                  ><strong>6 <small>/ 8건</small></strong>
+                  <div class="strip"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <span>전체 합산 <b>경고 유지</b></span>
+                </div>
+              </div>
+              <div class="meta">
+                <span>03 &nbsp;/&nbsp; 6인 팀 · 백엔드 개발·배포</span
+                ><span class="tech">FastAPI · SQL</span>
+              </div>
+              <h3>
+                의심 문자 확인 서비스 · 곁눈
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg></h3
+            ></a>
+            <p>
+              의심 문자 확인 서비스에서 AI가 기본 질문만 반복해도 서버는 정상으로 보였습니다. 경고가
+              늦어지는 조건을 재현했습니다.
+            </p>
+            <div class="jump">
+              <a href="#replay">경고 실험 해 보기<span aria-hidden="true"> →</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <div id="casebook">
+        <section class="case" id="s7" aria-labelledby="s7-name">
+          <div class="casebar">
+            <span>PROJECT &nbsp; / &nbsp; 01</span
+            ><a href="#cases" aria-label="사례 닫고 개발 기록 목록으로 돌아가기"
+              >목록으로 <span aria-hidden="true">×</span></a
+            >
+          </div>
+          <h2 id="s7-name">그림을 영상으로 만드는 수업과 <span>행사 퀴즈쇼</span></h2>
+<p class="byline">AI 교육 코디네이터　 /　 웹 도구 설계·개발</p>
+<p class="lead">미술 시간에는 학생이 그림의 움직임을 한 문장으로 정합니다. 행사에서는 교사가 직접 퀴즈를 출제합니다. 교사의 요청을 받아 두 도구를 개발했습니다.</p>
+<dl class="resultbar" aria-label="미술 수업 생성 기록">
+<div><dt>미술 수업</dt><dd>6<small>차시</small></dd></div>
+<div class="primarynum"><dt>생성 완료</dt><dd>152<small>건</small><b>/ 157건</b></dd></div>
+<div><dt>이미지 완료</dt><dd>83<small>건</small><b>/ 88건</b></dd></div>
+<div><dt>영상 완료</dt><dd>69<small>건</small><b>/ 69건</b></dd></div></dl>
+<div class="duo field-demo" id="art"><div class="album" data-album="미술"><div class="switch" hidden><div role="group" aria-label="미술 영상 선택"><button type="button" data-choice="art" aria-controls="clip-art" aria-pressed="false">도구 시연</button><button type="button" data-choice="pair" aria-controls="clip-pair" aria-pressed="false">5초 결과 비교</button></div><a download href="art.mp4" class="download">MP4 받기 ↓</a></div><div id="clip-art"><figure class="screen">
+    <div class="filmstrip"><video src="art.mp4" preload="none" playsinline muted aria-label="미술 도구 입력 시연과 보관 영상 재생" controls poster="art.jpg" id="v-art" aria-describedby="note-art"></video><button hidden type="button" aria-label="미술 도구 전체 시연 시연 재생" data-start="art"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg>시연 보기 <i>0:18</i></span></button></div>
+    <figcaption id="note-art">입력 과정은 시연용으로 재현했고, 결과는 교사 시험 때 생성한 영상을 재생했습니다.</figcaption>
+    <details class="transcript"><summary>영상 내용 읽기</summary><p>미술 도구에 학 그림을 넣습니다. 시연용 문장으로 “학이 고개를 들고 날개를 활짝 펼쳐요”를 입력합니다. 보관해 둔 영상이 미리보기에 나타나고 내려받기 버튼이 활성화됩니다. 마지막에는 정지된 그림과 실제 5초 영상을 나란히 보여 줍니다.</p></details>
+    </figure></div><div id="clip-pair"><figure class="screen">
+    <div class="filmstrip"><video src="pair.mp4" preload="none" playsinline muted aria-label="학 그림과 생성 영상 비교" controls poster="pair.jpg" id="v-pair" aria-describedby="note-pair"></video><button hidden type="button" aria-label="그림과 생성 결과 비교 시연 재생" data-start="pair"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg>결과 보기 <i>0:05</i></span></button></div>
+    <figcaption id="note-pair">왼쪽은 교사 시험용 그림, 오른쪽은 당시 생성한 5초 영상입니다.</figcaption>
+    <details class="transcript"><summary>영상 내용 읽기</summary><p>소나무 옆에 한쪽 다리를 든 학이 있습니다. 왼쪽 그림은 그대로 있고, 오른쪽 영상에서 학이 고개를 들고 날개를 넓게 펼칩니다.</p></details>
+    </figure></div></div>
+<div class="narrative"><div class="kicker">01　/　미술 수업</div><h3>그림 한 장을 5초 영상으로</h3>
+<p>학생이 그림을 고른 뒤 움직임을 한 문장으로 적으면 됩니다. 원래 선과 색을 살리고 싶다면 그림 수정 단계를 건너뛸 수 있습니다.</p>
+<p>이미지와 영상은 외부 AI가 생성합니다. 저는 입력할 그림을 선택하는 화면부터 생성 요청, 상태 조회, 미리보기와 MP4 저장까지 연결했습니다.</p>
+<div class="tested"><b>수업에서 확인한 결과</b><p>6차시 동안 이미지 83건과 영상 69건이 생성되어 보관됐습니다. 집계 당시 나머지 이미지 5건은 대기 3건, 실패 2건이었습니다.</p></div>
+<details class="evidence"><summary>어떤 기록으로 확인했나요?</summary><p>결과보고서 작성 당시 6차시로 집계한 수업일을 기준으로 생성 작업을 종류와 상태별로 다시 셌습니다. 완료된 152건에 모두 보관 파일이 있었습니다. 반복 요청도 각각 1건으로 집계했습니다. 시연용 교사 시험작은 제외했습니다.</p></details>
+<details class="evidence"><summary>새 그림을 고르면 이전 결과는 어떻게 되나요?</summary><p>수정 전에는 새 그림을 골라도 이전 영상의 저장 링크가 남았습니다. 수정 사본은 파일이 바뀌면 미리보기와 링크를 비웁니다. 이전 요청의 응답이 늦게 와도 새 작업에 섞이지 않는지 모의 응답으로 검사했습니다.</p></details>
+</div></div>
+<div class="duo field-demo" id="s8"><div class="album" data-album="퀴즈"><div class="switch" hidden><div role="group" aria-label="퀴즈 영상 선택"><button type="button" data-choice="host" aria-controls="clip-host" aria-pressed="false">문항 만들기</button><button type="button" data-choice="game" aria-controls="clip-game" aria-pressed="false">참가자 플레이</button></div><a download href="host.mp4" class="download">MP4 받기 ↓</a></div><div id="clip-host"><figure class="screen">
+    <div class="filmstrip"><video src="host.mp4" preload="none" playsinline muted aria-label="퀴즈 문항 편집과 출제 실제 화면 녹화" controls poster="host.jpg" id="v-host" aria-describedby="note-host"></video><button hidden type="button" aria-label="퀴즈 문항 편집과 출제 시연 재생" data-start="host"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg>시연 보기 <i>0:14</i></span></button></div>
+    <figcaption id="note-host">시연용 문항을 저장한 뒤 실제 출제 화면에서 문장과 제한 시간을 확인했습니다.</figcaption>
+    <details class="transcript"><summary>영상 내용 읽기</summary><p>문항 편집기에서 달은 지구 주위를 돈다는 문장을 OX 문제로 저장합니다. 제한 시간을 15초에서 10초로 바꾸고 첫 문제에 같은 문장과 10초 타이머가 뜨는 것을 확인한 뒤 O를 선택합니다.</p></details>
+    </figure></div><div id="clip-game"><figure class="screen">
+    <div class="filmstrip"><video src="game.mp4" preload="none" playsinline muted aria-label="행사 퀴즈쇼 실제 화면 녹화" controls poster="game.jpg" id="v-game" aria-describedby="note-game"></video><button hidden type="button" aria-label="행사 퀴즈쇼 시연 재생" data-start="game"><span><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M4 2v16l14-8z" fill="currentColor"/></svg>시연 보기 <i>0:17</i></span></button></div>
+    <figcaption id="note-game">기존 퀴즈쇼에서 과학 문항 하나를 골라 가상 참가자로 진행했습니다.</figcaption>
+    <details class="transcript"><summary>영상 내용 읽기</summary><p>한 번에 내는 문제를 6개에서 1개로, 제한 시간을 15초에서 20초로 바꿉니다. 가상 별명으로 시작해 태양계에서 가장 큰 행성으로 목성을 고르면 정답 해설이 뜹니다. 결과 화면에는 한 문제를 맞혀 선물 대상이 됐다고 표시됩니다.</p></details>
+    </figure></div></div>
+<div class="narrative"><div class="kicker">02　/　행사 게임</div><h3>교사가 직접 출제하는 퀴즈쇼</h3>
+<p>행사마다 문항과 진행 시간이 달라집니다. 진행자가 코드를 고치지 않고 문항, 제한 시간, 보너스 간격과 선물 기준을 정할 수 있게 만들었습니다.</p>
+<p>참가자는 별명으로 입장합니다. 답을 고르면 해설이 나오고, 마지막에는 점수와 선물 대상 여부를 확인합니다.</p>
+<div class="tested"><b>두 가지 조건으로 직접 실행</b><p>새로 쓴 OX 문항이 10초 제한으로 출제됐습니다. 별도 시연에서는 20초짜리 과학 문제를 풀어 채점과 선물 대상 표시까지 확인했습니다.</p></div>
+<details class="evidence"><summary>문항과 규칙을 다른 기기로 옮기려면?</summary><p>백업 파일에 기기의 관리 설정이 섞이는 문제를 재현했습니다. 수정 사본에서는 문항과 진행 규칙 네 가지만 옮깁니다. 기본 문항 386개가 유지되고 구형 파일을 불러와도 이 기기의 관리 설정이 바뀌지 않는지 검사했습니다.</p></details>
+<details class="evidence"><summary>허용 범위를 넘는 시간은 어떻게 처리하나요?</summary><p>15초에서 61초로 바꿔 저장을 시도하자 범위 안내가 뜨고 기존 설정이 유지됐습니다. 20초로 바꾼 뒤에는 변경한 값이 문제에 적용됐습니다.</p></details>
+</div></div>
+<div class="after"><div><span class="kicker">구현 방식</span><h3>수정한 그림은 번호로 연결</h3><p>원본을 쓰면 파일을 보내고, 수정한 그림을 쓰면 이미 생성한 결과의 번호를 보냅니다. 요청 경로를 나눠 수정한 그림을 다시 내려받고 올리는 단계를 덜었습니다.</p></div>
+<div><span class="kicker">검증 범위</span><h3>수업 기록과 시연의 구분</h3><p>위 숫자는 미술 수업의 생성 건수입니다. 퀴즈는 가상 참가자로 시험했습니다. 교사용 안내 사이트에는 사용법과 연수 자료를 정리했습니다.</p><a href="https://github.com/zln02/zln02.github.io#개발-기록" class="readme">GitHub 개발 기록 →</a></div></div>
+          <div class="duo" id="s5">
+            <figure>
+              <div class="examples">
+                <video
+                  muted
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="ts_ex-quiz-solar-system_poster.jpg"
+                  src="ts_ex-quiz-solar-system.mp4"
+                  aria-label="태양계 퀴즈 시연"
+                ></video>
+                <div class="choose" role="group" aria-label="수업 자료 시연 선택">
+                  <button data-v="ts_ex-quiz-solar-system" aria-pressed="true">태양계 퀴즈</button
+                  ><button data-v="ts_ex-drag-recycle" aria-pressed="false">분리배출 게임</button
+                  ><button data-v="ts_ex-slides-photosynthesis" aria-pressed="false">
+                    광합성 수업
+                  </button>
+                </div>
+              </div>
+              <figcaption>교사 스튜디오로 제작한 수업 자료입니다.</figcaption>
+              <noscript
+                ><video
+                  muted
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="ts_ex-drag-recycle_poster.jpg"
+                  src="ts_ex-drag-recycle.mp4"
+                  aria-label="분리배출 게임"
+                ></video
+                ><video
+                  muted
+                  controls
+                  preload="none"
+                  playsinline
+                  poster="ts_ex-slides-photosynthesis_poster.jpg"
+                  src="ts_ex-slides-photosynthesis.mp4"
+                  aria-label="광합성 수업"
+                ></video
+              ></noscript>
+            </figure>
+            <div>
+              <h3>교사 스튜디오</h3>
+              <p>
+                퀴즈, 발표 자료, 보고서 등을 만드는 도구 8개를 혼자 개발했습니다. 글자 겹침과 학생
+                정보를 받는 입력란을 점검하도록 구성했습니다.
+              </p>
+              <p>
+                수업 과제 8개를 두 모델과 도구 사용 여부에 따라 네 조건에서 비교했습니다. Python으로
+                동시에 두 작업까지 실행하고, 재시작할 때는 완료한 작업을 건너뛰게 했습니다.
+              </p>
+              <div class="links">
+                <a href="#report">보고서 검사 ↑</a
+                ><a href="https://github.com/zln02/teacher-studio"
+                  >코드와 설치법
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/README.md"
+                  >평가 결과와 한계
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="closebar">
+            <a href="#cases">↑ &nbsp; 개발 기록</a><a href="#s10">다음 작업 &nbsp; AI-이음 →</a>
+          </div>
+        </section>
+        <section class="case" id="s10" aria-labelledby="s10-name">
+          <div class="casebar">
+            <span>PROJECT &nbsp; / &nbsp; 02</span
+            ><a href="#cases" aria-label="사례 닫고 개발 기록 목록으로 돌아가기"
+              >목록으로 <span aria-hidden="true">×</span></a
+            >
+          </div>
+          <h2 id="s10-name">관광 홍보 영상 제작 <span>· AI-이음</span></h2>
+          <p class="byline">2026.09 시작　/　3인 팀 · 제작 과정 연결, 서버 운영, 결과 분석</p>
+          <p class="lead">
+            지역 홍보 담당자가 대본과 출처를 확인한 뒤 영상을 만들 수 있도록 제작 단계를 서버에서
+            연결했습니다.
+          </p>
+          <div class="duo" id="s11">
+            <figure>
+              <div class="film">
+                <img
+                  src="ie_phone.jpg"
+                  width="686"
+                  height="1302"
+                  alt="팀 영상의 모바일 재생 예시"
+                  loading="lazy"
+                /><img
+                  src="ie_short.jpg"
+                  width="472"
+                  height="1070"
+                  alt="관광 영상의 갈대밭 장면"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                팀에서 시험 제작한 영상의 화면입니다. 서버 코드는 비공개입니다.
+              </figcaption>
+            </figure>
+            <div>
+              <h3>담당자가 승인한 대본으로 제작</h3>
+              <ol class="flow">
+                <li>
+                  <b>자료와 대본</b>공공 관광 자료에서 출처를 확인할 수 있게 대본을 준비합니다.
+                </li>
+                <li><b>담당자 검토</b>사실관계와 장면 구성을 검토하고 대본을 승인합니다.</li>
+                <li>
+                  <b>생성과 편집</b>승인한 내용을 바탕으로 영상을 생성하고 편집 단계로 넘깁니다.
+                </li>
+              </ol>
+              <p>
+                11월 현장 시험에서 <b>참가자 9명 중 8명</b>이 영상을 완성했습니다. 팀이 별도로 시험
+                제작한 영상 10편은 이 결과에 포함하지 않았습니다.
+              </p>
+              <div class="links">
+                <a href="https://zln02.github.io/ai-ieum-site/"
+                  >기획 당시 서비스 안내
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="closebar">
+            <a href="#cases">↑ &nbsp; 개발 기록</a><a href="#s6">다음 작업 &nbsp; 곁눈 →</a>
+          </div>
+        </section>
+        <section class="case" id="s6" aria-labelledby="s6-name">
+          <div class="casebar">
+            <span>PROJECT &nbsp; / &nbsp; 03</span
+            ><a href="#cases" aria-label="사례 닫고 개발 기록 목록으로 돌아가기"
+              >목록으로 <span aria-hidden="true">×</span></a
+            >
+          </div>
+          <h2 id="s6-name">의심 문자 확인 서비스 <span>· 곁눈</span></h2>
+          <p class="byline">2026.07 – 08　/　6인 팀 · 서버, 데이터베이스, 배포, 평가</p>
+          <p class="lead">
+            의심 문자를 확인하는 서비스입니다. AI가 새 질문을 만들지 못해도 서버는 응답했습니다.
+            기본 질문으로 대체된 비율을 집계하고 경고를 남겼습니다.
+          </p>
+          <div class="duo">
+            <figure>
+              <video
+                controls
+                muted
+                preload="none"
+                playsinline
+                src="gy_walk.mp4"
+                poster="gy_walk_poster.jpg"
+                aria-label="당시 곁눈 앱 화면을 연결한 무음 시연"
+              ></video>
+              <figcaption>기존 팀 앱의 무음 시연 · 당시 서버 운영 종료</figcaption>
+            </figure>
+            <div>
+              <h3>서버 개발과 데이터 관리</h3>
+              <p>
+                FastAPI와 PostgreSQL을 연결해 팀원이 구현한 개인정보 가리기를 거친 문자 본문을 저장했습니다. 검색, 이미지 글자 인식, 개인정보 가리기, AI 지시문과 앱 화면은 팀원이
+                맡았습니다.
+              </p>
+              <p>
+                당시 팀 서비스는 별도 평가 자료 30건 중 21건에서 판단이 기준과 일치했습니다.
+                실제 이용자의 피해 예방률은 측정하지 않았습니다.
+              </p>
+              <h3>개인 후속 작업 · 문자와 사진 확인</h3>
+              <p>
+                Codex의 도움을 받아 의심 문자를 입력하거나 사진을 올리면 기기 안에서 확인할 수 있는 웹앱을 만들었습니다.
+                공개 사례를 재구성한 마지막 12건의 첫 시험에서 주의할 표현의 종류를 모두 맞힌 경우는 문자 11건, 합성 이미지 9건이었습니다.
+                사진 인식에서 빠진 글은 원본과 대조해 고칠 수 있습니다.
+                별도 실험에서는 연락처를 바꾸라는 요청과 새 연락처가 적힌 부분을 따로 찾습니다.
+              </p>
+              <div class="links">
+                <a href="https://github.com/zln02/gyeotnun-engine">연락처 변경 감지 실험 ↗</a>
+                <a href="https://zln02.github.io/gyeotnun/showcase.html">웹앱 시연 ↗</a>
+                <a href="https://github.com/zln02/gyeotnun/blob/main/web/eval/README.md">문자·이미지 시험 기록 ↗</a>
+                <a href="https://zln02.github.io/gyeotnun/"
+                  >문자 확인하기
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/gyeotnun/blob/main/api/routers/checks.py#L143-L160"
+                  >저장 절차
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a href="https://github.com/zln02/gyeotnun"
+                  >서버 코드
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div id="s9" class="duo lab">
+            <aside class="replay" id="replay" aria-labelledby="replaytitle">
+              <div class="run-head">
+                <span
+                  ><svg width="22" height="19" viewBox="0 0 22 19" fill="none" aria-hidden="true">
+                    <path
+                      d="M1 10h5L9 2l4 15 3-7h5"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  곁눈 · 경고 실험</span
+                ><a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay"
+                  >Python 코드 ↗</a
+                >
+              </div>
+              <h2 id="replaytitle">요청이 나뉘면 경고가 늦어집니다</h2>
+              <p class="run-guide">
+                AI가 질문을 못 만들면 기본 질문을 씁니다. 최근 20건 안에서 요청이 5건 이상 쌓이고
+                기본 질문이 절반을 넘으면 경고합니다.
+              </p>
+              <div class="run-ui" hidden>
+                <div role="group" class="run-tabs" aria-label="경고 실험 선택">
+                  <button data-case="split" type="button" aria-pressed="true">분산 처리</button>
+                  <button data-case="boundary" type="button" aria-pressed="false">절반일 때</button>
+                  <button data-case="recovery" type="button" aria-pressed="false">재경고</button>
+                  <button data-case="window" type="button" aria-pressed="false">최근 20건</button>
+                </div>
+                <div class="runevents" aria-hidden="true"></div>
+                <div class="run-control">
+                  <button type="button" id="run-prev" aria-label="요청 한 건 뒤로">−</button
+                  ><label for="run-step">요청 <output id="run-pos" for="run-step"></output></label
+                  ><input id="run-step" type="range" min="1" aria-label="요청 순서" /><button
+                    type="button"
+                    id="run-next"
+                    aria-label="요청 한 건 앞으로"
+                  >
+                    +
+                  </button>
+                </div>
+                <div class="run-unit">기본 질문 수 / 요청 수</div>
+                <div class="run-results" aria-live="polite" aria-atomic="true">
+                  <div class="run-stats">
+                    <div><span>전체 합산</span><b></b><strong></strong></div>
+                    <div><span>처리기 A</span><b></b><strong></strong></div>
+                    <div><span>처리기 B</span><b></b><strong></strong></div>
+                  </div>
+                  <p id="run-why"></p>
+                </div>
+                <div class="run-key">
+                  <span>기본 질문</span><span>AI 질문</span
+                  ><small>모의 실험 · Python 계산 결과</small>
+                </div>
+              </div>
+              <p id="run-alt">
+                두 처리기에 요청이 네 건씩 들어오면 둘 다 판단을 보류합니다. 여덟 건을 합치면 기본
+                질문이 여섯 건일 때 경고 기준을 넘습니다.
+                <a href="https://github.com/zln02/gyeotnun/tree/main/api/quality_replay"
+                  >모의 실험 보기 ↗</a
+                >
+              </p>
+            </aside>
+            <div>
+              <div class="kicker">직접 해 보기　/　02</div>
+              <h3>기본 질문으로 바뀐 비율을 확인합니다</h3>
+              <p>
+                AI 사용 한도가 소진된 구간에서 질문 생성 요청 13건 모두 준비된 기본 질문으로
+                바뀌었습니다. 이후 최근 요청에서 기본 질문의 비율을 세도록 했습니다.
+              </p>
+              <p>
+                두 처리기가 네 건씩 나눠 세면 둘 다 경고를 놓칩니다. ‘분산 처리’에서 요청을 4건에서
+                5건으로 움직여 전체 합산 결과를 비교해 보세요.
+              </p>
+              <p class="small">
+                12월에 Codex와 함께 모의 요청을 Python과 SQLite로 재현한 결과입니다. 운영 서버에서
+                합산 기능을 실행한 기록은 없습니다.
+              </p>
+              <div class="links">
+                <a
+                  href="https://github.com/zln02/gyeotnun/blob/main/api/routers/dialogue.py#L52-L71"
+                  >기존 경고 코드
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg></a
+                ><a
+                  href="https://github.com/zln02/gyeotnun/blob/main/api/tools/compare_quality_replay.py"
+                  >비교 코드
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M4 16 16 4M5 4h11v11"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></a>
+              </div>
+            </div>
+          </div>
+          <details class="notes">
+            <summary>팀 실험과 데이터 관리 기록</summary>
+            <p>
+              8월 16일 팀 실험에서 동시에 보낸 문자 요청 세 건 중 마지막 완료 시간이 14.77초에서
+              5.46초로 줄었습니다. 한 건의 평균 응답 시간과 구분해야 합니다.
+            </p>
+            <p>
+              두 차례 평가에서 음성 자료를 각각 8건씩 제외한 뒤 초기에는 22건 중 21건, 확대 후에는
+              112건 중 80건이 기준과 일치했습니다. 자료가 달라 두 결과만으로 성능 변화를 판단하기
+              어렵습니다.
+            </p>
+            <p>
+              운영 기록 262행이 잘못 삭제된 이후 백업을 임시 테이블에 복원해 대조하고, 예상 건수와
+              일치할 때만 삭제하도록 검사 절차를 추가했습니다.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/zln02/gyeotnun/blob/main/docs/reports/2026-08-16_동시접속_2단계.txt#L62-L75"
+                >완료 시간
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></a
+              ><a
+                href="https://github.com/zln02/gyeotnun/blob/main/docs/evaluation/기준선_확대평가셋_2026-08-11.md#L31-L38"
+                >평가 조건
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></a
+              ><a
+                href="https://github.com/zln02/gyeotnun/blob/main/api/tools/delete_rows.py#L19-L36"
+                >삭제 전 검사
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></a
+              ><a href="https://zln02.github.io/gyeotnun/watch.html"
+                >소리 있는 소개 영상
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </details>
+          <div class="closebar">
+            <a href="#cases">↑ &nbsp; 개발 기록</a
+            ><a href="#s7">다음 작업 &nbsp; AI 미술 수업과 행사 퀴즈쇼 →</a>
+          </div>
+        </section>
+      </div>
+      <section id="s12" class="section">
+        <div class="sectionHead">
+          <h2>기술과 코드</h2>
+          <a href="https://github.com/zln02"
+            >GitHub 프로필
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M4 16 16 4M5 4h11v11"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></a>
+        </div>
+        <div class="stacklist">
+          <div class="skill">
+            <span>01</span>
+            <h3>JavaScript · HTML · CSS</h3>
+            <p>그림 선택과 영상 생성 상태 표시, 퀴즈 규칙 설정과 채점</p>
+            <div class="links">
+              <a href="#art">미술 수업 시연</a>
+              <a href="#s8">행사 게임 시연</a>
+              <a href="https://github.com/zln02/zln02.github.io/blob/main/education.js">시연 영상 재생 코드 ↗</a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>02</span>
+            <h3>Python</h3>
+            <p>합성 설문 보고서의 그래프와 요약을 원자료와 대조</p>
+            <div class="links">
+              <a href="#report" aria-label="수치 검사 사례 보기">사례 보기</a
+              ><a
+                href="https://github.com/zln02/teacher-studio/blob/main/tools/test_report_integrity.py#L64-L102"
+                >수치 검사
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>03</span>
+            <h3>Python · FastAPI</h3>
+            <p>기본 질문으로 대체되는 비율을 집계하고 경고를 남기는 서버</p>
+            <div class="links">
+              <a href="#replay" aria-label="경고 처리 사례 보기">사례 보기</a
+              ><a href="https://github.com/zln02/gyeotnun/blob/main/api/routers/dialogue.py#L52-L74"
+                >경고 처리
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>04</span>
+            <h3>SQL · PostgreSQL</h3>
+            <p>의심 문자 확인 기록과 질문의 관계를 설계한 테이블</p>
+            <div class="links">
+              <a href="#s6" aria-label="데이터 구조 사례 보기">사례 보기</a
+              ><a href="https://github.com/zln02/gyeotnun/blob/main/api/models/db.py#L56-L84"
+                >데이터 구조
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>05</span>
+            <h3>Python · SQLite</h3>
+            <p>모의 요청의 중복 저장 방지와 충돌 시 되돌리기</p>
+            <div class="links">
+              <a href="#replay" aria-label="저장 로직 사례 보기">사례 보기</a
+              ><a
+                href="https://github.com/zln02/gyeotnun/blob/main/api/quality_replay/storage.py#L24-L60"
+                >저장 로직
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="skill">
+            <span>06</span>
+            <h3>Docker · nginx</h3>
+            <p>곁눈 서버의 실행 환경과 배포 절차</p>
+            <div class="links">
+              <a href="#s6" aria-label="배포 기록 사례 보기">사례 보기</a
+              ><a href="https://github.com/zln02/gyeotnun/blob/main/deploy/README.md#L7-L16"
+                >배포 기록
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 16 16 4M5 4h11v11"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="about">
+        <div class="sectionHead"><h2>소개</h2></div>
+        <div class="aboutcols">
+          <div>
+            <h3>이력</h3>
+            <ul class="awards">
+              <li><b>학력</b> 컴퓨터공학 전공 · 2027.02 졸업예정</li>
+              <li><b>교육</b> LG전자 DX School 5기 수료 (992시간)</li>
+              <li><b>현재</b> AI 교육 코디네이터</li>
+              <li><b>주력</b> Python 기반 AI 서비스 개발</li>
+            </ul>
+          </div>
+          <div>
+            <h3>수상</h3>
+            <ul class="awards">
+              <li><span>2026.09</span>K-디지털 트레이닝 해커톤 아이디어상 · 의심 문자 확인 AI</li>
+              <li><span>2026.06</span>LG전자 DX School DX 프로젝트 장려상 · IoT 가전 제어</li>
+              <li><span>2026.03</span>LG전자 DX School CX 프로젝트 최우수상</li>
+              <li><span>2026.03</span>한국능률협회 AI 아이디어 공모전 대상 · 감염병 조기경보</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section id="s13" class="section">
+        <div>
+          <h2>연락하기</h2>
+          <p>
+            수업용 웹 도구와 보고서 자동화, AI 영상 제작 도구를 개발합니다.<br />채용 문의나
+            프로젝트에서 해결하고 싶은 문제를 보내 주세요.
+          </p>
+        </div>
+        <div>
+          <div class="mail">
+            <a href="mailto:wlsdud5035@gmail.com" id="email"
+              >wlsdud5035@gmail.com
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M4 16 16 4M5 4h11v11"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></a
+            ><button id="cp" hidden>복사</button>
+          </div>
+          <span role="status" id="status"></span>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 zln02</span
+        ><a href="https://github.com/zln02"
+          >GitHub
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path
+              d="M4 16 16 4M5 4h11v11"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg></a
+        ><button id="motion" hidden>모션 끄기</button><a href="#s0">맨 위로 ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
