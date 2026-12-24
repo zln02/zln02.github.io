@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from content import ABOUT, AWARDS, CASES, HERO, STAGES
+from sheets import DEEP, SHEETS
 
 ROOT = Path(__file__).resolve().parent
 BY_ID = {c["id"]: c for c in CASES}
@@ -119,10 +120,128 @@ def wbs(c: dict) -> str:
     return f'<section class="wbs" aria-label="한눈에 보는 과정"><div class="wh"><h2>한눈에 보는 과정</h2><p><span>{a}</span><span>{z}</span></p></div><ol>{rows}</ol></section>'
 
 
-def shots(rows: list) -> str:
-    out = "".join(f"<li>{pic(n, w, h)}<p>{t}</p></li>" for n, w, h, t in rows)
-    tall = rows[0][2] > rows[0][1]  # 휴대전화 화면은 좁은 화면에서 옆으로 넘겨 본다
-    return f'<ul class="shots n{len(rows)}{" tall" if tall else ""}"{' tabindex="0"' if tall else ""}>{out}</ul>'
+def sim() -> str:
+    """경보와 병실 공기가 둘 다 맞을 때만 켜지는 모습. 이산화탄소 값은 설명하려고 그린 것이다."""
+    co2 = [(0, 510), (1, 505), (2, 520), (3, 512), (4, 530), (4.6, 610), (5.4, 820), (6.2, 960), (7, 930), (7.8, 800), (8.6, 640), (9.4, 560), (10.4, 520)]
+    x, y = (lambda t: 40 + t / 10.4 * 940), (lambda v: 330 - (v - 400) * 0.45)
+    line = " ".join(f"{x(t):.0f},{y(v):.0f}" for t, v in co2)
+    return f"""<div class="sim" data-len="10.4" role="img" aria-label="지역 경보가 와도 공기청정기는 기다린다. 병실 이산화탄소가 평소보다 300ppm 넘게 오르면 켜지고, 내려가면 꺼진다.">
+      <p class="sm"><span class="s-al">지역 경보<b></b></span><span class="s-ac">공기청정기<b></b></span></p>
+      <svg viewBox="0 0 1000 360" aria-hidden="true"><defs><clipPath id="simc"><rect x="0" y="0" width="1000" height="360"/></clipPath></defs>
+      <rect class="on-" x="{x(5.4):.0f}" y="20" width="{x(8.6) - x(5.4):.0f}" height="310" rx="16" clip-path="url(#simc)"/>
+      <path class="th" d="M40 {y(812):.0f}H980"/><text x="46" y="{y(812) - 12:.0f}">평소보다 300ppm 높은 선</text>
+      <path class="ax" d="M40 330H980"/><polyline class="co" points="{line}" clip-path="url(#simc)"/><circle class="dot" r="11" cx="{x(10.4):.0f}" cy="{y(520):.0f}"/></svg></div>"""
+
+
+def clip(c: tuple) -> str:
+    """움직이는 화면. 보이면 한 번 재생하고 멈춘다. 아래 글은 지금 장면에 맞춰 짙어진다."""
+    name, w, h, marks = c
+    tall = h > w
+    media = sim() if name == "sim" else f'<video src="clip/{name}.mp4" poster="clip/{name}.webp" width="{w}" height="{h}" muted playsinline preload="none" aria-label="{marks[0][1]}. {marks[1][1]}. {marks[2][1]}."></video>'
+    steps = "".join(f'<li data-t="{t}">{x}</li>' for t, x in marks)
+    note = '<p class="mini-">설명하려고 그린 값입니다. 실물로 움직인 기기는 공기청정기 하나입니다.</p>' if name == "sim" else ""
+    return f'<div class="clip{" tall" if tall else ""}">{media}<div class="cs"><ol class="n{len(marks)}">{steps}</ol><button type="button" class="play">움직임 보기</button>{note}</div></div>'
+
+
+def deeper(i: str, code: str) -> str:
+    """단계 이름 아래에 두는 자세한 자료 링크."""
+    return '<span class="dv">' + "".join(f'<a href="#{i}-{key}">{title}</a>' for key, stage_code, title, _ in SHEETS if stage_code == code) + "</span>"
+
+
+def shelf(i: str) -> str:
+    """자세한 자료 다섯 장. 프로젝트마다 이름과 순서가 같다."""
+    items = "".join(f'<li><a href="#{i}-{key}"><small>{code}</small><b>{title}</b><span>{what}</span></a></li>' for key, code, title, what in SHEETS)
+    return f'<section class="shelf"><h2>더 자세한 자료</h2><p>궁금한 것만 눌러 보세요.</p><ul>{items}</ul></section>'
+
+
+HAIR = {
+    "short": '<path d="M35 47c-2-20 9-30 25-30s28 9 25 30c-3-8-6-12-10-14-9 4-22 4-30 0-5 2-8 6-10 14z"/>',
+    "kid": '<path d="M33 52c-3-24 10-35 27-35s30 11 27 35c-2-5-4-8-6-10-14 3-29 3-42 0-2 2-4 5-6 10z"/>',
+    "bob": '<path d="M31 70c-6-34 6-54 29-54s35 20 29 54c-1 6-9 6-10 0 2-14 0-24-5-31-9 3-20 3-28-1-5 7-7 18-5 32-1 6-9 6-10 0z"/>',
+    "pony": '<path d="M84 34c14 0 16 16 12 30-1 5-6 4-6 0 0-8-2-13-7-17z"/><path d="M34 50c-3-22 9-34 26-34s29 12 26 34c-2-7-5-11-9-14-11 3-22 2-31-3-6 4-10 9-12 17z"/>',
+    "bun": '<circle cx="60" cy="13" r="9"/><path d="M34 48c-2-21 10-31 26-31s28 10 26 31c-4-9-9-14-15-16-7 3-15 3-22 0-6 2-11 7-15 16z"/>',
+    "perm": '<path d="M36 52c-9-3-8-14-1-16-3-9 5-15 11-13 3-8 14-9 17-4 5-4 14-1 14 6 8 0 11 8 7 13 6 4 4 13-2 14-1-7-4-11-8-14-9 3-19 3-28 0-5 3-8 7-10 14z"/>',
+}
+
+
+def face(kind: str) -> str:
+    """직접 그린 단순한 얼굴. 실제 사람이 아니다."""
+    hair = HAIR["short" if kind == "glasses" else kind]
+    glass = '<g fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="50" cy="54" r="7.5"/><circle cx="70" cy="54" r="7.5"/><path d="M57.5 53h5"/></g>' if kind == "glasses" else ""
+    old = ' class="old"' if kind in ("perm", "bun") else ""
+    return f'<svg class="fc-p" viewBox="0 0 120 120" aria-hidden="true"><path class="bd" d="M14 120c2-26 20-36 46-36s44 10 46 36z"/><path class="sk" d="M51 74h18v14c0 8-18 8-18 0z"/><ellipse class="sk" cx="60" cy="53" rx="24" ry="27"/><g{old} fill="currentColor">{hair}</g><g fill="#1b2130"><circle cx="50.500" cy="54" r="2.300"/><circle cx="69.500" cy="54" r="2.300"/></g><path d="M53 65c4 4 10 4 14 0" fill="none" stroke="#1b2130" stroke-width="2.200" stroke-linecap="round"/>{glass}</svg>'
+
+
+def sheet_problem(d: dict) -> str:
+    nums = "".join(f"<li><b>{n}</b><span>{t}</span></li>" for n, t in d["nums"])
+    alts = "".join(f'<li><b>{a}</b><p><small>하는 일</small>{ok}</p><p class="gap"><small>남은 빈칸</small>{gap}</p></li>' for a, ok, gap in d["alts"])
+    do, dont = ("".join(f"<li>{x}</li>" for x in d[k]) for k in ("do", "dont"))
+    return f"""<section><h2>근거가 된 숫자</h2><ul class="got">{nums}</ul></section>
+    <section><h2>지금 있는 방법</h2><ul class="alts">{alts}</ul></section>
+    <section class="two"><div><h2>하기로 한 것</h2><ul class="yes">{do}</ul></div><div><h2>하지 않기로 한 것</h2><ul class="no-">{dont}</ul></div></section>"""
+
+
+def sheet_persona(d: dict) -> str:
+    people = "".join(
+        f'<li><div class="pt">{face(p["face"])}<h2>{p["role"]}</h2></div><p>{p["who"]}</p><dl><div><dt>하려는 일</dt><dd>{p["want"]}</dd></div><div class="pain"><dt>페인포인트</dt><dd>{p["pain"]}</dd></div><div><dt>바꾼 것</dt><dd>{p["fix"]}</dd></div></dl></li>'
+        for p in d["people"]
+    )
+    lead = f'<p class="note">{d["lead"]}</p>' if "lead" in d else ""
+    return f'<section>{lead}<ul class="people n{len(d["people"])}">{people}</ul></section>'
+
+
+def sheet_journey(d: dict) -> str:
+    n, top = len(d["steps"]), max(s[4] for s in d["steps"])
+    pts = [((k + 0.5) / n * 1000, 220 - s[4] * 38) for k, s in enumerate(d["steps"])]
+    curve = f"M{pts[0][0]:.0f},{pts[0][1]:.0f}" + "".join(f"C{(a[0] + b[0]) / 2:.0f},{a[1]:.0f} {(a[0] + b[0]) / 2:.0f},{b[1]:.0f} {b[0]:.0f},{b[1]:.0f}" for a, b in zip(pts, pts[1:]))
+    dots = "".join(f'<i{" class=hi" if s[4] == top else ""} style="left:{x / 10:.1f}%;top:{y / 2.2:.1f}%"></i>' for (x, y), s in zip(pts, d["steps"]))
+    cols = "".join(
+        f'<li{" class=hi" if s[4] == top else ""}><h2>{s[0]}</h2><p class="lv"><span class="sr">힘든 정도 5점 중 {s[4]}점</span>{"<i class=on></i>" * s[4]}{"<i></i>" * (5 - s[4])}</p><dl><div><dt>하는 일</dt><dd>{s[1]}</dd></div><div class="pain"><dt>페인포인트</dt><dd>{s[2]}</dd></div><div><dt>바꾼 것</dt><dd>{s[3]}</dd></div></dl></li>'
+        for s in d["steps"]
+    )
+    return f"""<section class="jm"><p class="who-">{d["who"]}</p><p class="cap">선이 높을수록 힘든 때입니다. 자료를 읽고 매긴 정도이며, 잰 값은 아닙니다.</p>
+    <div class="cv" aria-hidden="true"><svg viewBox="0 0 1000 220" preserveAspectRatio="none"><path class="ar" d="{curve}L{pts[-1][0]:.0f},220L{pts[0][0]:.0f},220Z"/><path class="ln" d="{curve}" vector-effect="non-scaling-stroke"/></svg>{dots}</div>
+    <ol class="steps5">{cols}</ol></section>"""
+
+
+def sheet_arch(d: dict) -> str:
+    zones = ""
+    for k, (name, kind, nodes) in enumerate(d["zones"]):
+        if k:
+            to, back = d["links"][k - 1]
+            zones += f'<li class="go{" both" if back else ""}"><span>{to}</span><i aria-hidden="true"></i>{f"<span>{back}</span>" if back else ""}</li>'
+        cells = "".join(f'<li{" class=me" if len(x) > 2 else ""}><b>{x[0]}</b><span>{x[1]}</span></li>' for x in nodes)
+        zones += f'<li class="zone {kind}"><h2>{name}</h2><ul>{cells}</ul></li>'
+    key = '<li class="k-me">내 담당</li><li class="k-tm">팀원 담당</li>' if d.get("me") else ""
+    key += '<li class="k-out">바깥 서비스</li>' if any(z[1] == "out" for z in d["zones"]) else ""
+    tables = "".join(f'<div><h2>{t}</h2><dl class="tb">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)}</dl></div>' for t, rows in d["tables"])
+    return f'<section><div class="ah"><ul class="ak">{key}</ul><button type="button" class="play">흐름 보기</button></div><ol class="arch z{len(d["zones"])}" data-order="{d["order"].replace("<", "-").replace(">", "+")}">{zones}</ol></section><section class="two">{tables}</section>'
+
+
+def sheet_risk(d: dict) -> str:
+    evals = "".join(f'<li><b>{a}</b><p>{how}</p><strong>{res}</strong></li>' for a, how, res in d["evals"])
+    risks = "".join(f'<li><b>{a}</b><p><small>막는 방법</small>{how}</p><p class="gap"><small>남은 것</small>{left}</p></li>' for a, how, left in d["risks"])
+    return f'<section><h2>무엇을 어떻게 쟀나</h2><ul class="evals">{evals}</ul></section><section><h2>위험과 남은 것</h2><ul class="alts">{risks}</ul></section>'
+
+
+SHEET_BODY = {"problem": sheet_problem, "persona": sheet_persona, "journey": sheet_journey, "arch": sheet_arch, "risk": sheet_risk}
+
+
+def sheet(c: dict, k: int) -> str:
+    """자세한 자료 한 장. 위쪽 줄에서 다섯 장을 오가고, 이야기로 돌아간다."""
+    i, (key, code, title, what) = c["id"], SHEETS[k]
+    d = DEEP[i][key]
+    tabs = "".join(f'<a href="#{i}-{x[0]}"{" aria-current=page" if x[0] == key else ""}><b>{x[2]}</b></a>' for x in SHEETS)
+    src = "".join(f'<a href="{u}">{t}</a>' for t, u in d["src"])
+    nxt = SHEETS[k + 1] if k + 1 < len(SHEETS) else None
+    go = f'<a class="next" href="#{i}-{nxt[0]}"><div class="wrap"><small>다음 자료</small><b>{nxt[2]}</b></div></a>' if nxt else f'<a class="next" href="#{i}"><div class="wrap"><small>자료를 다 보셨습니다</small><b>{c["short"]} 이야기로 돌아가기</b></div></a>'
+    return f"""<main class="view sheet {i} s-{key}" id="{i}-{key}" hidden>
+  <div class="top"><div class="wrap"><p class="nm">{c["short"]} · {code}</p><h1>{title}</h1><p class="res">{d.get("line", what)}</p></div></div>
+  <div class="rail"><div class="wrap"><a class="up" href="#{i}"><span>{c["short"]} 이야기</span></a><nav class="toc tabs" aria-label="자세한 자료">{tabs}</nav></div></div>
+  <div class="wrap sb">{SHEET_BODY[key](d)}
+    <p class="basis"><b>이 자료의 근거</b>{d["basis"]}</p><p class="srcs">{src}</p></div>
+  {go}
+</main>"""
 
 
 def stage(c: dict, s: dict, no: int) -> str:
@@ -130,11 +249,11 @@ def stage(c: dict, s: dict, no: int) -> str:
     flow = "".join(f"<li><b>{t}</b><span>{d}</span></li>" for t, d in s.get("flow", []))
     html = tasks(s["tasks"], no) if "tasks" in s else ""
     html += f'<ol class="flow n{len(s["flow"])}">{flow}</ol>' if flow else ""
-    html += shots(s["shots"]) if "shots" in s else ""
+    html += clip(s["clip"]) if "clip" in s else ""
     html += picks(s["picks"]) if "picks" in s else ""
     html += {"scores": scores, "forecast": lambda: f'<div class="fig"><p class="cap">검사받은 100명 중 독감인 사람</p>{forecast()}</div>'}[s["extra"]]() if "extra" in s else ""
     html += evidence(s["data"]) if "data" in s else ""
-    return f'<section id="{c["id"]}-{code.lower()}" class="stage wrap"><p class="step"><b class="cd">{code}</b><span>{question}</span></p><div><h2>{s["title"]}</h2>{html}</div></section>'
+    return f'<section id="{c["id"]}-{code.lower()}" class="stage wrap"><div class="step"><b class="cd">{code}</b><span>{question}</span>{deeper(c["id"], code)}</div><div><h2>{s["title"]}</h2>{html}</div></section>'
 
 
 def article(c: dict, nxt: dict) -> str:
@@ -152,7 +271,7 @@ def article(c: dict, nxt: dict) -> str:
   <div class="top"><div class="wrap"><div class="lead"><div><p class="nm">{c["name"]}</p><h1>{lines(c["headline"])}</h1><p class="res">{c["result"]}</p></div><div class="face">{face}</div></div>
     <dl class="facts">{facts}</dl></div></div>
   <div class="rail"><div class="wrap"><a class="up" href="#projects" data-view="home">모든 프로젝트</a><nav class="toc" aria-label="이 이야기의 순서">{nav}</nav></div></div>
-  <div class="wrap">{wbs(c)}</div>
+  <div class="wrap">{wbs(c)}{shelf(i)}</div>
   {body}
   <section class="won" id="{i}-got"><div class="wrap"><p class="step">달라진 것</p><h2>{c["got_title"]}</h2><ul class="got">{got}</ul>{"".join(f"<p>{x}</p>" for x in c["got"])}</div></section>
   <section class="stage wrap" id="{i}-back"><p class="step"><b class="cd ko">고칠 점</b></p><div><h2>{c["back_title"]}</h2><div class="back">{back}</div>
@@ -173,7 +292,7 @@ def build() -> str:
     cards = "".join(card(c) for c in CASES)
     awards = "".join(f"<li><b>{a}</b><p>{t}<span>{by}</span></p><time>{y}</time></li>" for a, t, by, y in AWARDS)
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in ABOUT["facts"])
-    stories = "\n".join(article(c, CASES[(k + 1) % len(CASES)]) for k, c in enumerate(CASES))
+    stories = "\n".join(article(c, CASES[(k + 1) % len(CASES)]) + "".join(sheet(c, n) for n in range(len(SHEETS))) for k, c in enumerate(CASES))
     return f"""<!DOCTYPE html>
 <!-- build.py 가 만든 파일. 글은 content.py 에서 고친다. -->
 <html lang="ko">

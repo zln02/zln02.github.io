@@ -13,9 +13,11 @@ AI를 넣기 전에 정말 도움이 되는지 먼저 확인합니다. 프로젝
 
 [학교 AI 안내](https://zln02.github.io/#school) · [곁눈](https://zln02.github.io/#gyeotnun) · [병실 공기 관리](https://zln02.github.io/#sentinel) · [독감 4주 예보](https://zln02.github.io/#flu) · [AI-이음](https://zln02.github.io/#aiieum) · [교사 스튜디오](https://zln02.github.io/#studio)
 
+이야기마다 눌러서 들어가는 자료가 다섯 장씩 있습니다. 문제 정의서, 페르소나와 페인포인트, 고객 여정 지도, 시스템 아키텍처, 평가와 위험입니다. 설문이나 기록으로 확인한 것과 가정을 나눠 적었습니다.
+
 ## 고치는 방법
 
-글은 `content.py`, 뼈대는 `build.py`, 모양은 `site.css`에 있습니다. 고친 뒤 아래를 실행합니다. Python 3만 있으면 됩니다.
+이야기 글은 `content.py`, 자세한 자료는 `sheets.py`, 뼈대는 `build.py`, 모양은 `site.css`, 움직임은 `site.js`에 있습니다. 고친 뒤 아래를 실행합니다. Python 3만 있으면 됩니다.
 
 ```sh
 python3 build.py        # index.html 다시 만들기
@@ -28,4 +30,5 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)(SIL OFL 1.1)에서 쓰는 글자만 담았습니다. 글에 새 글자를 쓰면 글꼴도 다시 만들어야 합니다.
 - `img/award-*.webp`는 참가한 대회의 포스터를 같은 크기의 정사각형으로 맞춘 것입니다. 글과 그림은 바꾸지 않았습니다. 저작권은 각 주최 기관에 있습니다.
 - 상 이름은 `award()` 한 곳에서 만듭니다. 어느 화면에서나 크기와 자리가 같습니다.
+- `clip/`은 실제 화면을 녹화한 짧은 영상입니다. 보이면 한 번 재생하고 멈춥니다. 움직임을 줄이도록 설정한 컴퓨터에서는 단추를 눌러야 재생됩니다.
 - `data/flu-line.json`은 독감 그래프의 값입니다. [예보 저장소](https://github.com/zln02/urban-immune-system)의 채점 기록에서 옮겼습니다.
