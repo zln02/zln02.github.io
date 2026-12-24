@@ -53,7 +53,8 @@ const path = require("path"),
     fs.createReadStream(f).pipe(res);
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  let base = "http://127.0.0.1:" + server.address().port + "/";
+  const site = "http://127.0.0.1:" + server.address().port + "/";
+  let base = site + "demo.html";
   let browser = await chromium.launch({
     channel: process.env.CHROME_CHANNEL || undefined,
     headless: true,
@@ -68,7 +69,7 @@ const path = require("path"),
     page.setDefaultTimeout(4200);
     // Keep the test independent of font and network availability.
     await page.route("**/*", (route) =>
-      route.request().url().startsWith(base) ? route.continue() : route.abort(),
+      route.request().url().startsWith(site) ? route.continue() : route.abort(),
     );
     let errors = [];
     page.on("pageerror", (e) => errors.push(e.message));

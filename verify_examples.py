@@ -76,7 +76,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--survey", type=Path, help="교사 스튜디오의 survey-synthetic.csv 경로")
     args = parser.parse_args()
-    check_survey((ROOT / "index.html").read_text(encoding="utf-8"), args.survey)
+    check_survey((ROOT / "demo.html").read_text(encoding="utf-8"), args.survey)
     check_requests(json.loads((ROOT / "quality-replay.json").read_text(encoding="utf-8")))
 
 
