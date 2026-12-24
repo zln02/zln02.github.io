@@ -26,5 +26,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - `demo.html`은 직접 만져 보는 시연 모음입니다. 예전 서류에 적힌 주소(`/#s7` 등)도 이곳이나 새 자리로 이어집니다.
 - `verify_examples.py`와 `tests/browser.cjs`는 시연 모음의 계산과 동작을 검사합니다.
 - 글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)(SIL OFL 1.1)에서 쓰는 글자만 담았습니다. 글에 새 글자를 쓰면 글꼴도 다시 만들어야 합니다.
-- `img/poster-*.webp`는 참가한 대회의 포스터입니다. 저작권은 각 주최 기관에 있습니다. 작은 원본은 내용을 바꾸지 않고 크기만 키웠습니다.
+- `img/award-*.webp`는 참가한 대회의 포스터를 같은 크기의 정사각형으로 맞춘 것입니다. 글과 그림은 바꾸지 않았습니다. 저작권은 각 주최 기관에 있습니다.
+- 상 이름은 `award()` 한 곳에서 만듭니다. 어느 화면에서나 크기와 자리가 같습니다.
 - `data/flu-line.json`은 독감 그래프의 값입니다. [예보 저장소](https://github.com/zln02/urban-immune-system)의 채점 기록에서 옮겼습니다.
