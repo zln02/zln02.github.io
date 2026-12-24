@@ -54,6 +54,22 @@ const root = path.resolve(__dirname, ".."), types = { ".html": "text/html; chars
     await page.click("#school .up"); assert.equal((await at())[0], "home");
     await page.goBack(); assert.equal((await at())[0], "school");
 
+    // 뒤로 가면 읽던 자리로 돌아온다. 이야기와 자료 사이도 같다
+    for (const [from, to] of [["home", "flu"], ["gyeotnun", "gyeotnun-arch"]]) {
+      await page.goto("about:blank"); await page.goto(`${base}#${from}`); await page.waitForTimeout(80);
+      const link = page.locator(`#${from} a[href="#${to}"]:visible`).last(); await link.scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
+      const [, was] = await at(); assert.ok(was > 300);
+      await link.click(); assert.deepEqual(await at(), [to, 0]);
+      await page.waitForTimeout(300); await page.goBack(); await page.waitForTimeout(80);
+      const [id, now] = await at(); assert.equal(id, from); assert.ok(Math.abs(now - was) < 4, `${was} -> ${now}`);
+    }
+    // 모르는 주소는 가까운 화면을 열고 까닭을 알려 준다
+    for (const [from, to] of [["gyeotnun-xyz", "gyeotnun"], ["nothing", "home"]]) {
+      await page.goto("about:blank"); await page.goto(`${base}#${from}`); await page.waitForTimeout(80);
+      assert.equal((await at())[0], to); assert.ok(await page.isVisible(".lost"));
+      await page.click(".lost a"); assert.equal((await at())[0], "home"); assert.ok(!(await page.isVisible(".lost")));
+    }
+
     // 주소로 바로 들어오기, 예전 서류의 주소
     for (const id of cases) { await page.goto("about:blank"); await page.goto(`${base}#${id}`); await page.waitForTimeout(80); assert.deepEqual(await at(), [id, 0]); }
     for (const [from, to] of Object.entries({ s6: "gyeotnun", s10: "aiieum", s5: "studio", work: "home", s13: "home", s0: "home", about: "home" })) {
