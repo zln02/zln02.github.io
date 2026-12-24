@@ -24,6 +24,27 @@ const root = path.resolve(__dirname, ".."), types = { ".html": "text/html; chars
       await page.click(`#${id} .next`);
       assert.deepEqual(await at(), [cases[(i + 1) % cases.length], 0]);
     }
+    // 이야기마다 자세한 자료 다섯 장을 차례로 보고 이야기로 돌아온다
+    for (const id of cases) {
+      await page.goto("about:blank"); await page.goto(`${base}#${id}`); await page.waitForTimeout(60);
+      await page.click(`#${id} .shelf li:first-child a`);
+      for (const key of ["problem", "persona", "journey", "arch", "risk"]) {
+        assert.deepEqual(await at(), [`${id}-${key}`, 0]);
+        assert.equal(await page.locator(`#${id}-${key} .tabs [aria-current=page]`).count(), 1);
+        await page.click(`#${id}-${key} .next`);
+      }
+      assert.deepEqual(await at(), [id, 0]);
+      for (const link of await page.$$eval(`#${id} .dv a`, (as) => as.map((a) => a.getAttribute("href")))) {
+        await page.click(`#${id} .dv a[href="${link}"]`); assert.equal((await at())[0], link.slice(1));
+        await page.click(`${link} .up`); assert.equal((await at())[0], id);
+      }
+    }
+    // 움직임을 줄이도록 설정하면 저절로 재생되지 않고, 단추를 누르면 재생된다
+    await page.goto("about:blank"); await page.goto(`${base}#sentinel`);
+    await page.locator("#sentinel .clip").scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
+    assert.equal(await page.locator("#sentinel .clip.run").count(), 0);
+    await page.click("#sentinel .clip .play"); assert.equal(await page.locator("#sentinel .clip.run").count(), 1);
+    await page.click("#sentinel .clip .play"); assert.equal(await page.locator("#sentinel .clip.run").count(), 0);
     // 첫 화면의 네 단계와 단계표는 해당 자리로 바로 내려간다
     for (const link of await page.$$eval("#home .steps a, .wbs a", (as) => as.map((a) => a.getAttribute("href")))) {
       await page.goto("about:blank"); await page.goto(base + link); await page.waitForTimeout(60);
@@ -45,9 +66,9 @@ const root = path.resolve(__dirname, ".."), types = { ".html": "text/html; chars
     // 화면 크기: 옆으로 넘치거나 누르기 작은 곳이 없어야 한다
     for (const width of [320, 360, 390, 430, 600, 720, 768, 1000, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const id of ["home", ...cases]) {
+      for (const id of ["home", ...cases, ...["problem", "persona", "journey", "arch", "risk"].flatMap((k) => (width % 3 ? [`gyeotnun-${k}`] : [`school-${k}`, `sentinel-${k}`]))]) {
         await page.goto("about:blank"); await page.goto(`${base}#${id}`); await page.evaluate(() => document.fonts.ready);
-        const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll("nav a,.btns a,.btn,.up,.steps a,.wbs a,.wall a,.toc a")].filter((e) => e.offsetWidth && e.offsetHeight < 40).length }));
+        const r = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll("nav a,.btns a,.btn,.up,.steps a,.wbs a,.wall a,.toc a,.shelf a,.dv a,.play,.srcs a")].filter((e) => e.offsetWidth && e.offsetHeight < 40).length }));
         assert.deepEqual(r, { over: 0, small: 0 }, `${width} ${id}`);
       }
     }
