@@ -13,14 +13,27 @@
     if (el) el.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
     else scrollTo({ top: 0, behavior: "instant" });
   }
-  function route() {
+  const lost = document.querySelector(".lost"), old = document.body.dataset.old.split(" ");
+  function route(y) {
     let h = location.hash.slice(1);
     h = moved[h] || h;
-    if (!h) return show("home");
-    const el = document.getElementById(h), v = el && el.closest(".view");
+    lost.hidden = true;
+    const el = h && document.getElementById(h), v = el && el.closest(".view");
     if (v) show(v.id, el === v ? "" : h);
-    else location.replace("demo.html#" + h); // 여기 없는 자리는 예전 시연 모음에 있다
+    else if (old.includes(h)) return location.replace("demo.html#" + h); // 예전 시연 모음에 있는 자리
+    else {
+      // 모르는 주소는 가장 가까운 이야기나 첫 화면을 열고, 왜 여기인지 알려 준다
+      const near = views.find((x) => x.id === h.split("-")[0]);
+      show(near ? near.id : "home");
+      lost.hidden = !h;
+    }
+    if (y) scrollTo({ top: y, behavior: "instant" });
   }
+  // 뒤로 갔을 때 읽던 자리로 돌아오도록 자리를 기억한다
+  const keep = () => { try { history.replaceState({ y: Math.round(scrollY) }, ""); } catch (x) { /* 미리보기 */ } };
+  const kept = () => (history.state && history.state.y) || 0;
+  let rest = 0;
+  addEventListener("scroll", () => { clearTimeout(rest); rest = setTimeout(keep, 200); }, { passive: true });
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
@@ -28,14 +41,18 @@
     if (!v) return;
     e.preventDefault();
     const same = !v.hidden;
+    clearTimeout(rest); keep(); lost.hidden = true;
     try { history.pushState(null, "", "#" + h); } catch (x) { /* 미리보기에서는 주소를 바꾸지 못한다 */ }
     show(v.id, el === v ? "" : h, same);
     if (!same) { const t = v.querySelector("h1"); t.tabIndex = -1; t.focus({ preventScroll: true }); }
   });
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  addEventListener("popstate", route);
-  route();
-  addEventListener("load", () => requestAnimationFrame(route)); // 브라우저가 주소의 자리로 먼저 내려간 것을 되돌린다
+  addEventListener("popstate", () => { clearTimeout(rest); route(kept()); });
+  const first = kept();
+  let touched = false; // 다 불러오기 전에 이미 읽기 시작했으면 자리를 옮기지 않는다
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach((t) => addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
+  route(first);
+  addEventListener("load", () => requestAnimationFrame(() => { if (!touched) route(first); })); // 브라우저가 주소의 자리로 먼저 내려간 것을 되돌린다
   // 지금 읽는 부분을 위쪽 순서 줄에 표시하고, 좁은 화면에서는 보이는 자리로 옮긴다
   const seen = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;

@@ -4,6 +4,7 @@
 """
 
 import json
+import re
 from pathlib import Path
 
 from content import ABOUT, AWARDS, CASES, HERO, STAGES
@@ -11,6 +12,11 @@ from sheets import DEEP, SHEETS
 
 ROOT = Path(__file__).resolve().parent
 BY_ID = {c["id"]: c for c in CASES}
+
+
+def old_ids():
+    """예전 시연 모음에만 있는 자리. 이미 낸 서류의 주소가 끊기지 않게 한다."""
+    return " ".join(sorted(set(re.findall(r'\sid="([\w-]+)"', (ROOT / "demo.html").read_text(encoding="utf-8"))) - {"about"}))
 
 
 def pic(name: str, w: int, h: int, alt: str = "") -> str:
@@ -129,7 +135,7 @@ def sim() -> str:
       <p class="sm"><span class="s-al">지역 경보<b></b></span><span class="s-ac">공기청정기<b></b></span></p>
       <svg viewBox="0 0 1000 360" aria-hidden="true"><defs><clipPath id="simc"><rect x="0" y="0" width="1000" height="360"/></clipPath></defs>
       <rect class="on-" x="{x(5.4):.0f}" y="20" width="{x(8.6) - x(5.4):.0f}" height="310" rx="16" clip-path="url(#simc)"/>
-      <path class="th" d="M40 {y(812):.0f}H980"/><text x="46" y="{y(812) - 12:.0f}">평소보다 300ppm 높은 선</text>
+      <path class="th" d="M40 {y(812):.0f}H980"/><text x="46" y="{y(812) - 12:.0f}">평소보다 300ppm 위</text>
       <path class="ax" d="M40 330H980"/><polyline class="co" points="{line}" clip-path="url(#simc)"/><circle class="dot" r="11" cx="{x(10.4):.0f}" cy="{y(520):.0f}"/></svg></div>"""
 
 
@@ -312,9 +318,10 @@ def build() -> str:
 <style>
 {css}</style>
 </head>
-<body data-at="home">
+<body data-at="home" data-old="{old_ids()}">
 <a class="skip" href="#projects">프로젝트로 건너뛰기</a>
 <header class="bar"><div class="wrap"><a class="logo" href="#home" data-view="home">zln02</a><nav aria-label="메뉴"><a href="#projects" data-view="home" data-to="projects">프로젝트</a><a href="#about" data-view="home" data-to="about">소개</a><a class="opt" href="https://github.com/zln02">GitHub</a><a href="#contact" data-view="home" data-to="contact">연락하기</a></nav></div></header>
+<p class="lost" role="status" hidden>찾으시는 주소가 없어 가까운 화면을 열었습니다. <a href="#projects">프로젝트 여섯 개 보기</a></p>
 <main class="view" id="home">
   <section class="hero"><div class="wrap"><h1>{HERO["title"]}</h1><div class="sub"><p>{HERO["text"]}</p><a class="btn" href="#projects" data-view="home" data-to="projects">프로젝트 여섯 개 보기</a></div>
     {wall()}</div></section>
