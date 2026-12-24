@@ -59,9 +59,9 @@ def shot(c: dict) -> str:
     return f'<div class="gm">{pic("game-1", 1120, 630, "독도 퀴즈쇼 첫 화면")}{pic("game-2", 1120, 630, "물질을 나누는 로봇 공장 게임")}{pic("game-3", 1120, 630, "거북선 방탈출 게임")}</div>'
 
 
-def poster(p: dict) -> str:
-    """대회 포스터와 받은 상. 포스터는 주최 기관의 것이라 자르거나 고치지 않는다."""
-    return f"""<div class="v-po"><img src="{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}"><p><b>{p["award"]}</b><span>{p["by"]}</span></p></div>"""
+def award(p: dict, long: bool = False) -> str:
+    """대회 포스터와 받은 상. 어디에 나오든 크기, 자리, 글자 모양이 같다. 포스터는 정사각형으로 위쪽만 보여 준다."""
+    return f'<img src="img/{p["img"]}.webp" width="840" height="840" alt="{p["alt"]}"><p class="aw"><b>{p["award"]}</b><span>{p["by" if long else "short"]}</span></p>'
 
 
 def lines(headline: str) -> str:
@@ -147,7 +147,7 @@ def article(c: dict, nxt: dict) -> str:
     nav = "".join(f'<a href="#{i}-{s["code"].lower()}"><b>{s["code"]}</b><span>{STAGES[s["code"]][1]}</span></a>' for s in c["stages"])
     nav += f'<a href="#{i}-got"><b>달라진 것</b></a><a href="#{i}-back"><b>고칠 점</b></a>'
     body = "".join(stage(c, s, n) for n, s in enumerate(c["stages"], 1))
-    face = poster(c["poster"]) if c["poster"] else shot(c)
+    face = award(c["poster"], long=True) if c["poster"] else shot(c)
     return f"""<main class="view story {i}" id="{i}" hidden>
   <div class="top"><div class="wrap"><div class="lead"><div><p class="nm">{c["name"]}</p><h1>{lines(c["headline"])}</h1><p class="res">{c["result"]}</p></div><div class="face">{face}</div></div>
     <dl class="facts">{facts}</dl></div></div>
@@ -162,15 +162,8 @@ def article(c: dict, nxt: dict) -> str:
 
 
 def wall() -> str:
-    """대회 포스터 네 장. 한 줄 안에서 높이가 같아지도록 가로세로 비율만큼 폭을 나눈다."""
-    out = ""
-    for row in HERO["wall"]:
-        items = ""
-        for i in row:
-            c, p = BY_ID[i], BY_ID[i]["poster"]
-            items += f'<li style="flex-grow:{p["w"] / p["h"]:.3f}"><a href="#{i}"><img src="{p["img"]}" width="{p["w"]}" height="{p["h"]}" alt="{p["alt"]}"><span><b>{p["award"]}</b> {c["short"]}</span></a></li>'
-        out += f"<ul>{items}</ul>"
-    return f'<div class="wall">{out}</div>'
+    items = "".join(f'<li><a href="#{i}">{award(BY_ID[i]["poster"])}</a></li>' for i in HERO["wall"])
+    return f'<ul class="wall">{items}</ul>'
 
 
 def build() -> str:
@@ -178,7 +171,7 @@ def build() -> str:
     js = (ROOT / "site.js").read_text(encoding="utf-8")
     steps = "".join(f'<li><a href="#{i}-{code.lower()}"><b class="cd">{code}</b><h3>{what}</h3><p>{eg}</p><small>{name}</small></a></li>' for code, what, i, eg, name in HERO["steps"])
     cards = "".join(card(c) for c in CASES)
-    awards = "".join(f"<li><b>{t}</b><span>{d}</span><time>{y}</time></li>" for y, t, d in AWARDS)
+    awards = "".join(f"<li><b>{a}</b><p>{t}<span>{by}</span></p><time>{y}</time></li>" for a, t, by, y in AWARDS)
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in ABOUT["facts"])
     stories = "\n".join(article(c, CASES[(k + 1) % len(CASES)]) for k, c in enumerate(CASES))
     return f"""<!DOCTYPE html>
@@ -204,12 +197,12 @@ def build() -> str:
 <a class="skip" href="#projects">프로젝트로 건너뛰기</a>
 <header class="bar"><div class="wrap"><a class="logo" href="#home" data-view="home">zln02</a><nav aria-label="메뉴"><a href="#projects" data-view="home" data-to="projects">프로젝트</a><a href="#about" data-view="home" data-to="about">소개</a><a class="opt" href="https://github.com/zln02">GitHub</a><a href="#contact" data-view="home" data-to="contact">연락하기</a></nav></div></header>
 <main class="view" id="home">
-  <section class="hero"><div class="wrap"><div class="say"><h1>{HERO["title"]}</h1><p>{HERO["text"]}</p><a class="btn" href="#projects" data-view="home" data-to="projects">프로젝트 여섯 개 보기</a></div>
+  <section class="hero"><div class="wrap"><h1>{HERO["title"]}</h1><div class="sub"><p>{HERO["text"]}</p><a class="btn" href="#projects" data-view="home" data-to="projects">프로젝트 여섯 개 보기</a></div>
     {wall()}</div></section>
   <section class="path wrap"><h2>{HERO["steps_title"]}</h2><ol class="steps">{steps}</ol></section>
   <section class="wrap" id="projects"><h2 class="sr">프로젝트</h2><div class="grid">{cards}</div></section>
-  <section class="wrap about" id="about"><div><h2>{ABOUT["title"]}</h2>{"".join(f"<p>{x}</p>" for x in ABOUT["text"])}<dl class="mini">{facts}</dl></div>
-    <div><h2>수상</h2><ul class="awards">{awards}</ul></div></section>
+  <section class="wrap prize"><h2>받은 상</h2><ul class="awards">{awards}</ul></section>
+  <section class="wrap about" id="about"><h2>{ABOUT["title"]}</h2><div>{"".join(f"<p>{x}</p>" for x in ABOUT["text"])}</div><dl class="mini">{facts}</dl></section>
   <section class="contact" id="contact"><div class="wrap"><h2>{ABOUT["contact"]}</h2><a class="mail" href="mailto:{ABOUT["mail"]}">{ABOUT["mail"]}</a><div class="btns"><a href="https://github.com/zln02">GitHub</a><a href="demo.html">이전 시연 모음</a></div></div></section>
 </main>
 {stories}
