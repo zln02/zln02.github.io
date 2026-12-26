@@ -33,7 +33,7 @@ def scores() -> str:
         f'<li class="{"win" if s > 0 else "lose"}"><span>{name}</span><div><i style="{"left" if s > 0 else "right"}:50%;width:{abs(s) / 1.5 * 50:.1f}%"></i></div><b>{s:+.2f}</b></li>'
         for name, s in SCORES
     )
-    return f'<div class="fig"><p class="cap">과제마다 내 도구를 쓴 점수에서 쓰지 않은 점수를 뺀 값</p><ul class="score">{rows}</ul></div>'
+    return f'<div class="fig"><p class="cap">과제마다 제 도구를 쓴 점수에서 안 쓴 점수를 뺀 값. 큰 AI 모델로 잼</p><ul class="score">{rows}</ul></div>'
 
 
 def forecast() -> str:

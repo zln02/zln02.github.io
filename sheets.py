@@ -423,9 +423,9 @@ STUDIO = {
     },
     "risk": {
         "evals": [
-            ("그냥 AI보다 낫나", "과제 8개를 네 조건으로 돌려 32개를 비교했습니다.", "같은 모델에서 8개 중 4개 이김"),
-            ("진 이유를 고쳤나", "진 과제 셋을 같은 방법으로 다시 쟀습니다.", "뒤처진 점수 1.12점에서 0.09점으로"),
-            ("덜 깨지나", "점검에서 걸린 곳을 셌습니다.", "그냥 AI 8건, 내 도구 2건"),
+            ("그냥 AI보다 낫나", "과제 8개를 AI 모델 두 개에서, 제 도구를 쓸 때와 안 쓸 때로 돌렸습니다.", "두 모델 모두 4개 이기고 4개 짐. 전체로는 비김"),
+            ("진 이유를 고쳤나", "작은 모델에서 진 과제 셋을 다시 쟀습니다.", "뒤처진 점수 1.12점에서 0.09점으로"),
+            ("덜 깨지나", "점검에서 걸린 곳을 셌습니다.", "두 모델을 합쳐 그냥 AI 21건, 내 도구 9건"),
             ("더 빠른가", "첫 결과가 나온 시간을 쟀습니다. 가운데 값입니다.", "큰 모델 532초에서 168초로, 작은 모델은 115초에서 180초로 느려짐"),
         ],
         "risks": [
@@ -434,7 +434,7 @@ STUDIO = {
             ("나쁜 코드가 섞임", "11월 보안 점검에서 찾아 막고 시험을 추가했습니다.", "새 도구를 넣을 때마다 다시 봐야 합니다."),
         ],
         "basis": "11월 비교 평가와 보안 점검 기록에서 옮겼습니다.",
-        "src": [("32번 비교한 평가", "https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/README.md"), ("보안 점검", "https://github.com/zln02/teacher-studio/blob/main/docs/research/security-audit-2026-11.md")],
+        "src": [("그냥 AI와 비교한 평가", "https://github.com/zln02/teacher-studio/blob/main/docs/research/ceiling-eval-2026-11/README.md"), ("보안 점검", "https://github.com/zln02/teacher-studio/blob/main/docs/research/security-audit-2026-11.md")],
     },
 }
 
