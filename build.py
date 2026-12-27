@@ -24,7 +24,7 @@ def pic(name: str, w: int, h: int, alt: str = "") -> str:
 
 
 # 같은 모델에서 '교사 스튜디오를 쓴 점수 - 쓰지 않은 점수' (5점 만점, 2026-11-20 평가)
-SCORES = [("가정통신문", 1.38), ("처음 보는 부탁", 1.0), ("복습 게임", 0.62), ("홍보 발표자료", 0.25),
+SCORES = [("가정통신문", 1.38), ("처음 보는 요청", 1.0), ("복습 게임", 0.62), ("홍보 발표자료", 0.25),
           ("수학 프로그램", -0.25), ("수업 발표자료", -0.38), ("공공 발표자료", -0.38), ("안내문 PDF", -0.5)]  # fmt: skip
 
 
@@ -33,7 +33,7 @@ def scores() -> str:
         f'<li class="{"win" if s > 0 else "lose"}"><span>{name}</span><div><i style="{"left" if s > 0 else "right"}:50%;width:{abs(s) / 1.5 * 50:.1f}%"></i></div><b>{s:+.2f}</b></li>'
         for name, s in SCORES
     )
-    return f'<div class="fig"><p class="cap">과제마다 제 도구를 쓴 점수에서 안 쓴 점수를 뺀 값. 큰 AI 모델로 잼</p><ul class="score">{rows}</ul></div>'
+    return f'<div class="fig"><p class="cap">과제별 점수 차이(스킬 사용 − 미사용). 큰 모델 기준</p><ul class="score">{rows}</ul></div>'
 
 
 def forecast() -> str:
@@ -94,7 +94,7 @@ def evidence(e: dict) -> str:
 def card(c: dict) -> str:
     won = f'<b>{c["poster"]["award"]}</b>' if c["poster"] else ""
     return f"""<a class="case {c["id"]}{"" if c["poster"] else " wide"}" href="#{c["id"]}" data-view="{c["id"]}">
-      <div class="txt"><p class="nm"><span>{c["name"]}</span>{won}</p><h3>{lines(c["headline"])}</h3><p class="res">{c["result"]}</p><span class="more">만든 과정 보기</span></div>
+      <div class="txt"><p class="nm"><span>{c["name"]}</span>{won}</p><h3>{lines(c["headline"])}</h3><p class="res">{c["result"]}</p><span class="more">자세히 보기</span></div>
       <div class="pic">{shot(c)}</div></a>"""
 
 
@@ -112,7 +112,7 @@ def who_tag(who: str) -> str:
 
 def picks(rows: list) -> str:
     out = "".join(f'<li><div class="ch"><b>{chosen}</b><del>{dropped}</del></div><p>{why}</p>{who_tag(who)}</li>' for chosen, dropped, why, who in rows)
-    return f'<div class="pk"><p class="pkh"><span>고른 것과 <del>버린 것</del></span><span>이유</span></p><ul class="picks">{out}</ul></div>'
+    return f'<div class="pk"><p class="pkh"><span>채택한 방법과 <del>제외한 방법</del></span><span>이유</span></p><ul class="picks">{out}</ul></div>'
 
 
 def wbs(c: dict) -> str:
@@ -157,7 +157,7 @@ def deeper(i: str, code: str) -> str:
 def shelf(i: str) -> str:
     """자세한 자료 다섯 장. 프로젝트마다 이름과 순서가 같다."""
     items = "".join(f'<li><a href="#{i}-{key}"><small>{code}</small><b>{title}</b><span>{what}</span></a></li>' for key, code, title, what in SHEETS)
-    return f'<section class="shelf"><h2>더 자세한 자료</h2><p>궁금한 것만 눌러 보세요.</p><ul>{items}</ul></section>'
+    return f'<section class="shelf"><h2>상세 자료</h2><p>프로젝트마다 같은 순서로 정리했습니다.</p><ul>{items}</ul></section>'
 
 
 HAIR = {
@@ -180,7 +180,7 @@ def face(kind: str) -> str:
 
 def sheet_problem(d: dict) -> str:
     nums = "".join(f"<li><b>{n}</b><span>{t}</span></li>" for n, t in d["nums"])
-    alts = "".join(f'<li><b>{a}</b><p><small>하는 일</small>{ok}</p><p class="gap"><small>남은 빈칸</small>{gap}</p></li>' for a, ok, gap in d["alts"])
+    alts = "".join(f'<li><b>{a}</b><p><small>하는 일</small>{ok}</p><p class="gap"><small>부족한 점</small>{gap}</p></li>' for a, ok, gap in d["alts"])
     do, dont = ("".join(f"<li>{x}</li>" for x in d[k]) for k in ("do", "dont"))
     return f"""<section><h2>근거가 된 숫자</h2><ul class="got">{nums}</ul></section>
     <section><h2>지금 있는 방법</h2><ul class="alts">{alts}</ul></section>
@@ -226,8 +226,8 @@ def sheet_arch(d: dict) -> str:
 
 def sheet_risk(d: dict) -> str:
     evals = "".join(f'<li><b>{a}</b><p>{how}</p><strong>{res}</strong></li>' for a, how, res in d["evals"])
-    risks = "".join(f'<li><b>{a}</b><p><small>막는 방법</small>{how}</p><p class="gap"><small>남은 것</small>{left}</p></li>' for a, how, left in d["risks"])
-    return f'<section><h2>무엇을 어떻게 쟀나</h2><ul class="evals">{evals}</ul></section><section><h2>위험과 남은 것</h2><ul class="alts">{risks}</ul></section>'
+    risks = "".join(f'<li><b>{a}</b><p><small>대응</small>{how}</p><p class="gap"><small>남은 과제</small>{left}</p></li>' for a, how, left in d["risks"])
+    return f'<section><h2>평가 방법과 결과</h2><ul class="evals">{evals}</ul></section><section><h2>위험 요소와 남은 과제</h2><ul class="alts">{risks}</ul></section>'
 
 
 SHEET_BODY = {"problem": sheet_problem, "persona": sheet_persona, "journey": sheet_journey, "arch": sheet_arch, "risk": sheet_risk}
@@ -243,7 +243,7 @@ def sheet(c: dict, k: int) -> str:
     go = f'<a class="next" href="#{i}-{nxt[0]}"><div class="wrap"><small>다음 자료</small><b>{nxt[2]}</b></div></a>' if nxt else f'<a class="next" href="#{i}"><div class="wrap"><small>자료를 다 보셨습니다</small><b>{c["short"]} 이야기로 돌아가기</b></div></a>'
     return f"""<main class="view sheet {i} s-{key}" id="{i}-{key}" hidden>
   <div class="top"><div class="wrap"><p class="nm">{c["short"]} · {code}</p><h1>{title}</h1><p class="res">{d.get("line", what)}</p></div></div>
-  <div class="rail"><div class="wrap"><a class="up" href="#{i}"><span>{c["short"]} 이야기</span></a><nav class="toc tabs" aria-label="자세한 자료">{tabs}</nav></div></div>
+  <div class="rail"><div class="wrap"><a class="up" href="#{i}"><span>{c["short"]}</span></a><nav class="toc tabs" aria-label="자세한 자료">{tabs}</nav></div></div>
   <div class="wrap sb">{SHEET_BODY[key](d)}
     <p class="basis"><b>이 자료의 근거</b>{d["basis"]}</p><p class="srcs">{src}</p></div>
   {go}
@@ -270,19 +270,19 @@ def article(c: dict, nxt: dict) -> str:
     back = "".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in c["back"])
     i = c["id"]
     nav = "".join(f'<a href="#{i}-{s["code"].lower()}"><b>{s["code"]}</b><span>{STAGES[s["code"]][1]}</span></a>' for s in c["stages"])
-    nav += f'<a href="#{i}-got"><b>달라진 것</b></a><a href="#{i}-back"><b>고칠 점</b></a>'
+    nav += f'<a href="#{i}-got"><b>결과</b></a><a href="#{i}-back"><b>한계와 개선점</b></a>'
     body = "".join(stage(c, s, n) for n, s in enumerate(c["stages"], 1))
     face = award(c["poster"], long=True) if c["poster"] else shot(c)
     return f"""<main class="view story {i}" id="{i}" hidden>
   <div class="top"><div class="wrap"><div class="lead"><div><p class="nm">{c["name"]}</p><h1>{lines(c["headline"])}</h1><p class="res">{c["result"]}</p></div><div class="face">{face}</div></div>
     <dl class="facts">{facts}</dl></div></div>
-  <div class="rail"><div class="wrap"><a class="up" href="#projects" data-view="home">모든 프로젝트</a><nav class="toc" aria-label="이 이야기의 순서">{nav}</nav></div></div>
+  <div class="rail"><div class="wrap"><a class="up" href="#projects" data-view="home">모든 프로젝트</a><nav class="toc" aria-label="프로젝트 목차">{nav}</nav></div></div>
   <div class="wrap">{wbs(c)}{shelf(i)}</div>
   {body}
-  <section class="won" id="{i}-got"><div class="wrap"><p class="step">달라진 것</p><h2>{c["got_title"]}</h2><ul class="got">{got}</ul>{"".join(f"<p>{x}</p>" for x in c["got"])}</div></section>
-  <section class="stage wrap" id="{i}-back"><p class="step"><b class="cd ko">고칠 점</b></p><div><h2>{c["back_title"]}</h2><div class="back">{back}</div>
+  <section class="won" id="{i}-got"><div class="wrap"><p class="step">결과</p><h2>{c["got_title"]}</h2><ul class="got">{got}</ul>{"".join(f"<p>{x}</p>" for x in c["got"])}</div></section>
+  <section class="stage wrap" id="{i}-back"><p class="step"><b class="cd ko">한계와 개선점</b></p><div><h2>{c["back_title"]}</h2><div class="back">{back}</div>
     <div class="proof"><h3>직접 확인하기</h3><div class="btns">{links}</div><details><summary>근거가 된 기록</summary><ul>{src}</ul></details></div></div></section>
-  <a class="next {nxt["id"]}" href="#{nxt["id"]}" data-view="{nxt["id"]}"><div class="wrap"><small>다음 이야기 · {nxt["name"]}</small><b>{lines(nxt["headline"])}</b></div></a>
+  <a class="next {nxt["id"]}" href="#{nxt["id"]}" data-view="{nxt["id"]}"><div class="wrap"><small>다음 프로젝트 · {nxt["name"]}</small><b>{lines(nxt["headline"])}</b></div></a>
 </main>"""
 
 
@@ -311,7 +311,7 @@ def build() -> str:
 <meta property="og:description" content="{HERO["description"]}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zln02.github.io/">
-<meta property="og:image" content="https://zln02.github.io/og.jpg">
+<meta property="og:image" content="https://zln02.github.io/og.jpg?v=26-12b">
 <meta name="theme-color" content="#1d46f0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d46f0'/%3E%3Cpath d='M9 9h14l-9 7h9l-14 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
