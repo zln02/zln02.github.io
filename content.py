@@ -449,3 +449,17 @@ ABOUT = {
     "contact": "연락처",
     "mail": "wlsdud5035@gmail.com",
 }
+
+# 서브 프로젝트. 첫 화면 아래쪽에 한 줄로 보여 준다.
+SIDES = [
+    {
+        "img": "s-bnc",
+        "alt": "불나방클럽 첫 화면. 노을 진 바다를 배경으로 헤드폰을 쓴 사람과 곡 세 편이 보인다",
+        "name": "불나방클럽, 2026년 12월부터 진행 중",
+        "headline": "곡 3편의 플레이어와 포토북을 제공하는 음악 웹사이트",
+        "result": "6인 팀에서 <b>웹 개발과 AI 비주얼</b>을 담당합니다. 승인 후 공개되는 방명록과 익명 방문 집계를 서버리스 함수로 구현했습니다.",
+        "tech": "JavaScript, Three.js, Vercel Functions",
+        "link": "사이트 열기",
+        "url": "https://bulnabang-club.vercel.app/",
+    },
+]
