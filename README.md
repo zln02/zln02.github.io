@@ -13,6 +13,8 @@ LLM 에이전트, Python 백엔드, 시계열 예측 프로젝트 여섯 개를 
 
 [학교 AI 안내](https://zln02.github.io/#school) · [곁눈](https://zln02.github.io/#gyeotnun) · [병실 공기 관리](https://zln02.github.io/#sentinel) · [독감 4주 예보](https://zln02.github.io/#flu) · [AI-이음](https://zln02.github.io/#aiieum) · [교사 스튜디오](https://zln02.github.io/#studio)
 
+불나방클럽처럼 진행 중인 서브 프로젝트는 첫 화면 아래쪽에 따로 두었습니다.
+
 프로젝트마다 눌러서 들어가는 자료가 다섯 장씩 있습니다. 문제 정의서, 페르소나와 페인포인트, 고객 여정 지도, 시스템 아키텍처, 평가와 위험입니다. 설문이나 기록으로 확인한 것과 가정을 나눠 적었습니다.
 
 ## 고치는 방법

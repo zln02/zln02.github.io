@@ -7,7 +7,7 @@ import json
 import re
 from pathlib import Path
 
-from content import ABOUT, AWARDS, CASES, HERO, STAGES
+from content import ABOUT, AWARDS, CASES, HERO, STAGES, SIDES
 from sheets import DEEP, SHEETS
 
 ROOT = Path(__file__).resolve().parent
@@ -50,25 +50,24 @@ def forecast() -> str:
       <p class="fx" aria-hidden="true">{winters}</p></div>"""
 
 
+SHOT = {
+    "school": "업무 안내서 첫 화면. 하려는 일을 찾거나 종류별로 고른다",
+    "gyeotnun": "받은 문자를 붙여 넣고 확인하는 첫 화면",
+    "sentinel": "병실 네 곳의 기기와 간호사 자리를 위에서 본 그림",
+    "flu": "지금은 100명 중 35명, 4주 뒤에는 29명쯤이라고 보여 주는 예보 화면",
+    "aiieum": "대본 세 가지 중 하나를 고르고 미리 보는 제작 화면",
+    "studio": "교사 스튜디오로 만든 물질 분류 게임의 첫 화면",
+}
+
+
 def shot(c: dict) -> str:
-    """첫 화면 카드에 넣는 실제 화면."""
-    i = c["id"]
-    if i == "school":
-        return f'<div class="scr">{pic("school", 700, 970, "업무 안내서 첫 화면. 오늘은 어떤 일을 도와드릴까요라고 묻고, 받고 싶은 결과를 고르게 한다")}</div>'
-    if i == "gyeotnun":
-        return f'<div class="ph">{pic("gyeotnun-1", 585, 1200, "받은 문자를 붙여 넣는 첫 화면")}{pic("gyeotnun-2", 585, 1200, "문자 속 주소를 누르지 말라고 알려 주는 화면")}</div>'
-    if i == "sentinel":
-        return pic("ward", 1400, 775, "병실 네 곳의 기기와 간호사 자리를 위에서 본 그림")
-    if i == "flu":
-        return forecast()
-    if i == "aiieum":
-        return pic("aiieum", 560, 1175, "서비스로 만든 짧은 관광 영상이 휴대전화에 떠 있는 모습")
-    return f'<div class="gm">{pic("game-1", 1120, 630, "독도 퀴즈쇼 첫 화면")}{pic("game-2", 1120, 630, "물질을 나누는 로봇 공장 게임")}{pic("game-3", 1120, 630, "거북선 방탈출 게임")}</div>'
+    """완성된 화면. 어디에 나오든 16:9 전체 화면을 같은 틀에 넣는다."""
+    return f'<div class="mat">{pic("s-" + c["id"], 1280, 720, SHOT[c["id"]])}</div>'
 
 
-def award(p: dict, long: bool = False) -> str:
+def award(p: dict) -> str:
     """대회 포스터와 받은 상. 어디에 나오든 크기, 자리, 글자 모양이 같다. 포스터는 정사각형으로 위쪽만 보여 준다."""
-    return f'<img src="img/{p["img"]}.webp" width="840" height="840" alt="{p["alt"]}"><p class="aw"><b>{p["award"]}</b><span>{p["by" if long else "short"]}</span></p>'
+    return f'<img src="img/{p["img"]}.webp" width="840" height="840" alt="{p["alt"]}"><p class="aw"><b>{p["award"]}</b><span>{p["short"]}</span></p>'
 
 
 def lines(headline: str) -> str:
@@ -93,9 +92,14 @@ def evidence(e: dict) -> str:
 
 def card(c: dict) -> str:
     won = f'<b>{c["poster"]["award"]}</b>' if c["poster"] else ""
-    return f"""<a class="case {c["id"]}{"" if c["poster"] else " wide"}" href="#{c["id"]}" data-view="{c["id"]}">
-      <div class="txt"><p class="nm"><span>{c["name"]}</span>{won}</p><h3>{lines(c["headline"])}</h3><p class="res">{c["result"]}</p><span class="more">자세히 보기</span></div>
-      <div class="pic">{shot(c)}</div></a>"""
+    return f"""<a class="case {c["id"]}" href="#{c["id"]}" data-view="{c["id"]}">{shot(c)}
+      <div class="txt"><p class="nm"><span>{c["name"]}</span>{won}</p><h3>{lines(c["headline"])}</h3><p class="res">{c["result"]}</p><span class="more">자세히 보기</span></div></a>"""
+
+
+def side(p: dict) -> str:
+    """서브 프로젝트. 이 사이트 안에 자료가 없어 바깥 주소로 바로 보낸다."""
+    return f"""<a class="case side" href="{p["url"]}"><div class="mat">{pic(p["img"], 1280, 720, p["alt"])}</div>
+      <div class="txt"><p class="nm"><span>{p["name"]}</span></p><h3>{p["headline"]}</h3><p class="res">{p["result"]}</p><p class="tech">{p["tech"]}</p><span class="more">{p["link"]}</span></div></a>"""
 
 
 def tasks(rows: list, no: int) -> str:
@@ -272,7 +276,7 @@ def article(c: dict, nxt: dict) -> str:
     nav = "".join(f'<a href="#{i}-{s["code"].lower()}"><b>{s["code"]}</b><span>{STAGES[s["code"]][1]}</span></a>' for s in c["stages"])
     nav += f'<a href="#{i}-got"><b>결과</b></a><a href="#{i}-back"><b>한계와 개선점</b></a>'
     body = "".join(stage(c, s, n) for n, s in enumerate(c["stages"], 1))
-    face = award(c["poster"], long=True) if c["poster"] else shot(c)
+    face = shot(c) + (f'<p class="aw"><b>{c["poster"]["award"]}</b><span>{c["poster"]["by"]}</span></p>' if c["poster"] else "")
     return f"""<main class="view story {i}" id="{i}" hidden>
   <div class="top"><div class="wrap"><div class="lead"><div><p class="nm">{c["name"]}</p><h1>{lines(c["headline"])}</h1><p class="res">{c["result"]}</p></div><div class="face">{face}</div></div>
     <dl class="facts">{facts}</dl></div></div>
@@ -327,6 +331,7 @@ def build() -> str:
     {wall()}</div></section>
   <section class="path wrap"><h2>{HERO["steps_title"]}</h2><ol class="steps">{steps}</ol></section>
   <section class="wrap" id="projects"><h2 class="sr">프로젝트</h2><div class="grid">{cards}</div></section>
+  <section class="wrap extra"><h2>서브 프로젝트</h2>{"".join(side(p) for p in SIDES)}</section>
   <section class="wrap prize"><h2>받은 상</h2><ul class="awards">{awards}</ul></section>
   <section class="wrap about" id="about"><h2>{ABOUT["title"]}</h2><div>{"".join(f"<p>{x}</p>" for x in ABOUT["text"])}</div><dl class="mini">{facts}</dl></section>
   <section class="contact" id="contact"><div class="wrap"><h2>{ABOUT["contact"]}</h2><a class="mail" href="mailto:{ABOUT["mail"]}">{ABOUT["mail"]}</a><div class="btns"><a href="https://github.com/zln02">GitHub</a><a href="demo.html">이전 시연 모음</a></div></div></section>
