@@ -11,7 +11,7 @@ LLM 에이전트, Python 백엔드, 시계열 예측 프로젝트 여섯 개를 
 | DX 디지털 전환 | 설계와 구현. 채택한 방법과 제외한 방법 |
 | AX AI 전환 | AI 적용과 평가 |
 
-[학교 AI 안내](https://zln02.github.io/#school) · [곁눈](https://zln02.github.io/#gyeotnun) · [병실 공기 관리](https://zln02.github.io/#sentinel) · [독감 4주 예보](https://zln02.github.io/#flu) · [AI-이음](https://zln02.github.io/#aiieum) · [교사 스튜디오](https://zln02.github.io/#studio)
+[학교 AI 안내](https://zln02.github.io/#school) · [의심 문자 확인 서비스, 곁눈](https://zln02.github.io/#gyeotnun) · [병실 공기 관리](https://zln02.github.io/#sentinel) · [독감 4주 예보](https://zln02.github.io/#flu) · [관광 홍보 영상 제작 서비스, AI-이음](https://zln02.github.io/#aiieum) · [수업 자료 제작 AI 에이전트, 교사 스튜디오](https://zln02.github.io/#studio)
 
 불나방클럽처럼 진행 중인 서브 프로젝트는 첫 화면 아래쪽에 따로 두었습니다.
 
