@@ -30,14 +30,16 @@ const root = path.resolve(__dirname, ".."), types = { ".html": "text/html; chars
     await page.evaluate(() => document.querySelector('.smalls a[href="#flu"]').click()); assert.equal(await at(), "flu");
     await page.goBack(); assert.equal(await at(), "home"); assert.ok(Math.abs(await page.evaluate(() => scrollY) - 900) < 3);
     // 예전 서류에 적힌 주소도 열린다
-    for (const [h, v] of Object.entries({ "studio-full": "studio", "gyeotnun-got": "gyeotnun", "aiieum-brief": "aiieum", "flu-ax": "flu", "school-risk": "school", "pick-studio": "studio", plans: "home", work: "home", s6: "gyeotnun", s10: "aiieum", "없는주소": "home" })) { await open(h); assert.equal(await at(), v, h); }
+    for (const [h, v] of Object.entries({ "studio-full": "studio", "gyeotnun-got": "gyeotnun", "aiieum-brief": "aiieum", "flu-ax": "flu", "school-risk": "school", "pick-studio": "studio", work: "home", s6: "gyeotnun", s10: "aiieum", "없는주소": "home" })) { await open(h); assert.equal(await at(), v, h); }
     await open("s7"); await page.waitForURL(/demo\.html#s7/);
+    // 프로필의 기획서 링크(#plans)는 PDF로 간다
+    const other = await browser.newPage(), pdf = other.waitForRequest(/plans\.pdf$/); other.goto(base + "#plans").catch(() => {}); await pdf; await other.close();
     // 네 가지 너비에서 가로로 넘치지 않는다
     for (const width of [1440, 1024, 768, 360]) {
       await page.setViewportSize({ width, height: 800 });
       for (const id of ["home", ...all]) { await open(id); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${id} ${width}px 넘침`); }
     }
     assert.deepEqual(errors, []);
-    console.log("통과: 프로젝트 6개, 예전 주소 12개, 너비 4가지");
+    console.log("통과: 프로젝트 6개, 예전 주소 11개와 기획서, 너비 4가지");
   } finally { await browser.close(); server.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });
