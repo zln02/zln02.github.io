@@ -159,7 +159,7 @@ async function startReplay() {
   const local = document.getElementById("offline-replay");
   const replay = async () => {
     if (location.protocol === "file:" && local) return JSON.parse(local.textContent);
-    const response = await fetch("./quality-replay.json");
+    const response = await fetch("demo/quality-replay.json");
     if (!response.ok) throw new Error("replay unavailable");
     return response.json();
   };

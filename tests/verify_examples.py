@@ -8,7 +8,7 @@ import sys
 from collections import Counter, deque
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def require(ok, label):
@@ -77,7 +77,7 @@ def main():
     parser.add_argument("--survey", type=Path, help="교사 스튜디오의 survey-synthetic.csv 경로")
     args = parser.parse_args()
     check_survey((ROOT / "demo.html").read_text(encoding="utf-8"), args.survey)
-    check_requests(json.loads((ROOT / "quality-replay.json").read_text(encoding="utf-8")))
+    check_requests(json.loads((ROOT / "demo/quality-replay.json").read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

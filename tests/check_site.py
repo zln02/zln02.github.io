@@ -1,4 +1,4 @@
-"""배포 전 검사. python3 check_site.py 로 실행한다.
+"""배포 전 검사. python3 tests/check_site.py 로 실행한다.
 
 첫 화면(index.html)과 예전 시연 모음(demo.html)을 함께 본다.
 
@@ -30,7 +30,7 @@ FACTS = {
     "이미지": ("83건/88건",),
     "영상": ("69건/69건",),
 }
-REPLAY = "quality-replay.json"
+REPLAY = "demo/quality-replay.json"
 
 
 class Page(HTMLParser):
@@ -188,9 +188,10 @@ def main(index):
 
 
 def check_home(index):
-    """첫 화면. 글과 만든 결과가 같은지, 링크와 근거가 빠지지 않았는지 본다."""
+    """첫 화면과 프로젝트 페이지. 글과 만든 결과가 같은지, 링크와 근거가 빠지지 않았는지 본다."""
+    sys.path.insert(0, str(index.parent / "src"))
     from build import build
-    from content import CASES, STAGES
+    from projects import MAIN, PROJECTS
 
     root, html = index.parent, index.read_text(encoding="utf-8")
     page = Page()
@@ -198,21 +199,17 @@ def check_home(index):
     page.source(Path(index.name), html)
     page.files.discard(Path(REPLAY))
     if html != build():
-        page.errors.append("content.py 와 index.html 이 다름. python3 build.py 를 실행하세요")
+        page.errors.append("projects.py 와 index.html 이 다름. python3 src/build.py 를 실행하세요")
     page.errors += [f"id 중복: {k}" for k, n in page.ids.items() if n > 1]
     page.errors += [f"{kind} 대상 없음: {t}" for kind, t in page.targets if t not in page.ids]
     page.errors += [f"로컬 파일 없음: {f}" for f in page.files if not (root / str(f).split("#")[0]).is_file()]
-    page.errors += [f"{c['id']}: 회고나 근거가 비었음" for c in CASES if len(c["back"]) < 3 or not c["sources"]]
-    for c in CASES:
-        if [x["code"] for x in c["stages"]] != list(STAGES):
-            page.errors.append(f"{c['id']}: BX, CX, DX, AX 순서가 아님")
-        bars = [b for x in c["stages"] for b in (x["bar"] if isinstance(x["bar"], list) else [x["bar"]])]
-        if any(not 0 <= a < z <= 100 for a, z in bars):
-            page.errors.append(f"{c['id']}: 기간 막대가 0~100 을 벗어남")
+    for p in PROJECTS:
+        if not p["limit"] or not p["work"]:
+            page.errors.append(f"{p['id']}: 직접 한 일이나 한계가 비었음")
+        page.errors += [f"{p['id']}: 한 일이나 결과가 비었음 - {w[0]}" for w in p["work"] if not w[2] or not w[3]]
     demo = set(re.findall(r'\bid="([^"]+)"', (root / "demo.html").read_text(encoding="utf-8")))
     page.errors += [f"demo.html 에 없는 자리: #{t}" for t in re.findall(r'demo\.html#([\w-]+)', html) if t not in demo]
-    from work import order
-    print(f"첫 화면: 대표작 {len(order)}개 · 구작 포함 {len(CASES)}개 · 참조 파일 {len(page.files)}개")
+    print(f"첫 화면: 대표 {len(MAIN)}개 · 전체 {len(PROJECTS)}개 · 참조 파일 {len(page.files)}개")
     for error in page.errors:
         print("오류:", error)
     print("실패" if page.errors else "통과")
@@ -221,7 +218,7 @@ def check_home(index):
 
 if __name__ == "__main__":
     try:
-        here = Path(__file__).resolve().parent
+        here = Path(__file__).resolve().parent.parent
         sys.exit(check_home(here / "index.html") | main(here / "demo.html"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         sys.exit(f"오류: {exc}")
