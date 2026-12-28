@@ -3,9 +3,10 @@
   const views = [...document.querySelectorAll(".view")], title = document.title;
   const old = document.body.dataset.old.split(" ");
   // 예전 서류에 적힌 주소가 끊기지 않게 새 자리로 보낸다
-  const moved = { "": "home", s0: "home", work: "projects", more: "projects", plans: "projects", s5: "studio", s6: "gyeotnun", s10: "aiieum", s13: "about", contact: "about" };
+  const moved = { "": "home", s0: "home", work: "projects", more: "projects", s5: "studio", s6: "gyeotnun", s10: "aiieum", s13: "about", contact: "about" };
   function place(hash) {
     let h = decodeURIComponent(hash.replace("#", ""));
+    if (h === "plans") return "plans.pdf"; // 프로필의 기획서 링크
     h = h in moved ? moved[h] : h.replace(/^pick-/, "");
     let el = document.getElementById(h);
     // #studio-full, #gyeotnun-brief 처럼 나뉘어 있던 화면은 그 프로젝트의 한 페이지로 보낸다
