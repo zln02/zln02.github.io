@@ -1,29 +1,47 @@
-# zln02 포트폴리오
+# 박진영 · AI 서비스 개발자
 
-[**사이트 열기**](https://zln02.github.io/)
+AI가 만든 결과를 어디까지 코드로 검사하고, 언제 사람이 확인할지 설계합니다.
 
-LLM 에이전트, Python 백엔드, 시계열 예측 프로젝트 여섯 개를 문제 정의, 사용자 조사, 구현, 평가 순서로 정리한 포트폴리오입니다.
+[**포트폴리오 열기**](https://zln02.github.io/)　·　[공통 PDF 4쪽](https://zln02.github.io/portfolio.pdf)　·　[기획서 3편](https://zln02.github.io/#plans)
 
-| 단계 | 내용 |
-| --- | --- |
-| BX 브랜드 경험 | 문제 정의 |
-| CX 고객 경험 | 사용자 조사 |
-| DX 디지털 전환 | 설계와 구현. 채택한 방법과 제외한 방법 |
-| AX AI 전환 | AI 적용과 평가 |
+<p><a href="https://zln02.github.io/#studio"><img src="img/portfolio/studio.png" width="32%" alt="교사 스튜디오에서 만든 태양계 퀴즈"></a> <a href="https://zln02.github.io/#gyeotnun"><img src="img/portfolio/gyeotnun.png" width="32%" alt="곁눈 팀 서버의 문자별 응답 시간 비교"></a> <a href="https://zln02.github.io/#aiieum"><img src="img/portfolio/aiieum.png" width="32%" alt="AI-이음 팀 영상에 재구성한 유료 제작 승인 절차"></a></p>
 
-[학교 AI 안내](https://zln02.github.io/#school) · [의심 문자 확인 서비스, 곁눈](https://zln02.github.io/#gyeotnun) · [병실 공기 관리](https://zln02.github.io/#sentinel) · [독감 4주 예보](https://zln02.github.io/#flu) · [관광 홍보 영상 제작 서비스, AI-이음](https://zln02.github.io/#aiieum) · [수업 자료 제작 AI 에이전트, 교사 스튜디오](https://zln02.github.io/#studio)
+### 수업 자료 제작 도구 · [교사 스튜디오](https://zln02.github.io/#studio)
 
-불나방클럽처럼 진행 중인 서브 프로젝트는 첫 화면 아래쪽에 따로 두었습니다.
+**개인 기획·개발**　AI가 퀴즈를 기획하면 검증한 부품을 조립해 인터넷 없이 열리는 게임 파일을 만듭니다. 브라우저 검사 환경에서는 결과 화면까지 진행해 오류와 글자 잘림을 확인합니다.
 
-프로젝트마다 눌러서 들어가는 자료가 다섯 장씩 있습니다. 문제 정의서, 페르소나와 페인포인트, 고객 여정 지도, 시스템 아키텍처, 평가와 위험입니다. 설문이나 기록으로 확인한 것과 가정을 나눠 적었습니다.
+[게임 시연](https://zln02.github.io/demo.html#s5) · [기획서](https://zln02.github.io/#studio-brief) · [검사 코드](https://github.com/zln02/teacher-studio/blob/main/skills/teacher-game/scripts/check_game.py#L363-L430)
 
-## 고치는 방법
+### 의심 문자 확인 서비스 · [곁눈](https://zln02.github.io/#gyeotnun)
 
-프로젝트 글은 `content.py`, 자세한 자료는 `sheets.py`, 뼈대는 `build.py`, 모양은 `site.css`, 움직임은 `site.js`에 있습니다. 고친 뒤 아래를 실행합니다. Python 3만 있으면 됩니다.
+**6인 팀에서 서버 개발·배포·평가**　문자와 사진에서 확인할 내용을 질문으로 알려 주는 서비스입니다. AI가 응답하지 못해 기본 질문만 반복되던 장애를 발견하고 경고 기준을 정했습니다. 여러 요청을 동시에 처리하도록 서버도 바꿨습니다.
+
+[경고 조건 실험](https://zln02.github.io/demo.html#replay) · [기획서](https://zln02.github.io/#gyeotnun-brief) · [팀 서버 시험](https://zln02.github.io/#gyeotnun-got) · [저장소](https://github.com/zln02/gyeotnun)
+
+### 관광 홍보 영상 제작 서비스 · [AI-이음](https://zln02.github.io/#aiieum)
+
+**3인 팀에서 제작 단계 연결·서버 운영·결과 분석**　팀은 홍보 담당자가 영상 제작 전에 대본을 검토하도록 순서를 정했습니다. 저는 사실관계와 사용 권리, AI 제작 표시를 확인한 대본만 유료 제작 대기열에 넣도록 구현했습니다.
+
+[영상 예시](https://zln02.github.io/demo.html#s11) · [기획서](https://zln02.github.io/#aiieum-brief) · [현장 시험](https://zln02.github.io/#aiieum-got) · [기획 당시 공개 안내](https://github.com/zln02/ai-ieum-site)
+
+<details>
+<summary><strong>이전 프로젝트와 기술 자료</strong></summary>
+
+이전에 제출한 문서의 주소도 열립니다. [학교 AI 안내](https://zln02.github.io/#school) · [병실 공기 관리 시제품](https://zln02.github.io/#sentinel) · [독감 4주 예보](https://zln02.github.io/#flu)
+
+각 프로젝트의 기획서에서 문제 정의, 사용자 이해, 설계와 구현, AI 적용과 평가를 읽을 수 있습니다. 사용자 조사에서 확인한 사실과 가정, 시험 조건과 한계를 구분했습니다.
+
+</details>
+
+<details>
+<summary><strong>사이트 편집과 로컬 실행</strong></summary>
+
+첫 화면과 작품 요약은 `work.py`와 `layout.py`, 개발 과정은 `content.py`, 한 쪽 기획서는 `briefs.py`와 `plans_other.py`, 설계 자료는 `sheets.py`에서 관리합니다. `build.py`로 사이트를 다시 만든 뒤 링크와 표시 상태를 확인합니다.
 
 ```sh
-python3 build.py        # index.html 다시 만들기
-python3 check_site.py   # 링크, 파일, 근거, 공개하면 안 되는 말 검사
+python3 build.py
+python3 check_site.py
+python3 verify_examples.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
@@ -34,3 +52,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 상 이름은 `award()` 한 곳에서 만듭니다. 어느 화면에서나 크기와 자리가 같습니다.
 - `clip/`은 실제 화면을 녹화한 짧은 영상입니다. 보이면 한 번 재생하고 멈춥니다. 움직임을 줄이도록 설정한 컴퓨터에서는 단추를 눌러야 재생됩니다.
 - `data/flu-line.json`은 독감 그래프의 값입니다. [예보 저장소](https://github.com/zln02/urban-immune-system)의 채점 기록에서 옮겼습니다.
+
+</details>
+
+화면 구성은 `visual.py`와 `image.css`, 시연 동작은 `interact.js`에서 관리합니다. Playwright와 Chromium이 설치된 환경에서 `node tests/home.cjs`로 대표작 순서, 본문 이동, 이전 주소와 모바일 화면을 확인할 수 있습니다.

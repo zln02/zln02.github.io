@@ -156,9 +156,14 @@ function setUpReport() {
 }
 setUpReport();
 async function startReplay() {
-  const response = await fetch("./quality-replay.json");
-  if (!response.ok) throw new Error("replay unavailable");
-  const { policy, scenarios } = await response.json();
+  const local = document.getElementById("offline-replay");
+  const replay = async () => {
+    if (location.protocol === "file:" && local) return JSON.parse(local.textContent);
+    const response = await fetch("./quality-replay.json");
+    if (!response.ok) throw new Error("replay unavailable");
+    return response.json();
+  };
+  const { policy, scenarios } = await replay();
   const controls = all("[data-case]"),
     slider = get("run-step"),
     rows = all(".run-stats>div");

@@ -15,7 +15,7 @@ const path = require("path"),
     }
     if (f === root) f += "/index.html";
     if (
-      path.dirname(f) !== root ||
+      (path.dirname(f) !== root && f !== path.join(root, "fonts", "pretendard.woff2")) ||
       path.basename(f).startsWith(".") ||
       !fs.existsSync(f) ||
       !fs.statSync(f).isFile()
@@ -163,7 +163,8 @@ const path = require("path"),
     assert.equal(placement.length, 0);
     await viewport(390, 844);
     await click(".primary");
-    assert.equal(await page.evaluate(() => location.hash), "#s7");
+    assert.equal(await page.evaluate(() => location.hash), "#s5");
+    assert.deepEqual(await page.locator("#items .feature").evaluateAll(nodes => nodes.map(a => a.hash)), ["#s5", "#s6", "#s10"]);
     await click('.actions [href="#report"]');
     assert.equal(await page.evaluate(() => location.hash), "#report");
     for (const kind of ["graph", "text", "clean"]) {

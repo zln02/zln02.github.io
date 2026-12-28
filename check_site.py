@@ -50,6 +50,10 @@ class Page(HTMLParser):
         if ref.scheme or ref.netloc:
             return
         path = unquote(ref.path)
+        if path in ("/", "./", "index.html", "./index.html", "/index.html") and getattr(self,"is_demo",False):
+            if ref.fragment:
+                self.targets.add(("홈 링크", unquote(ref.fragment)))
+            return
         if path in ("", "/", "./", "index.html", "./index.html", "/index.html"):
             if ref.fragment:
                 self.targets.add(("링크", unquote(ref.fragment)))
@@ -137,6 +141,7 @@ def main(index):
     root = index.parent.resolve()
     html = index.read_text(encoding="utf-8")
     page = Page()
+    page.is_demo = index.name=="demo.html"
     page.feed(html)
     page.close()
     page.source(Path(index.name), html)
@@ -145,8 +150,11 @@ def main(index):
             page.errors.append(f"id 중복 {count}곳: {target}")
     for target in sorted(REQUIRED - page.ids.keys()):
         page.errors.append(f"기존 주소 누락: #{target}")
+    home = Page()
+    home.feed((root/"index.html").read_text(encoding="utf-8"))
+    home.close()
     for kind, target in sorted(page.targets):
-        if target not in page.ids:
+        if target not in (home.ids if kind == "홈 링크" else page.ids):
             page.errors.append(f"{kind} 대상 없음: {target}")
 
     # 분리한 스타일과 스크립트 안의 파일 경로도 따라간다.
@@ -203,7 +211,8 @@ def check_home(index):
             page.errors.append(f"{c['id']}: 기간 막대가 0~100 을 벗어남")
     demo = set(re.findall(r'\bid="([^"]+)"', (root / "demo.html").read_text(encoding="utf-8")))
     page.errors += [f"demo.html 에 없는 자리: #{t}" for t in re.findall(r'demo\.html#([\w-]+)', html) if t not in demo]
-    print(f"첫 화면: 프로젝트 {len(CASES)}개 · 참조 파일 {len(page.files)}개")
+    from work import order
+    print(f"첫 화면: 대표작 {len(order)}개 · 구작 포함 {len(CASES)}개 · 참조 파일 {len(page.files)}개")
     for error in page.errors:
         print("오류:", error)
     print("실패" if page.errors else "통과")

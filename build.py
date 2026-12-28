@@ -7,8 +7,11 @@ import json
 import re
 from pathlib import Path
 
-from content import ABOUT, AWARDS, CASES, HERO, STAGES, SIDES
+from content import ABOUT, AWARDS, CASES, HERO, STAGES, SIDES, FEATURES
 from sheets import DEEP, SHEETS
+from briefs import PLANS
+from layout import cover,passage,order
+from visual import scene
 
 ROOT = Path(__file__).resolve().parent
 BY_ID = {c["id"]: c for c in CASES}
@@ -24,7 +27,7 @@ def pic(name: str, w: int, h: int, alt: str = "") -> str:
 
 
 # 같은 모델에서 '교사 스튜디오를 쓴 점수 - 쓰지 않은 점수' (5점 만점, 2026-11-20 평가)
-SCORES = [("가정통신문", 1.38), ("처음 보는 요청", 1.0), ("복습 게임", 0.62), ("홍보 발표자료", 0.25),
+SCORES = [("가정통신문", 1.38), ("역할 정하기", 1.0), ("복습 게임", 0.62), ("홍보 발표자료", 0.25),
           ("수학 프로그램", -0.25), ("수업 발표자료", -0.38), ("공공 발표자료", -0.38), ("안내문 PDF", -0.5)]  # fmt: skip
 
 
@@ -37,15 +40,15 @@ def scores() -> str:
 
 
 def forecast() -> str:
-    """독감 실제 값(면)과 4주 전에 한 예측(선). 자료는 예보 저장소의 채점 기록이다."""
+    """독감 실제 값(면)과 과거 자료로 재현한 4주 뒤 예측(선). 자료는 예보 저장소의 채점 기록이다."""
     rows = json.loads((ROOT / "data/flu-line.json").read_text(encoding="utf-8"))["rows"]
     top, n = 70, len(rows) - 1
     line = [" ".join(f"{k / n * 1000:.1f},{300 - r[col] / top * 300:.1f}" for k, r in enumerate(rows)) for col in (1, 2)]
     winters = "".join(
         f'<span style="left:{next(k for k, r in enumerate(rows) if r[0] >= f"{y}-12-15" or k == n) / n * 100:.1f}%">{y}년<br>겨울</span>' for y in (2023, 2024, 2025)
     )
-    return f"""<div class="fc" role="img" aria-label="2023년 7월부터 2026년 12월까지 매주 독감 양성률. 4주 전에 한 예측이 실제 값의 오르내림을 따라간다. 2024년 겨울의 가장 높은 봉우리는 예측이 더 낮았다.">
-      <p class="fk"><span class="k1">실제</span><span class="k2">4주 전에 한 예측</span></p>
+    return f"""<div class="fc" role="img" aria-label="2023년 7월부터 2026년 12월까지 매주 독감 양성률. 과거 자료로 재현한 4주 뒤 예측과 실제 값의 비교. 2024년 겨울의 가장 높은 봉우리는 예측이 더 낮았다.">
+      <p class="fk"><span class="k1">실제</span><span class="k2">과거 자료로 재현한 4주 뒤 예측</span></p>
       <div class="fp"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,300 {line[0]} 1000,300"/><polyline points="{line[1]}" vector-effect="non-scaling-stroke"/></svg></div>
       <p class="fx" aria-hidden="true">{winters}</p></div>"""
 
@@ -63,11 +66,6 @@ SHOT = {
 def shot(c: dict) -> str:
     """완성된 화면. 어디에 나오든 16:9 전체 화면을 같은 틀에 넣는다."""
     return f'<div class="mat">{pic("s-" + c["id"], 1280, 720, SHOT[c["id"]])}</div>'
-
-
-def award(p: dict) -> str:
-    """대회 포스터와 받은 상. 어디에 나오든 크기, 자리, 글자 모양이 같다. 포스터는 정사각형으로 위쪽만 보여 준다."""
-    return f'<img src="img/{p["img"]}.webp" width="840" height="840" alt="{p["alt"]}"><p class="aw"><b>{p["award"]}</b><span>{p["short"]}</span></p>'
 
 
 def lines(headline: str) -> str:
@@ -125,7 +123,7 @@ def wbs(c: dict) -> str:
     for s in c["stages"]:
         bars = s["bar"] if isinstance(s["bar"], list) else [s["bar"]]
         track = "".join(f'<i style="left:{a}%;width:{b - a}%"></i>' for a, b in bars)
-        rows += f'<li><a href="#{c["id"]}-{s["code"].lower()}"><b class="cd">{s["code"]}</b><span class="g">{s["gist"]}<small>{STAGES[s["code"]][1]}</small></span><span class="trk" aria-hidden="true">{track}</span></a></li>'
+        rows += f'<li><a href="#{c["id"]}-{s["code"].lower()}"><b class="cd"><i>{s["code"]}</i>{STAGES[s["code"]][1]}</b><span class="g">{s["gist"]}</span><span class="trk" aria-hidden="true">{track}</span></a></li>'
     a, z = c["span"]
     return f'<section class="wbs" aria-label="한눈에 보는 과정"><div class="wh"><h2>한눈에 보는 과정</h2><p><span>{a}</span><span>{z}</span></p></div><ol>{rows}</ol></section>'
 
@@ -160,8 +158,8 @@ def deeper(i: str, code: str) -> str:
 
 def shelf(i: str) -> str:
     """자세한 자료 다섯 장. 프로젝트마다 이름과 순서가 같다."""
-    items = "".join(f'<li><a href="#{i}-{key}"><small>{code}</small><b>{title}</b><span>{what}</span></a></li>' for key, code, title, what in SHEETS)
-    return f'<section class="shelf"><h2>상세 자료</h2><p>프로젝트마다 같은 순서로 정리했습니다.</p><ul>{items}</ul></section>'
+    items = "".join(f'<li><a href="#{i}-{key}"><small>{code} · {STAGES[code][1]}</small><b>{title}</b><span>{what}</span></a></li>' for key, code, title, what in SHEETS)
+    return f'<section class="shelf"><h2>상세 자료</h2><ul>{items}</ul></section>'
 
 
 HAIR = {
@@ -246,7 +244,7 @@ def sheet(c: dict, k: int) -> str:
     nxt = SHEETS[k + 1] if k + 1 < len(SHEETS) else None
     go = f'<a class="next" href="#{i}-{nxt[0]}"><div class="wrap"><small>다음 자료</small><b>{nxt[2]}</b></div></a>' if nxt else f'<a class="next" href="#{i}"><div class="wrap"><small>자료를 다 보셨습니다</small><b>{c["short"]} 이야기로 돌아가기</b></div></a>'
     return f"""<main class="view sheet {i} s-{key}" id="{i}-{key}" hidden>
-  <div class="top"><div class="wrap"><p class="nm">{c["short"]} · {code}</p><h1>{title}</h1><p class="res">{d.get("line", what)}</p></div></div>
+  <div class="top"><div class="wrap"><p class="nm">{c["short"]} · {code} {STAGES[code][1]}</p><h1>{title}</h1><p class="res">{d.get("line", what)}</p></div></div>
   <div class="rail"><div class="wrap"><a class="up" href="#{i}"><span>{c["short"]}</span></a><nav class="toc tabs" aria-label="자세한 자료">{tabs}</nav></div></div>
   <div class="wrap sb">{SHEET_BODY[key](d)}
     <p class="basis"><b>이 자료의 근거</b>{d["basis"]}</p><p class="srcs">{src}</p></div>
@@ -261,9 +259,9 @@ def stage(c: dict, s: dict, no: int) -> str:
     html += f'<ol class="flow n{len(s["flow"])}">{flow}</ol>' if flow else ""
     html += clip(s["clip"]) if "clip" in s else ""
     html += picks(s["picks"]) if "picks" in s else ""
-    html += {"scores": scores, "forecast": lambda: f'<div class="fig"><p class="cap">검사받은 100명 중 독감인 사람</p>{forecast()}</div>'}[s["extra"]]() if "extra" in s else ""
+    html += {"scores": scores, "forecast": lambda: f'<div class="fig"><p class="cap">주간 독감 검사 양성률(%) · 최근 구간</p>{forecast()}</div>'}[s["extra"]]() if "extra" in s else ""
     html += evidence(s["data"]) if "data" in s else ""
-    return f'<section id="{c["id"]}-{code.lower()}" class="stage wrap"><div class="step"><b class="cd">{code}</b><span>{question}</span>{deeper(c["id"], code)}</div><div><h2>{s["title"]}</h2>{html}</div></section>'
+    return f'<section id="{c["id"]}-{code.lower()}" class="stage wrap"><div class="step"><b class="cd"><i>{code}</i>{question}</b>{deeper(c["id"], code)}</div><div><h2>{s["title"]}</h2>{html}</div></section>'
 
 
 def article(c: dict, nxt: dict) -> str:
@@ -273,36 +271,94 @@ def article(c: dict, nxt: dict) -> str:
     src = "".join(f'<li><a href="{u}">{t}</a></li>' for t, u in c["sources"])
     back = "".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t, d in c["back"])
     i = c["id"]
-    nav = "".join(f'<a href="#{i}-{s["code"].lower()}"><b>{s["code"]}</b><span>{STAGES[s["code"]][1]}</span></a>' for s in c["stages"])
+    nav = "".join(f'<a href="#{i}-{s["code"].lower()}"><b><i>{s["code"]}</i>{STAGES[s["code"]][1]}</b></a>' for s in c["stages"])
     nav += f'<a href="#{i}-got"><b>결과</b></a><a href="#{i}-back"><b>한계와 개선점</b></a>'
     body = "".join(stage(c, s, n) for n, s in enumerate(c["stages"], 1))
-    face = shot(c) + (f'<p class="aw"><b>{c["poster"]["award"]}</b><span>{c["poster"]["by"]}</span></p>' if c["poster"] else "")
+    face = shot(c) + ('<p class="sub19">화면은 별도로 개발한 개인 앱입니다. 속도는 팀 서버에서 측정했습니다.</p>' if i=="gyeotnun" else "") + (f'<p class="aw"><b>{c["poster"]["award"]}</b><span>{c["poster"]["by"]}</span></p>' if c["poster"] else "")
     return f"""<main class="view story {i}" id="{i}" hidden>
   <div class="top"><div class="wrap"><div class="lead"><div><p class="nm">{c["name"]}</p><h1>{lines(c["headline"])}</h1><p class="res">{c["result"]}</p></div><div class="face">{face}</div></div>
-    <dl class="facts">{facts}</dl></div></div>
-  <div class="rail"><div class="wrap"><a class="up" href="#projects" data-view="home">모든 프로젝트</a><nav class="toc" aria-label="프로젝트 목차">{nav}</nav></div></div>
+    <dl class="facts">{facts}</dl><div class="direct">{plan_link(i)}<a href="#{i}-got">결과와 한계 ↓</a><a href="#{i}-arch">설계도 보기</a><a href="{c["links"][0][1]}">{c["links"][0][0]} ↗</a></div></div></div>
+  <div class="rail"><div class="wrap"><a class="up" href="#{i if i in order else 'projects'}">{'사례 요약' if i in order else '대표작'}</a><nav class="toc" aria-label="프로젝트 목차">{nav}</nav></div></div>
   <div class="wrap">{wbs(c)}{shelf(i)}</div>
   {body}
-  <section class="won" id="{i}-got"><div class="wrap"><p class="step">결과</p><h2>{c["got_title"]}</h2><ul class="got">{got}</ul>{"".join(f"<p>{x}</p>" for x in c["got"])}</div></section>
+  <section class="won" id="{i}-got"><div class="wrap"><p class="step">결과</p><h2>{c["got_title"]}</h2><ul class="got">{got}</ul>{"".join(f"<p>{x}</p>" for x in c["got"])}{proof(i,c)}</div></section>
   <section class="stage wrap" id="{i}-back"><p class="step"><b class="cd ko">한계와 개선점</b></p><div><h2>{c["back_title"]}</h2><div class="back">{back}</div>
     <div class="proof"><h3>직접 확인하기</h3><div class="btns">{links}</div><details><summary>근거가 된 기록</summary><ul>{src}</ul></details></div></div></section>
   <a class="next {nxt["id"]}" href="#{nxt["id"]}" data-view="{nxt["id"]}"><div class="wrap"><small>다음 프로젝트 · {nxt["name"]}</small><b>{lines(nxt["headline"])}</b></div></a>
 </main>"""
 
 
-def wall() -> str:
-    items = "".join(f'<li><a href="#{i}">{award(BY_ID[i]["poster"])}</a></li>' for i in HERO["wall"])
-    return f'<ul class="wall">{items}</ul>'
+def plan_link(key: str) -> str:
+    return f'<a href="#{key}-brief" aria-label="{BY_ID[key]["name"]} 기획서 읽기"><svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" width="16" height="17"><path d="M3 1.5h9l5 5V20H3zM12 2v5h5M6 11h8m-8 4h6"/></svg>기획서 읽기</a>'
+
+
+READ = {
+  'studio': ('교사용 수업 자료 제작 도구', 'AI가 만든 수업 자료가 열리지 않아 기획만 AI에 맡기고, 파일 조립과 실행 검사를 코드로 자동화했습니다.', '자료 16개씩을 검사해 찾은 문제 합계', '일반 AI','스튜디오','빈칸·글자 넘침 등 한 자료에서 여러 건 집계','과제별 검사표','Python · JavaScript'),
+  'flu': ('독감 검사 양성률 예측 모델', '한 달 뒤 유행을 예측하려고 매 시즌이 시작되기 전 자료로만 세 모델을 학습시켜 오차를 비교했습니다.', '4주 뒤 양성률의 평균 절대 오차', '이번 주 값 유지','선택한 모델','과거 11시즌 · 예측 <b>511건</b> · %p는 두 비율의 차이','모델별 수치','Python · scikit-learn'),
+  'gyeotnun': ('의심 문자 확인 서비스', '문자 요청이 몰리면 답이 늦어졌습니다. 서버가 AI의 답을 기다리는 동안 다른 요청도 처리하게 했습니다.', '동시 요청 3건 중 마지막 응답까지', '서버 변경 전','변경 후','팀 서버 시험 기록 · 세 응답 중 가장 긴 시간','시험 기록','FastAPI · PostgreSQL'),
+}
+
+def proof(i,c):
+    if i=='aiieum':
+        return '<a class="eproof" href="https://github.com/zln02/zln02.github.io/blob/main/sheets.py#L356-L368">현장 시험 요약 ↗</a>'
+    if i=='school':
+        return '<a class="eproof" href="https://github.com/zln02/noan-ai/blob/main/docs/ux/readability-2026-11.md#L10">안내 그림 점검 기록 ↗</a>'
+    if i not in READ:
+        return ''
+    label=READ[i][-2]
+    href=c['sources'][0][1]
+    return f'<a class="eproof" href="{href}">{label} 보기 ↗</a>'
+
+def brief_image(i,c):
+    if i not in order: return shot(c)
+    caption={'aiieum':'유료 제작 승인 절차를 나타낸 예시','studio':'요청 예시와 생성한 게임의 실제 화면','gyeotnun':'팀 서버 시험 · 문자 세 건 동시 요청'}[i]
+    return '<div>'+scene(i,printmode=True)+'<p class="imgnote">'+caption+'</p></div>'
+
+def project_brief(c: dict, no: int) -> str:
+    i = c['id']
+    d = PLANS[i]
+    parts = ''.join(
+        f'<section><h2><b>{code}</b>{stage[1]}</h2><p>{d[code.lower()]}</p></section>'
+        for code,stage in STAGES.items()
+    )
+    links = ''.join(f'<a href="#{i}-{key}">{title}</a>' for key,_,title,_ in SHEETS)
+    return f"""<main id="{i}-brief" class="view brief {i}" hidden>
+    <div class="brief-tools"><a href="#plans">← 기획서 모음</a><a href="#{i}">프로젝트 상세</a><button type="button" data-print>인쇄 · PDF 저장</button></div>
+    <article class="page">
+      <header><a href="#{i}">{(FEATURES[i]['title'] if i in order else c['short'])}</a><span>프로젝트 기획서{'　/　0'+str(no) if no<=3 else ''}</span></header>
+      <h1>{d['title']}</h1><p class="purpose">{d['goal']}</p>
+      <div class="spec">{brief_image(i,c)}
+        <dl><dt>대상</dt><dd>{d['user']}</dd><dt>맡은 일</dt><dd>{d['role']}</dd><dt>기간</dt><dd>{dict(c['facts'])['기간']}</dd></dl>
+      </div>
+      <div class="reasoning">{parts}</div>
+      <div class="outcome"><h2>검증 결과</h2><div><p>{d['result']}</p>{proof(i,c)}</div></div>
+      <p class="openq"><b>한계와 다음 검증</b>　{d['next']}</p>
+      <footer><span>박진영　·　{(FEATURES[i]['title'] if i in order else c['short'])}</span><a href="#{i}">프로젝트 상세 보기 →</a></footer>
+    </article>
+    <nav aria-label="기획서 관련 자료" class="library-links"><h2>근거와 설계 자료</h2>{links}<a href="#{i}-got">결과와 한계</a></nav>
+    </main>"""
+
+
+def collection() -> str:
+    items = ''
+    for c in CASES:
+        if c["id"] not in order:continue
+        i = c['id']
+        items += f"""<a class="book {i}" href="#{i}-brief">
+          <div><img width="800" height="1100" loading="lazy" src="img/plan-{i}.webp" alt="{(FEATURES[i]['title'] if i in order else c['short']).replace('<span class=nb>', '').replace('</span>', '')} 기획서 미리보기"></div>
+          <h2>{(FEATURES[i]['title'] if i in order else c['short'])} <span>↗</span></h2><p>{PLANS[i]['title']}</p></a>"""
+    return f"""<main class="view wrap library" id="plans" hidden>
+      <h1>프로젝트 기획서</h1><p>세 프로젝트의 문제 정의부터 검증 결과까지 한 쪽씩 정리했습니다. <a class="all-briefs" href="plans.pdf">기획서 3편 PDF 열기 ↗</a></p>
+      <div class="shelf-grid">{items}</div></main>"""
 
 
 def build() -> str:
-    css = (ROOT / "site.css").read_text(encoding="utf-8")
-    js = (ROOT / "site.js").read_text(encoding="utf-8")
-    steps = "".join(f'<li><a href="#{i}-{code.lower()}"><b class="cd">{code}</b><h3>{what}</h3><p>{eg}</p><small>{name}</small></a></li>' for code, what, i, eg, name in HERO["steps"])
-    cards = "".join(card(c) for c in CASES)
+    css = "\n".join((ROOT / name).read_text(encoding="utf-8") for name in ("site.css", "briefs.css","image.css","front.css"))
+    js = (ROOT / "site.js").read_text(encoding="utf-8") + "\n" + (ROOT / "interact.js").read_text(encoding="utf-8")
+    docs = collection() + "".join(project_brief(c,n) for n,c in enumerate(CASES,1))
     awards = "".join(f"<li><b>{a}</b><p>{t}<span>{by}</span></p><time>{y}</time></li>" for a, t, by, y in AWARDS)
     facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in ABOUT["facts"])
-    stories = "\n".join(article(c, CASES[(k + 1) % len(CASES)]) + "".join(sheet(c, n) for n in range(len(SHEETS))) for k, c in enumerate(CASES))
+    stories = "".join(passage(k) for k in order)+"\n".join((article(c, CASES[(k+1)%3 if k<3 else (k+1)%len(CASES)]).replace('id="'+c['id']+'" hidden','id="'+c['id']+'-full" hidden',1) if k<3 else article(c, CASES[(k+1)%len(CASES)])) + "".join(sheet(c, n) for n in range(len(SHEETS))) for k, c in enumerate(CASES))
     return f"""<!DOCTYPE html>
 <!-- build.py 가 만든 파일. 글은 content.py 에서 고친다. -->
 <html lang="ko">
@@ -315,8 +371,8 @@ def build() -> str:
 <meta property="og:description" content="{HERO["description"]}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zln02.github.io/">
-<meta property="og:image" content="https://zln02.github.io/og.jpg?v=26-12b">
-<meta name="theme-color" content="#1d46f0">
+<meta property="og:image" content="https://zln02.github.io/og.jpg?v=service22">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d46f0'/%3E%3Cpath d='M9 9h14l-9 7h9l-14 7' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -324,19 +380,13 @@ def build() -> str:
 </head>
 <body data-at="home" data-old="{old_ids()}">
 <a class="skip" href="#projects">프로젝트로 건너뛰기</a>
-<header class="bar"><div class="wrap"><a class="logo" href="#home" data-view="home">zln02</a><nav aria-label="메뉴"><a href="#projects" data-view="home" data-to="projects">프로젝트</a><a href="#about" data-view="home" data-to="about">소개</a><a class="opt" href="https://github.com/zln02">GitHub</a><a href="#contact" data-view="home" data-to="contact">연락하기</a></nav></div></header>
-<p class="lost" role="status" hidden>찾으시는 주소가 없어 가까운 화면을 열었습니다. <a href="#projects">프로젝트 여섯 개 보기</a></p>
-<main class="view" id="home">
-  <section class="hero"><div class="wrap"><h1>{HERO["title"]}</h1><div class="sub"><p>{HERO["text"]}</p><a class="btn" href="#projects" data-view="home" data-to="projects">프로젝트 여섯 개 보기</a></div>
-    {wall()}</div></section>
-  <section class="path wrap"><h2>{HERO["steps_title"]}</h2><ol class="steps">{steps}</ol></section>
-  <section class="wrap" id="projects"><h2 class="sr">프로젝트</h2><div class="grid">{cards}</div></section>
-  <section class="wrap extra"><h2>서브 프로젝트</h2>{"".join(side(p) for p in SIDES)}</section>
-  <section class="wrap prize"><h2>받은 상</h2><ul class="awards">{awards}</ul></section>
-  <section class="wrap about" id="about"><h2>{ABOUT["title"]}</h2><div>{"".join(f"<p>{x}</p>" for x in ABOUT["text"])}</div><dl class="mini">{facts}</dl></section>
-  <section class="contact" id="contact"><div class="wrap"><h2>{ABOUT["contact"]}</h2><a class="mail" href="mailto:{ABOUT["mail"]}">{ABOUT["mail"]}</a><div class="btns"><a href="https://github.com/zln02">GitHub</a><a href="demo.html">이전 시연 모음</a></div></div></section>
-</main>
+<header class="bar"><div class="wrap">
+<a class="logo" href="#home" data-view="home" aria-label="박진영 포트폴리오 첫 화면"><svg width="29" height="27" viewBox="0 0 34 30" aria-hidden="true"><path d="M0 2h34l-8 7H0zm10 10h16l-9 7H1zm-2 10h26v7H0z" fill="#204dfe"/></svg>zln02</a>
+<nav aria-label="메뉴"><a class="opt" href="#projects">프로젝트</a><a href="#plans">기획서</a><a class="opt2" href="#about">소개</a><a class="mail-direct" href="mailto:{ABOUT['mail']}">이메일</a><a href="https://github.com/zln02">GitHub ↗</a><a class="pdf" href="portfolio.pdf" aria-label="포트폴리오 PDF 열기"><span>포트폴리오 </span>PDF <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></nav></div></header>
+<p class="lost" role="status" hidden>주소를 찾지 못해 가까운 화면을 열었습니다. <a href="#projects">프로젝트 보기</a></p>
+{cover(ABOUT)}
 {stories}
+{docs}
 <script>
 {js}</script>
 </body>

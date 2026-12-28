@@ -1,8 +1,9 @@
 (function () {
   "use strict";
   const views = [...document.querySelectorAll(".view")], title = document.title;
+  document.querySelectorAll("[data-print]").forEach((button) => button.addEventListener("click", () => window.print()));
   // 예전 서류에 적힌 주소가 끊기지 않게 새 자리로 보낸다
-  const moved = { s6: "gyeotnun", s10: "aiieum", s5: "studio", work: "projects", s13: "contact", s0: "home" };
+  const moved = { "pick-flu": "flu", more: "projects", s6: "gyeotnun", s10: "aiieum", s5: "studio", work: "projects", s13: "contact", s0: "home" };
 
   function show(id, to, smooth) {
     views.forEach((v) => { v.hidden = v.id !== id; });
@@ -10,7 +11,7 @@
     const h = document.querySelector(`#${id} h1`), nm = document.querySelector(`#${id}.sheet .nm`);
     document.title = id === "home" ? title : `${nm ? nm.textContent.split(" · ")[0] + " " : ""}${h.textContent} | zln02`;
     const el = to && document.getElementById(to);
-    if (el) el.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
+    if (el) el.scrollIntoView({ behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant", block: "start" });
     else scrollTo({ top: 0, behavior: "instant" });
   }
   const lost = document.querySelector(".lost"), old = document.body.dataset.old.split(" ");
@@ -60,7 +61,7 @@
     if (!link) return;
     const nav = link.parentNode;
     nav.querySelectorAll("a").forEach((a) => { if (a === link) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-    nav.scrollTo({ left: link.offsetLeft - nav.offsetLeft - 24, behavior: "smooth" });
+    nav.scrollTo({ left: link.offsetLeft - nav.offsetLeft - 24, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }), { rootMargin: "-20% 0px -70% 0px" });
   document.querySelectorAll(".story section[id]").forEach((s) => seen.observe(s));
   // 좁은 화면에서 지금 보는 자료의 이름이 줄 안에 보이게 한다
