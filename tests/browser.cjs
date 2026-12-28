@@ -15,7 +15,7 @@ const path = require("path"),
     }
     if (f === root) f += "/index.html";
     if (
-      (path.dirname(f) !== root && f !== path.join(root, "fonts", "pretendard.woff2")) ||
+      (![root, path.join(root, "demo"), path.join(root, "shots"), path.join(root, "fonts")].includes(path.dirname(f))) ||
       path.basename(f).startsWith(".") ||
       !fs.existsSync(f) ||
       !fs.statSync(f).isFile()
@@ -193,7 +193,7 @@ const path = require("path"),
     await hash("replay");
     // Compare each UI state to the replay file verified by verify_examples.py.
     let scenarios = JSON.parse(
-      fs.readFileSync(path.join(root, "quality-replay.json"), "utf8"),
+      fs.readFileSync(path.join(root, "demo", "quality-replay.json"), "utf8"),
     ).scenarios;
     let tested = 0;
     for (let s of scenarios) {
@@ -255,7 +255,7 @@ const path = require("path"),
       for (const key of keys) {
         await click('[data-choice="' + key + '"]');
         const save = page.locator("#" + block + " .download");
-        assert.equal(await save.getAttribute("href"), key + ".mp4");
+        assert.equal(await save.getAttribute("href"), "demo/" + key + ".mp4");
         await click('[data-start="' + key + '"]');
         await page.waitForFunction(id => document.getElementById(id).currentTime > 0, "v-" + key);
         assert.equal(await page.locator("video").evaluateAll(v => v.filter(x => !x.paused).length), 1);
